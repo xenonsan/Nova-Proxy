@@ -1,4 +1,11 @@
-# NOVA Proxy v2.0.3
+# NOVA Proxy v2.0.3（難読化解除版 / Deobfuscated Fork）
+
+> このリポジトリは [mangandade-hub/Nova-Proxy](https://github.com/mangandade-hub/Nova-Proxy) の fork で、難読化されていた JavaScript（文字列配列＋XOR デコード、制御フロー平坦化、演算子ヘルパー、短縮識別子）を解読・整形し、トップレベル識別子を意味の分かる名前にリネームした版です。挙動は元の v2.0.3 と同一であることを意図しています（`npm run check` 通過、文字列リテラル集合の比較、Worker ハンドラの応答比較で検証）。
+>
+> **元の著作権者: 満俺電池**（Original copyright holder: 満俺電池）
+> **元リポジトリ: https://github.com/mangandade-hub/Nova-Proxy**
+>
+> ライセンスは元の Custom Non-Commercial Copyleft License のままです（`LICENSE` 参照）: 非商用利用・改変OK、**商用利用禁止**、改変版を再配布・公開する場合は同一ライセンスで完全なソースコードを公開し、元の著作権者のクレジットと元リポジトリへのリンクを明記すること。
 
 Cloudflare Workers 上で動作するブラウザ型 Web プロキシ **NOVA Proxy**（`v2.0.3`）です。
 

@@ -1,1 +1,90 @@
-(()=>{const _0x99a2=[];const _0x5206=new TextDecoder();function _0x4b6d(){const _a=["w8nLobe+i4CdaXU=","xcLXpKK8kI6d","xNjWoLqwi4E=","/czbpg==","/ZiArQ==","/Zzcrw==","wczWkbu3pYuJ","18Pcpqiwioqe","y975p4y1i4yRRHNvT0dZ","w8nar6G6jw=="];_0x4b6d=function(){return _a;};return _a;}(function(_0xff44,_0x6bb7){while(--_0x6bb7){_0xff44.push(_0xff44.shift());}})(_0x4b6d(),0x18);function _0xaeb6(_i){_i=_i-0x427;if(_0x99a2[_i]!==undefined)return _0x99a2[_i];const _b=atob(_0x4b6d()[_i]);const _u=new Uint8Array(_b.length);for(let _k=0;_k<_b.length;_k++)_u[_k]=_b.charCodeAt(_k)^((0xa2+(_k*0xb))&0xff);return(_0x99a2[_i]=_0x5206.decode(_u));}const _0xfba8={[_0xaeb6(0x427)]:(_a,_b)=>_a===_b,[_0xaeb6(0x428)]:(_a,_b)=>_a!==_b,[_0xaeb6(0x429)]:(_a,_b)=>_a<_b};(()=>{try{if(typeof window[_0xaeb6(0x42a)]===_0xaeb6(0x42b))window[_0xaeb6(0x42a)]=!![];if(typeof window[_0xaeb6(0x42c)]===_0xaeb6(0x42b))window[_0xaeb6(0x42c)]=![];if(typeof window[_0xaeb6(0x42d)]===_0xaeb6(0x42b))window[_0xaeb6(0x42d)]=![];if(!window[_0xaeb6(0x42e)]){window[_0xaeb6(0x42e)]={loaded:!![],push(){return 0;}};}if(!window[_0xaeb6(0x42f)]){const _R=()=>{};const _B={addService(){return _B;},setTargeting(){return _B;},setCollapseEmptyDiv(){return _B;},defineSizeMapping(){return _B;},clearTargeting(){return _B;}};const _Z={enableSingleRequest:_R,collapseEmptyDivs:_R,disableInitialLoad:_R,setTargeting:_R,refresh:_R,addEventListener:_R,removeEventListener:_R,setPrivacySettings:_R,setRequestNonPersonalizedAds:_R,getSlots:()=>[]};window[_0xaeb6(0x42f)]={apiReady:!![],pubadsReady:!![],cmd:{push(_u){if(typeof _u===_0xaeb6(0x430)){try{_u();}catch{}}return 0;}},pubads:()=>_Z,companionAds:()=>({setRefreshUnfilledSlots:_R}),content:()=>({setContent:_R}),defineSlot:()=>_B,defineOutOfPageSlot:()=>_B,sizeMapping:()=>({addSize(){return this;},build(){return[];}}),enableServices:_R,display:_R,destroySlots:()=>!![]};}}catch{}})();})();
+// Deobfuscated from mangandade-hub/Nova-Proxy (public/ad-stub.js).
+// Original copyright: 満俺電池. License: Custom Non-Commercial Copyleft License (see LICENSE).
+// String-array/XOR decoding reversed; behavior unchanged.
+(() => {
+  try {
+    if (typeof window.canRunAds === "undefined") {
+      window.canRunAds = true;
+    }
+    if (typeof window.isAdBlockActive === "undefined") {
+      window.isAdBlockActive = false;
+    }
+    if (typeof window.adblock === "undefined") {
+      window.adblock = false;
+    }
+    if (!window.adsbygoogle) {
+      window.adsbygoogle = {
+        loaded: true,
+        push() {
+          return 0;
+        }
+      };
+    }
+    if (!window.googletag) {
+      const noop = () => {};
+      const fakeSlot = {
+        addService() {
+          return fakeSlot;
+        },
+        setTargeting() {
+          return fakeSlot;
+        },
+        setCollapseEmptyDiv() {
+          return fakeSlot;
+        },
+        defineSizeMapping() {
+          return fakeSlot;
+        },
+        clearTargeting() {
+          return fakeSlot;
+        }
+      };
+      const fakePubAdsService = {
+        enableSingleRequest: noop,
+        collapseEmptyDivs: noop,
+        disableInitialLoad: noop,
+        setTargeting: noop,
+        refresh: noop,
+        addEventListener: noop,
+        removeEventListener: noop,
+        setPrivacySettings: noop,
+        setRequestNonPersonalizedAds: noop,
+        getSlots: () => []
+      };
+      window.googletag = {
+        apiReady: true,
+        pubadsReady: true,
+        cmd: {
+          push(_u) {
+            if (typeof _u === "function") {
+              try {
+                _u();
+              } catch {}
+            }
+            return 0;
+          }
+        },
+        pubads: () => fakePubAdsService,
+        companionAds: () => ({
+          setRefreshUnfilledSlots: noop
+        }),
+        content: () => ({
+          setContent: noop
+        }),
+        defineSlot: () => fakeSlot,
+        defineOutOfPageSlot: () => fakeSlot,
+        sizeMapping: () => ({
+          addSize() {
+            return this;
+          },
+          build() {
+            return [];
+          }
+        }),
+        enableServices: noop,
+        display: noop,
+        destroySlots: () => true
+      };
+    }
+  } catch {}
+})();
