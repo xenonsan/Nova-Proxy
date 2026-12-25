@@ -2,6 +2,8 @@
 
 > このリポジトリは [mangandade-hub/Nova-Proxy](https://github.com/mangandade-hub/Nova-Proxy) の fork で、難読化されていた JavaScript（文字列配列＋XOR デコード、制御フロー平坦化、演算子ヘルパー、短縮識別子）を解読・整形し、トップレベル識別子を意味の分かる名前にリネームした版です。挙動は元の v2.0.3 と同一であることを意図しています（`npm run check` 通過、文字列リテラル集合の比較、Worker ハンドラの応答比較で検証）。
 >
+> upstream の更新は GitHub Actions（`.github/workflows/sync-upstream.yml`）が毎日確認し、更新があれば自動で解読してこの fork に反映します。
+>
 > **元の著作権者: 満俺電池**（Original copyright holder: 満俺電池）
 > **元リポジトリ: https://github.com/mangandade-hub/Nova-Proxy**
 >

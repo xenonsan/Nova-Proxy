@@ -1,0 +1,6408 @@
+{
+  "src/index.js": [
+    {
+      "kind": "const",
+      "from": "_l",
+      "to": "MAX_HTML_BYTES",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "2097152"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_Y",
+      "to": "MAX_CSS_BYTES",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "524288"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_H",
+      "to": "MAX_JS_BYTES",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "131072"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_B",
+      "to": "MAX_INLINE_SCRIPT_BYTES",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "262144"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_M",
+      "to": "MAX_REQUEST_BODY_BYTES",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "2097152"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_h",
+      "to": "MAX_TARGET_URL_LENGTH",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "16384"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_7",
+      "to": "SAFE_PROXY_PREFIX",
+      "fingerprint": {
+        "strings": [
+          "/p/https/"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_f",
+      "to": "JS_PROXY_PREFIX",
+      "fingerprint": {
+        "strings": [
+          "/p/js/https/"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_2",
+      "to": "WS_PROXY_PREFIX",
+      "fingerprint": {
+        "strings": [
+          "/p/ws/https/"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_w",
+      "to": "NOVA_PROXY_VERSION",
+      "fingerprint": {
+        "strings": [
+          "2.0.3"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_e",
+      "to": "DEFAULT_USER_AGENT",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_W",
+      "to": "DEFAULT_ADBLOCK_LIST_URL",
+      "fingerprint": {
+        "strings": [
+          "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_S",
+      "to": "ADBLOCK_LIST_CACHE_TTL_MS",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "21600000"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_z",
+      "to": "ADBLOCK_LIST_FAILURE_RETRY_MS",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "300000"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_X",
+      "to": "MAX_ADBLOCK_DECISION_CACHE_SIZE",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "10000"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_8",
+      "to": "MAX_ADBLOCK_FILTER_CHECKS_PER_PAGE",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "24"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_T",
+      "to": "MAX_MANIFEST_BYTES",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "524288"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_v",
+      "to": "USER_AGENT_PRESETS",
+      "fingerprint": {
+        "strings": [
+          "mac-safari",
+          "win-chrome"
+        ],
+        "numbers": [],
+        "props": [
+          "android",
+          "iphone"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_A",
+      "to": "MULTI_PART_PUBLIC_SUFFIXES",
+      "fingerprint": {
+        "strings": [
+          "ac.jp",
+          "ac.kr",
+          "ac.uk",
+          "ad.jp",
+          "co.id",
+          "co.in",
+          "co.jp",
+          "co.kr",
+          "co.nz",
+          "co.uk",
+          "co.za",
+          "com.au",
+          "com.br",
+          "com.cn",
+          "com.hk",
+          "com.mx",
+          "com.sg",
+          "com.tr",
+          "com.tw",
+          "ed.jp",
+          "edu.au",
+          "edu.cn",
+          "edu.tw",
+          "go.jp",
+          "go.kr",
+          "gov.au",
+          "gov.br",
+          "gov.cn",
+          "gov.tw",
+          "gov.uk",
+          "gr.jp",
+          "lg.jp",
+          "me.uk",
+          "ne.jp",
+          "ne.kr",
+          "net.au",
+          "net.br",
+          "net.cn",
+          "or.jp",
+          "or.kr"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_t",
+      "to": "TRANSPARENT_GIF_BYTES",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "0",
+          "1",
+          "128",
+          "2",
+          "249",
+          "255",
+          "33",
+          "4",
+          "44",
+          "56",
+          "57",
+          "59",
+          "68",
+          "70",
+          "71",
+          "73",
+          "97"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_J",
+      "to": "STRIPPED_REQUEST_HEADERS",
+      "fingerprint": {
+        "strings": [
+          "accept-encoding",
+          "connection",
+          "content-length",
+          "cookie",
+          "forwarded",
+          "host",
+          "keep-alive",
+          "origin",
+          "proxy-authenticate",
+          "proxy-authorization",
+          "referer",
+          "te",
+          "trailer",
+          "transfer-encoding",
+          "true-client-ip",
+          "upgrade",
+          "via",
+          "x-real-ip"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_q",
+      "to": "STRIPPED_RESPONSE_HEADERS",
+      "fingerprint": {
+        "strings": [
+          "alt-svc",
+          "connection",
+          "content-encoding",
+          "content-length",
+          "content-security-policy",
+          "content-security-policy-report-only",
+          "cross-origin-embedder-policy",
+          "cross-origin-opener-policy",
+          "cross-origin-resource-policy",
+          "keep-alive",
+          "nel",
+          "refresh",
+          "report-to",
+          "set-cookie",
+          "strict-transport-security",
+          "transfer-encoding",
+          "x-content-type-options",
+          "x-frame-options"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_F",
+      "to": "SAFE_MODE_CSP",
+      "fingerprint": {
+        "strings": [
+          "; ",
+          "base-uri 'none'",
+          "connect-src 'none'",
+          "default-src 'none'",
+          "font-src 'self' data:",
+          "form-action 'self'",
+          "frame-ancestors 'self'",
+          "frame-src 'none'",
+          "img-src 'self' data: blob:",
+          "media-src 'self' blob:",
+          "object-src 'none'",
+          "script-src 'none'",
+          "style-src 'self' 'unsafe-inline'"
+        ],
+        "numbers": [],
+        "props": [
+          "join"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_WL",
+      "to": "buildJsModeCsp",
+      "fingerprint": {
+        "strings": [
+          "; ",
+          "base-uri 'none'",
+          "default-src 'self' data: blob:",
+          "font-src 'self' data: blob:",
+          "form-action 'self'",
+          "frame-ancestors 'self'",
+          "frame-src 'self' data: blob:",
+          "img-src 'self' data: blob:",
+          "media-src 'self' data: blob:",
+          "object-src 'none'",
+          "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:",
+          "style-src 'self' 'unsafe-inline' blob:",
+          "worker-src 'self' blob:",
+          "ws"
+        ],
+        "numbers": [],
+        "props": [
+          "join",
+          "replace"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_b",
+      "to": "X_ROBOTS_TAG_VALUE",
+      "fingerprint": {
+        "strings": [
+          "noindex, nofollow, noarchive, nosnippet"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_fT",
+      "to": "jsonResponse",
+      "fingerprint": {
+        "strings": [
+          "application/json; charset=utf-8",
+          "cache-control",
+          "content-type",
+          "no-store",
+          "nosniff",
+          "x-content-type-options",
+          "x-robots-tag"
+        ],
+        "numbers": [
+          "200"
+        ],
+        "props": [
+          "headers",
+          "status",
+          "stringify"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Lc",
+      "to": "escapeHtml",
+      "fingerprint": {
+        "strings": [
+          "\"",
+          "&",
+          "&#39;",
+          "&amp;",
+          "&gt;",
+          "&lt;",
+          "&quot;",
+          "'",
+          "<",
+          ">"
+        ],
+        "numbers": [],
+        "props": [
+          "replace"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_J6",
+      "to": "getCookieValue",
+      "fingerprint": {
+        "strings": [
+          ";",
+          "="
+        ],
+        "numbers": [
+          "0",
+          "1"
+        ],
+        "props": [
+          "indexOf",
+          "slice",
+          "split",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "class",
+      "from": "_m",
+      "to": "ProxyError",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "400"
+        ],
+        "props": [
+          "status"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_fU",
+      "to": "hashAccessKey",
+      "fingerprint": {
+        "strings": [
+          "",
+          "0",
+          "SHA-256"
+        ],
+        "numbers": [
+          "16",
+          "2"
+        ],
+        "props": [
+          "digest",
+          "encode",
+          "join",
+          "map",
+          "padStart",
+          "subtle",
+          "toString"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Au",
+      "to": "timingSafeEqual",
+      "fingerprint": {
+        "strings": [
+          "string"
+        ],
+        "numbers": [
+          "0"
+        ],
+        "props": [
+          "charCodeAt",
+          "length"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_nk",
+      "to": "isAuthenticated",
+      "fingerprint": {
+        "strings": [
+          "",
+          "__nova_auth",
+          "cookie",
+          "string"
+        ],
+        "numbers": [],
+        "props": [
+          "NOVA_ACCESS_KEY",
+          "get",
+          "headers",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Kt",
+      "to": "renderAuthPageHtml",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Gr",
+      "to": "handleAuthRequest",
+      "fingerprint": {
+        "strings": [
+          "",
+          "/",
+          "; Secure",
+          "GET",
+          "Method not allowed",
+          "POST",
+          "cache-control",
+          "content-type",
+          "https:",
+          "key",
+          "no-store",
+          "set-cookie",
+          "string",
+          "text/html; charset=utf-8",
+          "x-robots-tag",
+          "アクセスキーが正しくありません。"
+        ],
+        "numbers": [
+          "200",
+          "302",
+          "401",
+          "405"
+        ],
+        "props": [
+          "NOVA_ACCESS_KEY",
+          "formData",
+          "get",
+          "headers",
+          "location",
+          "method",
+          "protocol",
+          "redirect",
+          "status",
+          "toString",
+          "trim",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_uG",
+      "to": "allowsAllHosts",
+      "fingerprint": {
+        "strings": [
+          "*",
+          "false",
+          "string"
+        ],
+        "numbers": [],
+        "props": [
+          "ALLOWED_HOSTS",
+          "ALLOW_ALL_HOSTS",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_f6",
+      "to": "getAllowedHosts",
+      "fingerprint": {
+        "strings": [
+          "",
+          "*",
+          ",",
+          "string"
+        ],
+        "numbers": [],
+        "props": [
+          "ALLOWED_HOSTS",
+          "filter",
+          "map",
+          "replace",
+          "split",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_eu",
+      "to": "isHostAllowed",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "endsWith",
+          "some"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_yB",
+      "to": "isValidCookieDomain",
+      "fingerprint": {
+        "strings": [
+          "."
+        ],
+        "numbers": [],
+        "props": [
+          "has",
+          "includes"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_XA",
+      "to": "validateTargetUrl",
+      "fingerprint": {
+        "strings": [
+          "",
+          "(空)",
+          ".",
+          "..",
+          "443",
+          ":",
+          "URLが指定されていません。",
+          "[",
+          "https:",
+          "localhost",
+          "string",
+          "このプロキシ自身へのアクセスは許可されていません。",
+          "ユーザー情報を含むURLは利用できません。",
+          "安全のためHTTPSのURLのみ利用できます。",
+          "標準HTTPSポート以外は利用できません。",
+          "正しいURLを入力してください。"
+        ],
+        "numbers": [
+          "400",
+          "403"
+        ],
+        "props": [
+          "hash",
+          "hostname",
+          "includes",
+          "length",
+          "password",
+          "port",
+          "protocol",
+          "replace",
+          "startsWith",
+          "test",
+          "toLowerCase",
+          "username"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_p",
+      "to": "BUILTIN_AD_HOSTS",
+      "fingerprint": {
+        "strings": [
+          "2mdn.net",
+          "33across.com",
+          "a.magsrv.com",
+          "a.moshimo.com",
+          "a.realsrv.com",
+          "ad-cloud.jp",
+          "ad-generation.jp",
+          "ad-maven.com",
+          "ad-nex.com",
+          "ad-stir.com",
+          "ad-v.jp",
+          "ad.a8.net",
+          "ad.dmm.com",
+          "ad.jp.ap.valuecommerce.com",
+          "ad.linksynergy.com",
+          "ad.trafficgate.net",
+          "adcolony.com",
+          "adcrops.net",
+          "adform.net",
+          "adingo.jp",
+          "adingo.jp.eimg.jp",
+          "adm.shinobi.jp",
+          "admatrix.jp",
+          "admaven.com",
+          "adnxs.com",
+          "adroll.com",
+          "adsafeprotected.com",
+          "adservice.google.co.jp",
+          "adservice.google.com",
+          "adskeeper.co.uk",
+          "adskeeper.com",
+          "adsrvr.org",
+          "adsterra.com",
+          "adtdp.com",
+          "adthrive.com",
+          "advertising.com",
+          "adxpansion.com",
+          "agkn.com",
+          "aladdin.genieesspv.jp",
+          "amazon-adsystem.com"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_n",
+      "to": "STRICT_MODE_TRACKER_HOSTS",
+      "fingerprint": {
+        "strings": [
+          "adjust.com",
+          "ads-api.twitter.com",
+          "ads-twitter.com",
+          "amplitude.com",
+          "analytics.tiktok.com",
+          "appsflyer.com",
+          "bam.nr-data.net",
+          "bat.bing.com",
+          "branch.io",
+          "browser.sentry-cdn.com",
+          "bugsnag.com",
+          "c.bing.com",
+          "cdn.onesignal.com",
+          "cdn.segment.com",
+          "clarity.ms",
+          "connect.facebook.net",
+          "crazyegg.com",
+          "fullstory.com",
+          "heapanalytics.com",
+          "hotjar.com",
+          "luckyorange.com",
+          "mc.yandex.ru",
+          "mixpanel.com",
+          "mouseflow.com",
+          "newrelic.com",
+          "onesignal.com",
+          "optimizely.com",
+          "pixel.wp.com",
+          "sc-static.net",
+          "segment.com",
+          "segment.io",
+          "sentry.io",
+          "static.ads-twitter.com",
+          "static.hotjar.com",
+          "stats.wp.com",
+          "tr.snapchat.com"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_3",
+      "to": "AD_URL_PATH_PATTERN",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_CK",
+      "to": "matchBuiltinBlockedHost",
+      "fingerprint": {
+        "strings": [
+          "",
+          "."
+        ],
+        "numbers": [
+          "1"
+        ],
+        "props": [
+          "has",
+          "includes",
+          "indexOf",
+          "replace",
+          "slice",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Tu",
+      "to": "matchesAdUrlPath",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "5"
+        ],
+        "props": [
+          "length",
+          "test"
+        ]
+      }
+    },
+    {
+      "kind": "let",
+      "from": "_O",
+      "to": "adblockListCache",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [
+          "0"
+        ],
+        "props": [
+          "decisions",
+          "failedAt",
+          "fetchedAt",
+          "loading",
+          "text",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_d8",
+      "to": "getAdblockListUrl",
+      "fingerprint": {
+        "strings": [
+          "string"
+        ],
+        "numbers": [],
+        "props": [
+          "ADBLOCK_LIST_URL",
+          "test",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_do",
+      "to": "isAdblockEnabled",
+      "fingerprint": {
+        "strings": [
+          "0",
+          "__nova_adblock",
+          "cookie"
+        ],
+        "numbers": [],
+        "props": [
+          "get",
+          "headers"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_TN",
+      "to": "isCosmeticFilteringEnabled",
+      "fingerprint": {
+        "strings": [
+          "0",
+          "__nova_cosmetic",
+          "cookie"
+        ],
+        "numbers": [],
+        "props": [
+          "get",
+          "headers"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Fe",
+      "to": "getAdblockMode",
+      "fingerprint": {
+        "strings": [
+          "__nova_ab_mode",
+          "cookie",
+          "standard",
+          "strict"
+        ],
+        "numbers": [],
+        "props": [
+          "get",
+          "headers"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_yJ",
+      "to": "getAdblockAllowlistHosts",
+      "fingerprint": {
+        "strings": [
+          "",
+          ",",
+          ".",
+          "__nova_ab_allow",
+          "cookie"
+        ],
+        "numbers": [],
+        "props": [
+          "filter",
+          "get",
+          "headers",
+          "includes",
+          "map",
+          "replace",
+          "split",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_V6",
+      "to": "getUserAgentPresetKey",
+      "fingerprint": {
+        "strings": [
+          "__nova_ua",
+          "auto",
+          "cookie"
+        ],
+        "numbers": [],
+        "props": [
+          "call",
+          "get",
+          "hasOwnProperty",
+          "headers",
+          "prototype",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_uY",
+      "to": "parseHostList",
+      "fingerprint": {
+        "strings": [
+          "",
+          ",",
+          "string"
+        ],
+        "numbers": [],
+        "props": [
+          "filter",
+          "map",
+          "replace",
+          "split",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_B8",
+      "to": "hostMatchesList",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "endsWith",
+          "some"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Mf",
+      "to": "loadAdblockFilterList",
+      "fingerprint": {
+        "strings": [
+          "",
+          "\n",
+          "GET",
+          "cache-control",
+          "content-type",
+          "public, max-age=21600",
+          "text/plain",
+          "text/plain; charset=utf-8"
+        ],
+        "numbers": [
+          "0",
+          "200",
+          "5000"
+        ],
+        "props": [
+          "abort",
+          "accept",
+          "clone",
+          "decisions",
+          "default",
+          "failedAt",
+          "fetchedAt",
+          "headers",
+          "loading",
+          "match",
+          "method",
+          "now",
+          "ok",
+          "put",
+          "signal",
+          "status",
+          "text",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_CF",
+      "to": "hasAdblockHostRule",
+      "fingerprint": {
+        "strings": [
+          "$important"
+        ],
+        "numbers": [
+          "1",
+          "10",
+          "13",
+          "36"
+        ],
+        "props": [
+          "charCodeAt",
+          "indexOf",
+          "isNaN",
+          "length",
+          "startsWith"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_xc",
+      "to": "isHostBlockedByAdblock",
+      "fingerprint": {
+        "strings": [
+          "",
+          "\n@@||",
+          "\n||",
+          "."
+        ],
+        "numbers": [
+          "0",
+          "1"
+        ],
+        "props": [
+          "ADBLOCK_ALLOW_HOSTS",
+          "ADBLOCK_BLOCK_HOSTS",
+          "clear",
+          "decisions",
+          "get",
+          "includes",
+          "indexOf",
+          "length",
+          "push",
+          "remaining",
+          "replace",
+          "set",
+          "size",
+          "slice",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_QF",
+      "to": "isUrlBlockedByAdblock",
+      "fingerprint": {
+        "strings": [
+          "",
+          "/"
+        ],
+        "numbers": [],
+        "props": [
+          "hostname",
+          "pathname",
+          "search"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_X9",
+      "to": "createBlockedAdResponse",
+      "fingerprint": {
+        "strings": [
+          "",
+          "+json",
+          ".css",
+          ".js",
+          ".mjs",
+          "/* blocked by NOVA AdGuard */\n",
+          "Blocked by NOVA AdBlock",
+          "accept",
+          "application/javascript; charset=utf-8",
+          "application/json",
+          "application/json; charset=utf-8",
+          "blocked",
+          "cache-control",
+          "content-type",
+          "image",
+          "image/gif",
+          "no-store",
+          "public, max-age=300",
+          "script",
+          "sec-fetch-dest",
+          "style",
+          "text/css; charset=utf-8",
+          "worker",
+          "x-nova-adblock",
+          "x-nova-adblock-host",
+          "{}"
+        ],
+        "numbers": [
+          "200",
+          "204",
+          "403"
+        ],
+        "props": [
+          "endsWith",
+          "get",
+          "headers",
+          "hostname",
+          "includes",
+          "pathname",
+          "set",
+          "status",
+          "test",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_pL",
+      "to": "readStreamWithLimit",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "0"
+        ],
+        "props": [
+          "byteLength",
+          "bytes",
+          "cancel",
+          "close",
+          "done",
+          "enqueue",
+          "exceeded",
+          "getReader",
+          "push",
+          "read",
+          "set",
+          "stream",
+          "value"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Kq",
+      "to": "readResponseBodyWithLimit",
+      "fingerprint": {
+        "strings": [
+          "content-length",
+          "取得データがサイズ上限を超えています。"
+        ],
+        "numbers": [
+          "0",
+          "413"
+        ],
+        "props": [
+          "arrayBuffer",
+          "byteLength",
+          "get",
+          "headers"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_eM",
+      "to": "readRequestBodyWithLimit",
+      "fingerprint": {
+        "strings": [
+          "content-length",
+          "送信データがサイズ上限を超えています。"
+        ],
+        "numbers": [
+          "0",
+          "413"
+        ],
+        "props": [
+          "arrayBuffer",
+          "byteLength",
+          "get",
+          "headers"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_N",
+      "to": "BASE32_ALPHABET",
+      "fingerprint": {
+        "strings": [
+          "abcdefghijklmnopqrstuvwxyz234567"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_KZ",
+      "to": "encodeBase32",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "255",
+          "31",
+          "5",
+          "8"
+        ],
+        "props": [
+          "charCodeAt",
+          "length"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_mQ",
+      "to": "decodeBase32",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "255",
+          "5",
+          "8"
+        ],
+        "props": [
+          "fromCharCode",
+          "indexOf",
+          "length",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_nG",
+      "to": "encodeProxyHost",
+      "fingerprint": {
+        "strings": [
+          "",
+          "h0"
+        ],
+        "numbers": [],
+        "props": [
+          "replace",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_ji",
+      "to": "decodeProxyHost",
+      "fingerprint": {
+        "strings": [
+          "",
+          "+",
+          ".",
+          "..",
+          "/",
+          "=",
+          "string"
+        ],
+        "numbers": [
+          "2",
+          "4"
+        ],
+        "props": [
+          "includes",
+          "length",
+          "repeat",
+          "replace",
+          "slice",
+          "test",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_cf",
+      "to": "getProxyPrefix",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_R7",
+      "to": "stripNestedProxyPrefixes",
+      "fingerprint": {
+        "strings": [
+          "/"
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "12",
+          "2"
+        ],
+        "props": [
+          "match"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_o1",
+      "to": "buildProxyPath",
+      "fingerprint": {
+        "strings": [
+          "",
+          "/"
+        ],
+        "numbers": [],
+        "props": [
+          "hostname",
+          "pathname",
+          "search"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_VF",
+      "to": "parseProxyRequestUrl",
+      "fingerprint": {
+        "strings": [
+          "",
+          "/",
+          "js/",
+          "string",
+          "ws/",
+          "プロキシURLのホスト指定が正しくありません。",
+          "プロキシURLの形式が正しくありません。"
+        ],
+        "numbers": [
+          "1",
+          "2",
+          "3",
+          "400"
+        ],
+        "props": [
+          "hostname",
+          "isWsRoute",
+          "jsEnabled",
+          "match",
+          "needsTrailingSlashRedirect",
+          "pathname",
+          "prefix",
+          "search",
+          "target",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_tq",
+      "to": "parseProxyUrlContext",
+      "fingerprint": {
+        "strings": [
+          "/"
+        ],
+        "numbers": [
+          "1",
+          "2",
+          "3"
+        ],
+        "props": [
+          "hostname",
+          "jsEnabled",
+          "match",
+          "origin",
+          "pathname",
+          "prefix",
+          "search",
+          "target"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_eF",
+      "to": "copySafeResponseHeaders",
+      "fingerprint": {
+        "strings": [
+          "cf-",
+          "x-nova-"
+        ],
+        "numbers": [],
+        "props": [
+          "entries",
+          "has",
+          "set",
+          "startsWith",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_pz",
+      "to": "getSetCookieHeaders",
+      "fingerprint": {
+        "strings": [
+          "function",
+          "set-cookie"
+        ],
+        "numbers": [],
+        "props": [
+          "get",
+          "getSetCookie"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_f0",
+      "to": "buildUpstreamCookieHeader",
+      "fingerprint": {
+        "strings": [
+          "",
+          ";",
+          "; ",
+          "=",
+          "d",
+          "h"
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "props": [
+          "endsWith",
+          "entries",
+          "indexOf",
+          "join",
+          "match",
+          "push",
+          "replace",
+          "set",
+          "slice",
+          "split",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_W7",
+      "to": "rewriteSetCookieForProxy",
+      "fingerprint": {
+        "strings": [
+          "",
+          ";",
+          "; ",
+          "=",
+          "HttpOnly",
+          "Path=/p/",
+          "SameSite=Lax",
+          "Secure",
+          "d",
+          "domain",
+          "expires",
+          "h",
+          "httponly",
+          "max-age",
+          "string"
+        ],
+        "numbers": [
+          "0",
+          "1"
+        ],
+        "props": [
+          "endsWith",
+          "indexOf",
+          "join",
+          "length",
+          "push",
+          "replace",
+          "slice",
+          "split",
+          "test",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_sj",
+      "to": "appendProxiedSetCookies",
+      "fingerprint": {
+        "strings": [
+          "https:",
+          "set-cookie"
+        ],
+        "numbers": [],
+        "props": [
+          "append",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_VX",
+      "to": "isJavaScriptScriptType",
+      "fingerprint": {
+        "strings": [
+          ";",
+          "application/ecmascript",
+          "application/javascript",
+          "application/x-javascript",
+          "module",
+          "text/ecmascript",
+          "text/javascript"
+        ],
+        "numbers": [
+          "0"
+        ],
+        "props": [
+          "includes",
+          "split",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_9",
+      "to": "LOCATION_HOLDER_NAMES",
+      "fingerprint": {
+        "strings": [
+          "document",
+          "globalThis",
+          "window"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_g",
+      "to": "JS_RESERVED_WORDS",
+      "fingerprint": {
+        "strings": [
+          "async",
+          "await",
+          "break",
+          "case",
+          "catch",
+          "class",
+          "const",
+          "continue",
+          "debugger",
+          "default",
+          "delete",
+          "do",
+          "else",
+          "export",
+          "extends",
+          "false",
+          "finally",
+          "for",
+          "function",
+          "if",
+          "import",
+          "in",
+          "instanceof",
+          "let",
+          "new",
+          "null",
+          "of",
+          "return",
+          "static",
+          "super",
+          "switch",
+          "throw",
+          "true",
+          "try",
+          "typeof",
+          "var",
+          "void",
+          "while",
+          "with",
+          "yield"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_r",
+      "to": "CONTROL_PAREN_KEYWORDS",
+      "fingerprint": {
+        "strings": [
+          "for",
+          "if",
+          "while",
+          "with"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_U",
+      "to": "NON_CALL_PAREN_PREDECESSORS",
+      "fingerprint": {
+        "strings": [
+          "",
+          "!",
+          "!=",
+          "!==",
+          "%",
+          "&",
+          "&&",
+          "(",
+          "*",
+          "+",
+          ",",
+          "-",
+          "/",
+          ":",
+          ";",
+          "<",
+          "=",
+          "==",
+          "===",
+          "=>",
+          ">",
+          "?",
+          "??",
+          "[",
+          "^",
+          "async",
+          "await",
+          "case",
+          "catch",
+          "class",
+          "const",
+          "delete",
+          "else",
+          "for",
+          "function",
+          "get",
+          "if",
+          "in",
+          "instanceof",
+          "let"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_K",
+      "to": "LOCATION_PROPERTIES",
+      "fingerprint": {
+        "strings": [
+          "assign",
+          "hash",
+          "host",
+          "hostname",
+          "href",
+          "origin",
+          "pathname",
+          "port",
+          "protocol",
+          "reload",
+          "replace",
+          "search",
+          "toString"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_u",
+      "to": "LOCATION_REWRITE_SKIP_PREDECESSORS",
+      "fingerprint": {
+        "strings": [
+          ".",
+          "...",
+          "?.",
+          "catch",
+          "class",
+          "const",
+          "delete",
+          "export",
+          "function",
+          "import",
+          "let",
+          "new",
+          "var"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_0",
+      "to": "VALUE_POSITION_PREDECESSORS",
+      "fingerprint": {
+        "strings": [
+          "!=",
+          "!==",
+          "&&",
+          "+",
+          "=",
+          "==",
+          "===",
+          "?",
+          "??",
+          "return",
+          "||"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_x",
+      "to": "REGEX_ALLOWED_AFTER_KEYWORDS",
+      "fingerprint": {
+        "strings": [
+          "await",
+          "case",
+          "default",
+          "delete",
+          "do",
+          "else",
+          "export",
+          "in",
+          "instanceof",
+          "new",
+          "of",
+          "return",
+          "throw",
+          "typeof",
+          "void",
+          "yield"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_I",
+      "to": "REGEX_ALLOWED_AFTER_PUNCTUATORS",
+      "fingerprint": {
+        "strings": [
+          "!",
+          "!=",
+          "!==",
+          "%",
+          "&",
+          "&&",
+          "(",
+          "*",
+          "+",
+          ",",
+          "-",
+          ":",
+          ";",
+          "<",
+          "=",
+          "==",
+          "===",
+          "=>",
+          ">",
+          "?",
+          "??",
+          "[",
+          "^",
+          "{",
+          "|",
+          "||",
+          "~"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_zh",
+      "to": "isIdentifierStartCode",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "122",
+          "36",
+          "65",
+          "90",
+          "95",
+          "97"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_EO",
+      "to": "isIdentifierPartCode",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "48",
+          "57"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_CV",
+      "to": "rewriteLocationReferencesInCode",
+      "fingerprint": {
+        "strings": [
+          "",
+          "!=",
+          "!==",
+          "&&",
+          "&&=",
+          "(",
+          ")",
+          "+-*/%&|^",
+          ",",
+          ".",
+          "...",
+          ".;,)]}&|?:=!\r\n",
+          "/",
+          ":",
+          "=",
+          "==",
+          "===",
+          "=>",
+          "?",
+          "?.",
+          "??",
+          "??=",
+          "INCDEC",
+          "NUM",
+          "REGEX",
+          "STR",
+          "[",
+          "__nova_loc",
+          "__nova_loc:",
+          "const",
+          "dgimsuvy",
+          "document",
+          "let",
+          "location",
+          "parent",
+          "self",
+          "string",
+          "top",
+          "var",
+          "{"
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "10",
+          "11",
+          "12",
+          "1200",
+          "123",
+          "124",
+          "125",
+          "13",
+          "2",
+          "240",
+          "3",
+          "32",
+          "33",
+          "34",
+          "36",
+          "38",
+          "39",
+          "40"
+        ],
+        "props": [
+          "charCodeAt",
+          "end",
+          "has",
+          "includes",
+          "isCallCandidate",
+          "isControl",
+          "join",
+          "length",
+          "min",
+          "optional",
+          "pop",
+          "prop",
+          "push",
+          "replace",
+          "replacement",
+          "slice",
+          "startsWith",
+          "test"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_c0",
+      "to": "rewriteScriptLocationReferences",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_ax",
+      "to": "decodeHtmlEntities",
+      "fingerprint": {
+        "strings": [
+          "\"",
+          "#",
+          "#x",
+          "&",
+          "'",
+          "<",
+          ">",
+          "amp",
+          "apos",
+          "gt",
+          "lt",
+          "quot",
+          "string"
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "10",
+          "1114111",
+          "16",
+          "2"
+        ],
+        "props": [
+          "fromCodePoint",
+          "includes",
+          "isFinite",
+          "parseInt",
+          "replace",
+          "slice",
+          "startsWith",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Pb",
+      "to": "rewriteUrlForProxy",
+      "fingerprint": {
+        "strings": [
+          "",
+          "/",
+          "number",
+          "string"
+        ],
+        "numbers": [
+          "1"
+        ],
+        "props": [
+          "blockedCount",
+          "enabled",
+          "hash",
+          "hostname",
+          "pathname",
+          "replace",
+          "search",
+          "startsWith",
+          "strict",
+          "toLowerCase",
+          "toString",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_c4",
+      "to": "buildBlockedPagePath",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [
+          "0",
+          "120"
+        ],
+        "props": [
+          "hostname",
+          "slice"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_kZ",
+      "to": "rewriteRefreshContent",
+      "fingerprint": {
+        "strings": [
+          "",
+          "$2"
+        ],
+        "numbers": [
+          "1",
+          "2"
+        ],
+        "props": [
+          "match",
+          "replace",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_cI",
+      "to": "rewriteSrcset",
+      "fingerprint": {
+        "strings": [
+          "",
+          "(",
+          ")",
+          ",",
+          ", ",
+          "string"
+        ],
+        "numbers": [
+          "0"
+        ],
+        "props": [
+          "endsWith",
+          "join",
+          "length",
+          "push",
+          "replace",
+          "slice",
+          "test",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_o3",
+      "to": "rewriteCssUrls",
+      "fingerprint": {
+        "strings": [
+          "",
+          "<\\/style",
+          "@IMPORT",
+          "@import",
+          "URL(",
+          "url(",
+          "url(\"data:,\")"
+        ],
+        "numbers": [],
+        "props": [
+          "hostname",
+          "includes",
+          "origin",
+          "replace",
+          "startsWith",
+          "test",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_lE",
+      "to": "rewriteHlsManifest",
+      "fingerprint": {
+        "strings": [
+          "",
+          "\n",
+          "#"
+        ],
+        "numbers": [],
+        "props": [
+          "hostname",
+          "join",
+          "map",
+          "replace",
+          "split",
+          "startsWith",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_en",
+      "to": "rewriteDashManifest",
+      "fingerprint": {
+        "strings": [
+          "",
+          "BaseURL"
+        ],
+        "numbers": [],
+        "props": [
+          "hostname",
+          "includes",
+          "replace",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_od",
+      "to": "renderErrorPageHtml",
+      "fingerprint": {
+        "strings": [
+          "",
+          "NOVA PROXY"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_k9",
+      "to": "createHtmlResponseHeaders",
+      "fingerprint": {
+        "strings": [
+          "",
+          "SAMEORIGIN",
+          "cache-control",
+          "content-security-policy",
+          "content-type",
+          "no-store",
+          "nosniff",
+          "referrer-policy",
+          "same-origin",
+          "text/html; charset=utf-8",
+          "x-content-type-options",
+          "x-frame-options",
+          "x-nova-proxy",
+          "x-robots-tag"
+        ],
+        "numbers": [
+          "200"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Ox",
+      "to": "isDocumentNavigationRequest",
+      "fingerprint": {
+        "strings": [
+          "",
+          "accept",
+          "application/xhtml+xml",
+          "document",
+          "empty",
+          "iframe",
+          "sec-fetch-dest",
+          "text/html"
+        ],
+        "numbers": [],
+        "props": [
+          "get",
+          "headers",
+          "includes",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Bm",
+      "to": "looksLikeJson",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "0",
+          "1",
+          "10",
+          "123",
+          "13",
+          "187",
+          "191",
+          "2",
+          "239",
+          "256",
+          "3",
+          "32",
+          "9",
+          "91"
+        ],
+        "props": [
+          "byteLength",
+          "length",
+          "min"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_zb",
+      "to": "detectHtmlCharset",
+      "fingerprint": {
+        "strings": [
+          "latin1",
+          "utf-8"
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "1024"
+        ],
+        "props": [
+          "decode",
+          "match",
+          "slice"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_QP",
+      "to": "sanitizeWebSocketCloseCode",
+      "fingerprint": {
+        "strings": [
+          "number"
+        ],
+        "numbers": [
+          "1000",
+          "3000",
+          "4999"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_vd",
+      "to": "proxyWebSocket",
+      "fingerprint": {
+        "strings": [
+          "",
+          "Client error",
+          "GET",
+          "Upstream error",
+          "Upstream rejected WebSocket upgrade",
+          "accept-language",
+          "close",
+          "cookie",
+          "error",
+          "message",
+          "sec-websocket-protocol",
+          "user-agent",
+          "websocket",
+          "x-nova-proxy"
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "101",
+          "1011",
+          "400",
+          "502"
+        ],
+        "props": [
+          "accept",
+          "addEventListener",
+          "body",
+          "close",
+          "code",
+          "data",
+          "get",
+          "headers",
+          "hostname",
+          "method",
+          "origin",
+          "reason",
+          "send",
+          "set",
+          "status",
+          "toString",
+          "upgrade",
+          "webSocket"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_DD",
+      "to": "createHtmlRewriter",
+      "fingerprint": {
+        "strings": [
+          "",
+          "#",
+          "*",
+          "0",
+          "1",
+          "GET",
+          "POST",
+          "URL(",
+          "[background]",
+          "[style]",
+          "_blank",
+          "a, area",
+          "action",
+          "apple-touch-icon",
+          "application/x-www-form-urlencoded",
+          "audio",
+          "autofocus",
+          "background",
+          "base",
+          "body",
+          "button",
+          "button, input",
+          "content",
+          "credentialless",
+          "crossorigin",
+          "data-nova-blank",
+          "enctype",
+          "form",
+          "formaction",
+          "formmethod",
+          "formtarget",
+          "head",
+          "href",
+          "http-equiv",
+          "icon",
+          "iframe",
+          "img",
+          "input",
+          "integrity",
+          "link"
+        ],
+        "numbers": [
+          "0"
+        ],
+        "props": [
+          "adblockEnabled",
+          "adblockFilter",
+          "adblockMode",
+          "attributes",
+          "before",
+          "blockedCount",
+          "bootTag",
+          "cosmeticEnabled",
+          "enabled",
+          "filter",
+          "getAttribute",
+          "has",
+          "hostname",
+          "html",
+          "includes",
+          "isDocumentNavigation",
+          "jsEnabled",
+          "lastInTextNode",
+          "length",
+          "on",
+          "onEndTag",
+          "origin",
+          "prefix",
+          "prepend",
+          "remaining",
+          "remove",
+          "removeAttribute",
+          "replace",
+          "rewriter",
+          "setAttribute",
+          "some",
+          "split",
+          "startsWith",
+          "strict",
+          "tagName",
+          "test",
+          "text",
+          "toLowerCase",
+          "toString",
+          "toUpperCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Ep",
+      "to": "rewriteHtmlResponse",
+      "fingerprint": {
+        "strings": [
+          "",
+          "application/json; charset=utf-8",
+          "cache-control",
+          "content-type",
+          "no-store",
+          "refresh",
+          "text/html; charset=utf-8",
+          "utf-8",
+          "x-nova-proxy",
+          "x-nova-upstream-status",
+          "x-robots-tag",
+          "接続先からHTMLを取得しましたが、表示できる内容が空でした。"
+        ],
+        "numbers": [
+          "200",
+          "502"
+        ],
+        "props": [
+          "body",
+          "bootTag",
+          "decode",
+          "get",
+          "headers",
+          "hostname",
+          "isDocumentNavigation",
+          "jsEnabled",
+          "origin",
+          "prefix",
+          "rewriter",
+          "set",
+          "status",
+          "test",
+          "text",
+          "toLowerCase",
+          "transform",
+          "trim",
+          "wasBootInjected"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_cK",
+      "to": "handleProxyRequest",
+      "fingerprint": {
+        "strings": [
+          "",
+          "*",
+          "+json",
+          "+xml",
+          ".css",
+          ".js",
+          ".m3u8",
+          ".mjs",
+          ".mpd",
+          ";",
+          "Content-Type不明",
+          "DELETE",
+          "Expected Upgrade: websocket",
+          "GET",
+          "GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS",
+          "HEAD",
+          "JavaScript disabled in safe mode",
+          "Method not allowed",
+          "OPTIONS",
+          "PATCH",
+          "POST",
+          "PUT",
+          "Resource type blocked",
+          "Resource unavailable",
+          "WebSocket disabled in safe mode",
+          "accept",
+          "accept-language",
+          "accept-ranges",
+          "access-control-allow-headers",
+          "access-control-allow-methods",
+          "access-control-allow-origin",
+          "access-control-request-headers",
+          "application/dash+xml",
+          "application/dash+xml; charset=utf-8",
+          "application/ecmascript",
+          "application/font-sfnt",
+          "application/javascript",
+          "application/javascript; charset=utf-8",
+          "application/json",
+          "application/manifest+json"
+        ],
+        "numbers": [
+          "0",
+          "10",
+          "200",
+          "204",
+          "206",
+          "301",
+          "302",
+          "303",
+          "304",
+          "307",
+          "308",
+          "400",
+          "403",
+          "405",
+          "415",
+          "416",
+          "426",
+          "502"
+        ],
+        "props": [
+          "adblockEnabled",
+          "adblockFilter",
+          "adblockMode",
+          "body",
+          "bytes",
+          "cosmeticEnabled",
+          "decode",
+          "delete",
+          "enabled",
+          "endsWith",
+          "entries",
+          "exceeded",
+          "get",
+          "has",
+          "headers",
+          "hostname",
+          "includes",
+          "isDocumentNavigation",
+          "isWsRoute",
+          "jsEnabled",
+          "length",
+          "location",
+          "message",
+          "method",
+          "needsTrailingSlashRedirect",
+          "ok",
+          "origin",
+          "pathname",
+          "prefix",
+          "redirect",
+          "remaining",
+          "replace",
+          "set",
+          "split",
+          "startsWith",
+          "status",
+          "stream",
+          "strict",
+          "target",
+          "test"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_gD",
+      "to": "handleClearCookiesRequest",
+      "fingerprint": {
+        "strings": [
+          "",
+          "1",
+          ";",
+          "; Secure",
+          "=",
+          "POST",
+          "POST only",
+          "__np_",
+          "application/json; charset=utf-8",
+          "cache-control",
+          "content-type",
+          "cookie",
+          "https:",
+          "no-store",
+          "nosniff",
+          "referer",
+          "set-cookie",
+          "x-content-type-options",
+          "x-nova-shell",
+          "このAPIはNOVA本体からのみ利用できます。"
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "200",
+          "403",
+          "405"
+        ],
+        "props": [
+          "append",
+          "cleared",
+          "error",
+          "get",
+          "headers",
+          "indexOf",
+          "method",
+          "ok",
+          "origin",
+          "protocol",
+          "slice",
+          "split",
+          "startsWith",
+          "status",
+          "stringify",
+          "trim",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_MH",
+      "to": "handlePageRedirectRequest",
+      "fingerprint": {
+        "strings": [
+          "1",
+          "GET",
+          "GET only",
+          "HEAD",
+          "js",
+          "url",
+          "不正なURLです。"
+        ],
+        "numbers": [
+          "302",
+          "400",
+          "405"
+        ],
+        "props": [
+          "get",
+          "headers",
+          "hostname",
+          "method",
+          "origin",
+          "redirect",
+          "searchParams",
+          "status",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_lI",
+      "to": "handleBlockedPageRequest",
+      "fingerprint": {
+        "strings": [
+          "host",
+          "不明なドメイン"
+        ],
+        "numbers": [
+          "403"
+        ],
+        "props": [
+          "get",
+          "headers",
+          "origin",
+          "searchParams",
+          "status",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_ml",
+      "to": "handleSearchRequest",
+      "fingerprint": {
+        "strings": [
+          "",
+          "1",
+          "10",
+          "Brave Search APIへの接続に失敗しました。",
+          "GET",
+          "GET only",
+          "JP",
+          "application/json",
+          "count",
+          "country",
+          "https://api.search.brave.com/res/v1/web/search",
+          "ja",
+          "ja-JP",
+          "moderate",
+          "q",
+          "referer",
+          "safesearch",
+          "search_lang",
+          "ui_lang",
+          "x-nova-shell",
+          "x-subscription-token",
+          "このAPIはNOVA本体からのみ利用できます。",
+          "タイトルなし",
+          "検索語は1〜600文字で指定してください。"
+        ],
+        "numbers": [
+          "0",
+          "10",
+          "1200",
+          "180",
+          "300",
+          "400",
+          "403",
+          "405",
+          "502",
+          "600"
+        ],
+        "props": [
+          "BRAVE_SEARCH_API_KEY",
+          "accept",
+          "configured",
+          "description",
+          "domain",
+          "error",
+          "filter",
+          "get",
+          "headers",
+          "json",
+          "length",
+          "map",
+          "meta_url",
+          "method",
+          "ok",
+          "origin",
+          "profile",
+          "query",
+          "results",
+          "searchParams",
+          "set",
+          "slice",
+          "startsWith",
+          "status",
+          "test",
+          "title",
+          "url",
+          "web"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_G8",
+      "to": "serveStaticAsset",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "ASSETS",
+          "body",
+          "entries",
+          "fetch",
+          "headers",
+          "method",
+          "set",
+          "status",
+          "toString",
+          "url"
+        ]
+      }
+    }
+  ],
+  "public/app.js": [
+    {
+      "kind": "const",
+      "from": "_8",
+      "to": "byId",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "getElementById"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_a",
+      "to": "JS_PROXY_PREFIX",
+      "fingerprint": {
+        "strings": [
+          "/p/js/https/"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_L",
+      "to": "NO_JS_PROXY_PREFIX",
+      "fingerprint": {
+        "strings": [
+          "/p/https/"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_s7",
+      "to": "settings",
+      "fingerprint": {
+        "strings": [
+          "auto",
+          "google",
+          "standard"
+        ],
+        "numbers": [
+          "380"
+        ],
+        "props": [
+          "adblockAllowlist",
+          "adblockEnabled",
+          "adblockMode",
+          "cosmetic",
+          "drawerWidth",
+          "engine",
+          "jsEnabled",
+          "showBookmarksBar",
+          "swLargeScriptRewrite",
+          "ua"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_y7",
+      "to": "saveSettings",
+      "fingerprint": {
+        "strings": [
+          "nova-prefs-v52"
+        ],
+        "numbers": [],
+        "props": [
+          "setItem",
+          "stringify"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_z4",
+      "to": "setCookie",
+      "fingerprint": {
+        "strings": [
+          "",
+          "; Secure",
+          "https:"
+        ],
+        "numbers": [],
+        "props": [
+          "cookie",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_oY",
+      "to": "syncPreferenceCookies",
+      "fingerprint": {
+        "strings": [
+          ",",
+          "0",
+          "1",
+          "__nova_ab_allow",
+          "__nova_ab_mode",
+          "__nova_adblock",
+          "__nova_cosmetic",
+          "__nova_ua"
+        ],
+        "numbers": [],
+        "props": [
+          "adblockAllowlist",
+          "adblockEnabled",
+          "adblockMode",
+          "cosmetic",
+          "join",
+          "ua"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_xY",
+      "to": "appState",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "0",
+          "1"
+        ],
+        "props": [
+          "active",
+          "adblockHits",
+          "closedTabs",
+          "nextId",
+          "swReady",
+          "tabs"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Uw",
+      "to": "isAdblockAllowlisted",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [],
+        "props": [
+          "adblockAllowlist",
+          "endsWith",
+          "replace",
+          "some",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_gh",
+      "to": "updateAdblockUi",
+      "fingerprint": {
+        "strings": [
+          "",
+          "ab-chip",
+          "adblockAllowList",
+          "adblockBadge",
+          "button",
+          "click",
+          "paused",
+          "span",
+          "toggleSiteAdblockBtn",
+          "×",
+          "⏸ このサイトで広告ブロックを一時停止",
+          "一時停止を解除"
+        ],
+        "numbers": [
+          "0"
+        ],
+        "props": [
+          "adblockAllowlist",
+          "adblockEnabled",
+          "addEventListener",
+          "append",
+          "classList",
+          "className",
+          "createElement",
+          "disabled",
+          "filter",
+          "history",
+          "hostname",
+          "index",
+          "replace",
+          "replaceChildren",
+          "test",
+          "textContent",
+          "title",
+          "toLowerCase",
+          "toggle",
+          "type",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_nJ",
+      "to": "incrementAdblockHits",
+      "fingerprint": {
+        "strings": [
+          "adblockCount"
+        ],
+        "numbers": [
+          "1"
+        ],
+        "props": [
+          "adblockHits",
+          "textContent"
+        ]
+      }
+    },
+    {
+      "kind": "let",
+      "from": "_cE",
+      "to": "browsingHistory",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "let",
+      "from": "_cK",
+      "to": "bookmarks",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_FD",
+      "to": "saveBookmarks",
+      "fingerprint": {
+        "strings": [
+          "nova-bookmarks"
+        ],
+        "numbers": [],
+        "props": [
+          "setItem",
+          "stringify"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_j",
+      "to": "getActiveTab",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "active",
+          "find",
+          "id",
+          "tabs"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_k",
+      "to": "BASE32_ALPHABET",
+      "fingerprint": {
+        "strings": [
+          "abcdefghijklmnopqrstuvwxyz234567"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_g",
+      "to": "encodeBase32",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "255",
+          "31",
+          "5",
+          "8"
+        ],
+        "props": [
+          "charCodeAt",
+          "length"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_1",
+      "to": "decodeBase32",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "255",
+          "5",
+          "8"
+        ],
+        "props": [
+          "fromCharCode",
+          "indexOf",
+          "length",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_6",
+      "to": "encodeHostnameLabel",
+      "fingerprint": {
+        "strings": [
+          "",
+          "h0"
+        ],
+        "numbers": [],
+        "props": [
+          "replace",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_9",
+      "to": "decodeHostnameLabel",
+      "fingerprint": {
+        "strings": [
+          "",
+          "+",
+          ".",
+          "..",
+          "/",
+          "=",
+          "string"
+        ],
+        "numbers": [
+          "2",
+          "4"
+        ],
+        "props": [
+          "includes",
+          "length",
+          "repeat",
+          "replace",
+          "slice",
+          "test",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Tz",
+      "to": "buildProxyUrl",
+      "fingerprint": {
+        "strings": [
+          "/"
+        ],
+        "numbers": [],
+        "props": [
+          "hash",
+          "hostname",
+          "jsEnabled",
+          "pathname",
+          "search"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_bc",
+      "to": "decodeProxyUrl",
+      "fingerprint": {
+        "strings": [
+          "/",
+          "/api/page",
+          "url"
+        ],
+        "numbers": [
+          "0",
+          "1"
+        ],
+        "props": [
+          "get",
+          "hash",
+          "indexOf",
+          "length",
+          "origin",
+          "pathname",
+          "search",
+          "searchParams",
+          "slice",
+          "startsWith"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_fy",
+      "to": "setTabStatus",
+      "fingerprint": {
+        "strings": [
+          "message"
+        ],
+        "numbers": [],
+        "props": [
+          "active",
+          "id",
+          "statusMessage",
+          "textContent"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_WJ",
+      "to": "setTabUrl",
+      "fingerprint": {
+        "strings": [
+          "address"
+        ],
+        "numbers": [],
+        "props": [
+          "active",
+          "id",
+          "url",
+          "value"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_eY",
+      "to": "updateBookmarkButton",
+      "fingerprint": {
+        "strings": [
+          "bookmarkBtn",
+          "starred",
+          "★",
+          "☆",
+          "このページをブックマーク",
+          "ブックマークから削除"
+        ],
+        "numbers": [],
+        "props": [
+          "classList",
+          "some",
+          "textContent",
+          "title",
+          "toggle",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_s2",
+      "to": "renderBookmarksBar",
+      "fingerprint": {
+        "strings": [
+          "active-tool",
+          "bm-del",
+          "bm-empty",
+          "bm-item",
+          "bm-label",
+          "bookmarksBar",
+          "bookmarksList",
+          "bookmarksToggle",
+          "button",
+          "click",
+          "div",
+          "hidden",
+          "span",
+          "×",
+          "削除",
+          "左の「＋ 追加」またはアドレスバーの ☆ で現在のページを登録できます"
+        ],
+        "numbers": [
+          "0"
+        ],
+        "props": [
+          "addEventListener",
+          "append",
+          "classList",
+          "className",
+          "createElement",
+          "filter",
+          "length",
+          "replaceChildren",
+          "showBookmarksBar",
+          "stopPropagation",
+          "textContent",
+          "title",
+          "toggle",
+          "type",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_f",
+      "to": "createTab",
+      "fingerprint": {
+        "strings": [
+          "",
+          "div",
+          "tab-pane hidden",
+          "tabs",
+          "viewport",
+          "待機中",
+          "新しいタブ"
+        ],
+        "numbers": [
+          "0",
+          "1"
+        ],
+        "props": [
+          "append",
+          "className",
+          "createElement",
+          "dataset",
+          "favicon",
+          "frame",
+          "history",
+          "id",
+          "index",
+          "loading",
+          "navigationToken",
+          "nextId",
+          "pane",
+          "push",
+          "scrollLeft",
+          "scrollWidth",
+          "statusMessage",
+          "tabId",
+          "tabs",
+          "title",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_h",
+      "to": "activateTab",
+      "fingerprint": {
+        "strings": [
+          "",
+          "address",
+          "hidden",
+          "message",
+          "待機中"
+        ],
+        "numbers": [],
+        "props": [
+          "active",
+          "classList",
+          "find",
+          "id",
+          "pane",
+          "statusMessage",
+          "tabs",
+          "textContent",
+          "toggle",
+          "url",
+          "value"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_n",
+      "to": "closeTab",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "0",
+          "1",
+          "20"
+        ],
+        "props": [
+          "active",
+          "closedTabs",
+          "findIndex",
+          "frame",
+          "id",
+          "length",
+          "min",
+          "navigationToken",
+          "pane",
+          "remove",
+          "slice",
+          "splice",
+          "tabs",
+          "title",
+          "unshift",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_WW",
+      "to": "reopenClosedTab",
+      "fingerprint": {
+        "strings": [
+          "復元できる閉じたタブがありません"
+        ],
+        "numbers": [],
+        "props": [
+          "closedTabs",
+          "shift",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_OK",
+      "to": "setServiceWorkerStatus",
+      "fingerprint": {
+        "strings": [
+          "pill-active",
+          "swStatus"
+        ],
+        "numbers": [],
+        "props": [
+          "classList",
+          "swReady",
+          "textContent",
+          "toggle"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_o8",
+      "to": "postMessageToServiceWorker",
+      "fingerprint": {
+        "strings": [
+          "/p/js/",
+          "serviceWorker"
+        ],
+        "numbers": [],
+        "props": [
+          "catch",
+          "controller",
+          "getRegistration",
+          "postMessage",
+          "serviceWorker",
+          "then"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_J8",
+      "to": "registerServiceWorker",
+      "fingerprint": {
+        "strings": [
+          "/p/js/",
+          "/sw.js",
+          "activated",
+          "none",
+          "nova:sw-config",
+          "redundant",
+          "serviceWorker",
+          "statechange",
+          "待機",
+          "未対応",
+          "登録失敗",
+          "稼働中",
+          "起動中..."
+        ],
+        "numbers": [
+          "4000"
+        ],
+        "props": [
+          "active",
+          "addEventListener",
+          "installing",
+          "postMessage",
+          "register",
+          "removeEventListener",
+          "scope",
+          "serviceWorker",
+          "state",
+          "swLargeScriptRewrite",
+          "type",
+          "updateViaCache",
+          "waiting"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_w",
+      "to": "clearSiteData",
+      "fingerprint": {
+        "strings": [
+          "/p/__clear_cookies",
+          "1",
+          "POST",
+          "__np_c_",
+          "__np_idb_",
+          "__np_ls_",
+          "__np_ss_",
+          "function",
+          "nova-rw-",
+          "nova:sw-clear-cache",
+          "same-origin",
+          "x-nova-shell"
+        ],
+        "numbers": [
+          "0",
+          "1"
+        ],
+        "props": [
+          "cacheCount",
+          "caches",
+          "cleared",
+          "cookieCount",
+          "credentials",
+          "databases",
+          "delete",
+          "deleteDatabase",
+          "headers",
+          "idbCount",
+          "json",
+          "key",
+          "keys",
+          "length",
+          "method",
+          "name",
+          "push",
+          "removeItem",
+          "startsWith",
+          "storageCount",
+          "type"
+        ]
+      }
+    },
+    {
+      "kind": "let",
+      "from": "_X",
+      "to": "draggedTabId",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_o",
+      "to": "clearTabDragStyles",
+      "fingerprint": {
+        "strings": [
+          "#tabs .tab",
+          "drag-over-left",
+          "drag-over-right",
+          "dragging"
+        ],
+        "numbers": [],
+        "props": [
+          "classList",
+          "forEach",
+          "querySelectorAll",
+          "remove"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_kS",
+      "to": "moveTab",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "0",
+          "1"
+        ],
+        "props": [
+          "findIndex",
+          "id",
+          "length",
+          "max",
+          "min",
+          "splice",
+          "tabs"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Ri",
+      "to": "renderTabs",
+      "fingerprint": {
+        "strings": [
+          "",
+          " active",
+          "aria-label",
+          "auxclick",
+          "button",
+          "click",
+          "div",
+          "drag-over-left",
+          "drag-over-right",
+          "dragend",
+          "dragging",
+          "dragleave",
+          "dragover",
+          "dragstart",
+          "drop",
+          "error",
+          "img",
+          "mousedown",
+          "move",
+          "span",
+          "tab",
+          "tab-close",
+          "tab-icon",
+          "tab-spinner",
+          "tab-title",
+          "tabs",
+          "text/plain",
+          "×",
+          "タブを閉じる",
+          "新しいタブ"
+        ],
+        "numbers": [
+          "1",
+          "2"
+        ],
+        "props": [
+          "active",
+          "add",
+          "addEventListener",
+          "alt",
+          "append",
+          "button",
+          "classList",
+          "className",
+          "clientX",
+          "createElement",
+          "dataTransfer",
+          "dataset",
+          "draggable",
+          "dropEffect",
+          "effectAllowed",
+          "favicon",
+          "forEach",
+          "getBoundingClientRect",
+          "id",
+          "isFinite",
+          "left",
+          "loading",
+          "preventDefault",
+          "remove",
+          "replaceChildren",
+          "setAttribute",
+          "setData",
+          "src",
+          "stopPropagation",
+          "tabId",
+          "tabs",
+          "textContent",
+          "title",
+          "toggle",
+          "type",
+          "url",
+          "width"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_I5",
+      "to": "renderHistoryList",
+      "fingerprint": {
+        "strings": [
+          "address",
+          "button",
+          "click",
+          "hidden",
+          "history-item",
+          "historyList",
+          "historyPanel",
+          "p",
+          "sec-note",
+          "履歴はまだありません。"
+        ],
+        "numbers": [
+          "0",
+          "50"
+        ],
+        "props": [
+          "add",
+          "addEventListener",
+          "append",
+          "classList",
+          "className",
+          "createElement",
+          "length",
+          "replaceChildren",
+          "slice",
+          "textContent",
+          "value"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Ye",
+      "to": "addToHistory",
+      "fingerprint": {
+        "strings": [
+          "nova-history"
+        ],
+        "numbers": [
+          "0",
+          "120"
+        ],
+        "props": [
+          "filter",
+          "setItem",
+          "slice",
+          "stringify"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_t",
+      "to": "pushHistoryEntry",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "0",
+          "1"
+        ],
+        "props": [
+          "history",
+          "index",
+          "length",
+          "push",
+          "slice",
+          "title"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_YJ",
+      "to": "handleTabUrlChange",
+      "fingerprint": {
+        "strings": [
+          "",
+          "page"
+        ],
+        "numbers": [
+          "0"
+        ],
+        "props": [
+          "history",
+          "hostname",
+          "index",
+          "kind",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_rO",
+      "to": "normalizeHttpsUrl",
+      "fingerprint": {
+        "strings": [
+          "",
+          "HTTPSのURLを入力してください。",
+          "https://"
+        ],
+        "numbers": [],
+        "props": [
+          "test",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_yb",
+      "to": "buildSearchUrl",
+      "fingerprint": {
+        "strings": [
+          "bing",
+          "brave",
+          "duckduckgo",
+          "google"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_q",
+      "to": "createLoadingElement",
+      "fingerprint": {
+        "strings": [
+          "div",
+          "loading-state",
+          "ページを取得しています..."
+        ],
+        "numbers": [],
+        "props": [
+          "className",
+          "createElement",
+          "textContent"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_tq",
+      "to": "showTabLoading",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "frame",
+          "loading",
+          "pane",
+          "replaceChildren"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Bd",
+      "to": "renderWelcomePage",
+      "fingerprint": {
+        "strings": [
+          "",
+          "[data-url]",
+          "click",
+          "待機中"
+        ],
+        "numbers": [
+          "1"
+        ],
+        "props": [
+          "addEventListener",
+          "dataset",
+          "favicon",
+          "forEach",
+          "frame",
+          "innerHTML",
+          "loading",
+          "navigationToken",
+          "pane",
+          "querySelectorAll",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Zn",
+      "to": "showTabError",
+      "fingerprint": {
+        "strings": [
+          "0",
+          "button",
+          "click",
+          "div",
+          "error",
+          "error-actions",
+          "error-btn",
+          "error-btn secondary",
+          "error-wrap",
+          "jsToggle",
+          "↻ 再読み込み",
+          "エラー",
+          "接続できません: ",
+          "🛡 このタブをJS OFF（安全モード）で開く"
+        ],
+        "numbers": [],
+        "props": [
+          "addEventListener",
+          "append",
+          "checked",
+          "className",
+          "createElement",
+          "frame",
+          "jsEnabled",
+          "loading",
+          "padding",
+          "pane",
+          "replaceChildren",
+          "style",
+          "test",
+          "textContent",
+          "type",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_0",
+      "to": "handleFrameLoad",
+      "fingerprint": {
+        "strings": [
+          "",
+          "#",
+          "1",
+          "[data-nova-error]",
+          "a[href]",
+          "auto",
+          "click",
+          "data-nova-blank",
+          "href",
+          "submit",
+          "このページは相手サイトの制限またはリダイレクトにより表示できませんでした。",
+          "フォーム送信中...",
+          "ページの取得に失敗しました。",
+          "ページの表示確認に失敗しました。"
+        ],
+        "numbers": [
+          "0",
+          "42"
+        ],
+        "props": [
+          "TEXT_NODE",
+          "addEventListener",
+          "altKey",
+          "button",
+          "contentDocument",
+          "contentWindow",
+          "ctrlKey",
+          "defaultPrevented",
+          "getAttribute",
+          "hostname",
+          "href",
+          "index",
+          "innerText",
+          "loading",
+          "location",
+          "metaKey",
+          "nodeType",
+          "openNewTab",
+          "parentElement",
+          "preventDefault",
+          "querySelector",
+          "shiftKey",
+          "slice",
+          "startsWith",
+          "stopImmediatePropagation",
+          "stopPropagation",
+          "target",
+          "test",
+          "textContent",
+          "title",
+          "toLowerCase",
+          "trim",
+          "ua"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_VV",
+      "to": "loadUrlInTab",
+      "fingerprint": {
+        "strings": [
+          "",
+          "HTTPSのURLのみ利用できます。",
+          "NOVA Proxy page",
+          "URLを入力してください。",
+          "__nova_nav_bounces",
+          "__nova_reload_guard",
+          "allow",
+          "allow-same-origin allow-forms allow-downloads",
+          "allowfullscreen",
+          "error",
+          "https:",
+          "iframe",
+          "iframeの読み込みに失敗しました。",
+          "load",
+          "loading-overlay",
+          "page",
+          "page-frame",
+          "referrerpolicy",
+          "same-origin",
+          "sandbox",
+          "ページの読み込みがタイムアウトしました。",
+          "接続中...",
+          "準備中..."
+        ],
+        "numbers": [
+          "25000"
+        ],
+        "props": [
+          "add",
+          "addEventListener",
+          "classList",
+          "className",
+          "createElement",
+          "favicon",
+          "frame",
+          "hostname",
+          "isConnected",
+          "jsEnabled",
+          "kind",
+          "loading",
+          "message",
+          "navigationToken",
+          "pane",
+          "protocol",
+          "remove",
+          "removeItem",
+          "replace",
+          "replaceChildren",
+          "setAttribute",
+          "src",
+          "statusMessage",
+          "title",
+          "toLowerCase",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Vb",
+      "to": "renderBraveSearchResults",
+      "fingerprint": {
+        "strings": [
+          "",
+          "article",
+          "brave-search",
+          "button",
+          "click",
+          "div",
+          "empty-results",
+          "h2",
+          "p",
+          "result-card",
+          "result-domain",
+          "result-title",
+          "search-heading",
+          "search-results",
+          "検索結果がありませんでした。",
+          "検索結果はNOVA内に表示されています。",
+          "説明はありません。"
+        ],
+        "numbers": [
+          "0",
+          "42"
+        ],
+        "props": [
+          "addEventListener",
+          "append",
+          "className",
+          "createElement",
+          "description",
+          "domain",
+          "favicon",
+          "frame",
+          "isArray",
+          "kind",
+          "length",
+          "loading",
+          "pane",
+          "query",
+          "replaceChildren",
+          "results",
+          "slice",
+          "textContent",
+          "title",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_fA",
+      "to": "performSearch",
+      "fingerprint": {
+        "strings": [
+          "/api/search?q=",
+          "1",
+          "Brave Search APIでエラーが発生しました。",
+          "Braveで検索中...",
+          "brave",
+          "searchEngine",
+          "x-nova-shell",
+          "検索に失敗しました。"
+        ],
+        "numbers": [],
+        "props": [
+          "configured",
+          "error",
+          "headers",
+          "json",
+          "message",
+          "navigationToken",
+          "ok",
+          "trim",
+          "value"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_FE",
+      "to": "navigateToHistoryEntry",
+      "fingerprint": {
+        "strings": [
+          "brave",
+          "brave-search"
+        ],
+        "numbers": [],
+        "props": [
+          "kind",
+          "query",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_qz",
+      "to": "handleAddressInput",
+      "fingerprint": {
+        "strings": [
+          "",
+          "HTTPSのURLのみ利用できます。",
+          "brave",
+          "nova-search://brave",
+          "nova://settings",
+          "q"
+        ],
+        "numbers": [],
+        "props": [
+          "get",
+          "message",
+          "searchParams",
+          "startsWith",
+          "test",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_x",
+      "to": "DEFAULT_DRAWER_WIDTH",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "380"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_G",
+      "to": "MIN_DRAWER_WIDTH",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "280"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "let",
+      "from": "_tJ",
+      "to": "ignoreDocumentClicksUntil",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "0"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_v",
+      "to": "clampDrawerWidth",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "0.94",
+          "1200"
+        ],
+        "props": [
+          "floor",
+          "innerWidth",
+          "max",
+          "min",
+          "round"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_V",
+      "to": "applyDrawerWidth",
+      "fingerprint": {
+        "strings": [
+          "settingsDrawer"
+        ],
+        "numbers": [],
+        "props": [
+          "drawerWidth",
+          "style",
+          "width"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_wA",
+      "to": "openSettingsDrawer",
+      "fingerprint": {
+        "strings": [
+          "hidden",
+          "historyPanel",
+          "settingsDrawer"
+        ],
+        "numbers": [],
+        "props": [
+          "add",
+          "classList",
+          "drawerWidth",
+          "remove"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Qb",
+      "to": "getBookmarkableUrl",
+      "fingerprint": {
+        "strings": [
+          "",
+          "address"
+        ],
+        "numbers": [],
+        "props": [
+          "test",
+          "trim",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_r8",
+      "to": "toggleCurrentPageBookmark",
+      "fingerprint": {
+        "strings": [
+          "",
+          "このページはすでにブックマーク済みです",
+          "ブックマークから削除しました",
+          "ブックマークするHTTPSページを開いてから押してください",
+          "新しいタブ"
+        ],
+        "numbers": [
+          "0",
+          "30",
+          "40",
+          "80"
+        ],
+        "props": [
+          "filter",
+          "hostname",
+          "showBookmarksBar",
+          "slice",
+          "some",
+          "title",
+          "unshift",
+          "url"
+        ]
+      }
+    }
+  ],
+  "public/nova-boot.js": [
+    {
+      "kind": "const",
+      "from": "_e1",
+      "to": "BOOT_SCRIPT_ELEMENT",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "currentScript"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_T",
+      "to": "PROXY_PREFIX",
+      "fingerprint": {
+        "strings": [
+          "/p/js/https/"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_z",
+      "to": "WEBSOCKET_PROXY_PREFIX",
+      "fingerprint": {
+        "strings": [
+          "/p/ws/https/"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_y",
+      "to": "CONFIGURED_VIRTUAL_ORIGIN",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_b",
+      "to": "ADBLOCK_ENABLED",
+      "fingerprint": {
+        "strings": [
+          "0"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_J",
+      "to": "COSMETIC_FILTERING_ENABLED",
+      "fingerprint": {
+        "strings": [
+          "0"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_W",
+      "to": "STRICT_ADBLOCK_MODE",
+      "fingerprint": {
+        "strings": [
+          "strict"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_v",
+      "to": "TRANSPARENT_PIXEL_DATA_URL",
+      "fingerprint": {
+        "strings": [
+          "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_D",
+      "to": "PROXY_ORIGIN",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "origin"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_6",
+      "to": "PROXY_WEBSOCKET_ORIGIN",
+      "fingerprint": {
+        "strings": [
+          "ws"
+        ],
+        "numbers": [],
+        "props": [
+          "replace"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_w",
+      "to": "ABSOLUTE_PROXY_PREFIX",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_RM",
+      "to": "NATIVE_POST_MESSAGE",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "bind",
+          "postMessage"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_t2",
+      "to": "RAW_LOCAL_STORAGE",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "localStorage"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_KV",
+      "to": "RAW_SESSION_STORAGE",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "sessionStorage"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_u",
+      "to": "BASE32_ALPHABET",
+      "fingerprint": {
+        "strings": [
+          "abcdefghijklmnopqrstuvwxyz234567"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Uh",
+      "to": "encodeBase32",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "255",
+          "31",
+          "5",
+          "8"
+        ],
+        "props": [
+          "charCodeAt",
+          "length"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_k",
+      "to": "decodeBase32",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "255",
+          "5",
+          "8"
+        ],
+        "props": [
+          "fromCharCode",
+          "indexOf",
+          "length",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_hh",
+      "to": "encodeProxyHostname",
+      "fingerprint": {
+        "strings": [
+          "",
+          "h0"
+        ],
+        "numbers": [],
+        "props": [
+          "replace",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_A",
+      "to": "decodeProxyHostSegment",
+      "fingerprint": {
+        "strings": [
+          "",
+          "+",
+          ".",
+          "..",
+          "/",
+          "=",
+          "string"
+        ],
+        "numbers": [
+          "2",
+          "4"
+        ],
+        "props": [
+          "includes",
+          "length",
+          "repeat",
+          "replace",
+          "slice",
+          "test",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Nz",
+      "to": "getVirtualUrl",
+      "fingerprint": {
+        "strings": [
+          "/"
+        ],
+        "numbers": [
+          "0",
+          "1"
+        ],
+        "props": [
+          "hash",
+          "href",
+          "indexOf",
+          "length",
+          "pathname",
+          "search",
+          "slice",
+          "startsWith"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_eS",
+      "to": "getVirtualUrlObject",
+      "fingerprint": {
+        "strings": [
+          "https://example.com/"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Tx",
+      "to": "getVirtualHostname",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [],
+        "props": [
+          "hostname",
+          "replace",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_WN",
+      "to": "proxyUrlToVirtualUrl",
+      "fingerprint": {
+        "strings": [
+          "/",
+          "/p/https/",
+          "string"
+        ],
+        "numbers": [
+          "0",
+          "1"
+        ],
+        "props": [
+          "hash",
+          "indexOf",
+          "length",
+          "origin",
+          "pathname",
+          "search",
+          "slice",
+          "startsWith"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_YK",
+      "to": "isNonProxyableUrl",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "test"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_wm",
+      "to": "isProxyInternalPath",
+      "fingerprint": {
+        "strings": [
+          "/__nova/",
+          "/api/blocked",
+          "/p/https/",
+          "/p/ws/",
+          "/sw.js"
+        ],
+        "numbers": [],
+        "props": [
+          "startsWith"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_ZV",
+      "to": "rewriteUrlForProxy",
+      "fingerprint": {
+        "strings": [
+          "/",
+          "//",
+          "https:"
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "12",
+          "2"
+        ],
+        "props": [
+          "hash",
+          "hostname",
+          "match",
+          "origin",
+          "pathname",
+          "protocol",
+          "search",
+          "startsWith",
+          "test",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_ib",
+      "to": "rewriteWebSocketUrlForProxy",
+      "fingerprint": {
+        "strings": [
+          "",
+          "/",
+          "NOVA Proxyでは wss:// 接続のみ許可されています。",
+          "https:",
+          "wss:"
+        ],
+        "numbers": [],
+        "props": [
+          "hostname",
+          "length",
+          "pathname",
+          "protocol",
+          "proxyUrl",
+          "replace",
+          "search",
+          "slice",
+          "startsWith",
+          "toLowerCase",
+          "trim",
+          "virtualUrl"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Tc",
+      "to": "rewriteSrcsetForProxy",
+      "fingerprint": {
+        "strings": [
+          ",",
+          ", ",
+          "string"
+        ],
+        "numbers": [
+          "0",
+          "1"
+        ],
+        "props": [
+          "join",
+          "map",
+          "search",
+          "slice",
+          "split",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_ac",
+      "to": "notifyParentFrame",
+      "fingerprint": {
+        "strings": [
+          "",
+          "nova:runtime-err",
+          "nova:trace"
+        ],
+        "numbers": [],
+        "props": [
+          "parent",
+          "postMessage",
+          "title",
+          "type",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_Q",
+      "to": "AD_HOST_BLOCKLIST",
+      "fingerprint": {
+        "strings": [
+          "2mdn.net",
+          "33across.com",
+          "a.magsrv.com",
+          "a.moshimo.com",
+          "a.realsrv.com",
+          "ad-cloud.jp",
+          "ad-generation.jp",
+          "ad-maven.com",
+          "ad-nex.com",
+          "ad-stir.com",
+          "ad-v.jp",
+          "ad.a8.net",
+          "ad.dmm.com",
+          "ad.jp.ap.valuecommerce.com",
+          "ad.linksynergy.com",
+          "ad.trafficgate.net",
+          "adcolony.com",
+          "adcrops.net",
+          "adform.net",
+          "adingo.jp",
+          "adingo.jp.eimg.jp",
+          "adm.shinobi.jp",
+          "admatrix.jp",
+          "admaven.com",
+          "adnxs.com",
+          "adroll.com",
+          "adsafeprotected.com",
+          "adservice.google.co.jp",
+          "adservice.google.com",
+          "adskeeper.co.uk",
+          "adskeeper.com",
+          "adsrvr.org",
+          "adsterra.com",
+          "adtdp.com",
+          "adthrive.com",
+          "advertising.com",
+          "adxpansion.com",
+          "agkn.com",
+          "aladdin.genieesspv.jp",
+          "amazon-adsystem.com"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_G",
+      "to": "STRICT_TRACKER_HOST_BLOCKLIST",
+      "fingerprint": {
+        "strings": [
+          "adjust.com",
+          "ads-api.twitter.com",
+          "ads-twitter.com",
+          "amplitude.com",
+          "analytics.tiktok.com",
+          "appsflyer.com",
+          "bam.nr-data.net",
+          "bat.bing.com",
+          "branch.io",
+          "browser.sentry-cdn.com",
+          "bugsnag.com",
+          "c.bing.com",
+          "cdn.onesignal.com",
+          "cdn.segment.com",
+          "clarity.ms",
+          "connect.facebook.net",
+          "crazyegg.com",
+          "fullstory.com",
+          "heapanalytics.com",
+          "hotjar.com",
+          "luckyorange.com",
+          "mc.yandex.ru",
+          "mixpanel.com",
+          "mouseflow.com",
+          "newrelic.com",
+          "onesignal.com",
+          "optimizely.com",
+          "pixel.wp.com",
+          "sc-static.net",
+          "segment.com",
+          "segment.io",
+          "sentry.io",
+          "static.ads-twitter.com",
+          "static.hotjar.com",
+          "stats.wp.com",
+          "tr.snapchat.com"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_F",
+      "to": "AD_PATH_PATTERN",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_bt",
+      "to": "findBlockedHostMatch",
+      "fingerprint": {
+        "strings": [
+          "",
+          "."
+        ],
+        "numbers": [
+          "1"
+        ],
+        "props": [
+          "has",
+          "includes",
+          "indexOf",
+          "replace",
+          "slice",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_iY",
+      "to": "matchesAdPathPattern",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "5"
+        ],
+        "props": [
+          "length",
+          "test"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_cI",
+      "to": "notifyAdblockHit",
+      "fingerprint": {
+        "strings": [
+          "nova:adblock-hit"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_F7",
+      "to": "resolveUrlForBlockCheck",
+      "fingerprint": {
+        "strings": [
+          "/__nova/",
+          "/api/blocked"
+        ],
+        "numbers": [],
+        "props": [
+          "startsWith",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Hw",
+      "to": "getAdBlockMatch",
+      "fingerprint": {
+        "strings": [
+          "",
+          "/",
+          "http:",
+          "https:"
+        ],
+        "numbers": [
+          "0",
+          "32"
+        ],
+        "props": [
+          "hostname",
+          "pathname",
+          "protocol",
+          "replace",
+          "search",
+          "slice",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "let",
+      "from": "_T5",
+      "to": "lastUserGestureAt",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "0"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_D3",
+      "to": "recordUserGesture",
+      "fingerprint": {
+        "strings": [
+          "__nova_reload_guard"
+        ],
+        "numbers": [],
+        "props": [
+          "isTrusted",
+          "now"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Q6",
+      "to": "hasRecentUserGesture",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "2500"
+        ],
+        "props": [
+          "now"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Lc",
+      "to": "isPassiveSignInUrl",
+      "fingerprint": {
+        "strings": [
+          "/checkcookie",
+          "/passive",
+          "/servicelogin",
+          "/signin",
+          "3",
+          "accounts.google.com",
+          "action_handle_signin",
+          "m.youtube.com",
+          "passive",
+          "true",
+          "uilel",
+          "www.youtube.com"
+        ],
+        "numbers": [],
+        "props": [
+          "get",
+          "hostname",
+          "includes",
+          "pathname",
+          "searchParams",
+          "startsWith",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_j",
+      "to": "shouldAllowNavigation",
+      "fingerprint": {
+        "strings": [
+          "",
+          "[]",
+          "__nova_reload_guard",
+          "nav",
+          "reload"
+        ],
+        "numbers": [
+          "1",
+          "12",
+          "3",
+          "5000"
+        ],
+        "props": [
+          "filter",
+          "getItem",
+          "h",
+          "hostname",
+          "isArray",
+          "k",
+          "length",
+          "now",
+          "parse",
+          "push",
+          "replace",
+          "setItem",
+          "slice",
+          "stringify",
+          "t",
+          "toLowerCase",
+          "u"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_HE",
+      "to": "navigateToVirtualUrl",
+      "fingerprint": {
+        "strings": [
+          "",
+          "#",
+          "loc.assign",
+          "loc.replace",
+          "nova:trace"
+        ],
+        "numbers": [
+          "0",
+          "120"
+        ],
+        "props": [
+          "assign",
+          "detail",
+          "event",
+          "hash",
+          "pathname",
+          "replace",
+          "search",
+          "slice",
+          "startsWith",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_Jt",
+      "to": "VIRTUAL_LOCATION",
+      "fingerprint": {
+        "strings": [
+          "",
+          "#",
+          "number",
+          "reload"
+        ],
+        "numbers": [],
+        "props": [
+          "ancestorOrigins",
+          "hash",
+          "host",
+          "hostname",
+          "href",
+          "origin",
+          "pathname",
+          "port",
+          "protocol",
+          "reload",
+          "search",
+          "startsWith",
+          "toPrimitive"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_bp",
+      "to": "disabledTraceLog",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_f",
+      "to": "createNamespacedStorage",
+      "fingerprint": {
+        "strings": [
+          "Storage",
+          "length",
+          "symbol"
+        ],
+        "numbers": [
+          "0"
+        ],
+        "props": [
+          "call",
+          "configurable",
+          "create",
+          "enumerable",
+          "getItem",
+          "hasOwnProperty",
+          "key",
+          "length",
+          "prototype",
+          "push",
+          "removeItem",
+          "setItem",
+          "slice",
+          "startsWith",
+          "toStringTag",
+          "value",
+          "writable"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_vR",
+      "to": "sanitizeFetchInit",
+      "fingerprint": {
+        "strings": [
+          "/",
+          "about:client",
+          "integrity",
+          "mode",
+          "no-cors",
+          "no-referrer",
+          "object",
+          "referrer",
+          "same-origin",
+          "string"
+        ],
+        "numbers": [],
+        "props": [
+          "keys",
+          "origin",
+          "startsWith",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_P9",
+      "to": "hasJsonAcceptHeader",
+      "fingerprint": {
+        "strings": [
+          "",
+          "accept",
+          "json",
+          "object"
+        ],
+        "numbers": [],
+        "props": [
+          "entries",
+          "get",
+          "includes",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_c",
+      "to": "NATIVE_REQUEST",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "Request"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_M2",
+      "to": "NATIVE_REQUEST_URL_GETTER",
+      "fingerprint": {
+        "strings": [
+          "url"
+        ],
+        "numbers": [],
+        "props": [
+          "getOwnPropertyDescriptor",
+          "prototype"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_h2",
+      "to": "NATIVE_FETCH",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "bind",
+          "fetch"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_LU",
+      "to": "trackFetchResponse",
+      "fingerprint": {
+        "strings": [
+          "ad-filter",
+          "blocked",
+          "fetch ERR",
+          "worker",
+          "x-nova-adblock",
+          "x-nova-adblock-host"
+        ],
+        "numbers": [
+          "400"
+        ],
+        "props": [
+          "get",
+          "headers",
+          "status",
+          "then"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_l9",
+      "to": "NATIVE_XHR_OPEN",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "open",
+          "prototype"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_zA",
+      "to": "NATIVE_WINDOW_OPEN",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "open"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_0",
+      "to": "URL_ATTRIBUTE_NAMES",
+      "fingerprint": {
+        "strings": [
+          "action",
+          "formaction",
+          "href",
+          "poster",
+          "src"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_kZ",
+      "to": "NATIVE_SET_ATTRIBUTE",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "prototype",
+          "setAttribute"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_A5",
+      "to": "patchElementUrlProperty",
+      "fingerprint": {
+        "strings": [
+          "/__nova/ad-stub.js",
+          "1",
+          "about:blank",
+          "data-nova-ad-hidden",
+          "iframe",
+          "img",
+          "script",
+          "src"
+        ],
+        "numbers": [],
+        "props": [
+          "call",
+          "configurable",
+          "defineProperty",
+          "enumerable",
+          "get",
+          "getOwnPropertyDescriptor",
+          "prototype",
+          "set",
+          "tagName"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_r9",
+      "to": "neutralizeProperty",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [],
+        "props": [
+          "configurable",
+          "defineProperty",
+          "enumerable",
+          "getOwnPropertyDescriptor",
+          "prototype"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_yO",
+      "to": "rewriteElementUrls",
+      "fingerprint": {
+        "strings": [
+          "a",
+          "action",
+          "audio",
+          "form",
+          "href",
+          "iframe",
+          "img",
+          "integrity",
+          "link",
+          "poster",
+          "script",
+          "source",
+          "src",
+          "srcset",
+          "video"
+        ],
+        "numbers": [
+          "1"
+        ],
+        "props": [
+          "call",
+          "getAttribute",
+          "hasAttribute",
+          "nodeType",
+          "querySelectorAll",
+          "removeAttribute",
+          "tagName"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_wd",
+      "to": "hideAdElement",
+      "fingerprint": {
+        "strings": [
+          "",
+          " ",
+          "1",
+          "cosmetic",
+          "data-nova-ad-hidden",
+          "string"
+        ],
+        "numbers": [
+          "1",
+          "16",
+          "2"
+        ],
+        "props": [
+          "body",
+          "call",
+          "children",
+          "className",
+          "documentElement",
+          "getAttribute",
+          "id",
+          "innerText",
+          "length",
+          "nodeType",
+          "parentElement",
+          "test",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_qI",
+      "to": "applyCosmeticAdFiltering",
+      "fingerprint": {
+        "strings": [
+          "",
+          "1",
+          "OUTBRAIN",
+          "_popIn_recommend",
+          "a",
+          "about:blank",
+          "ad-slot",
+          "adsbygoogle",
+          "aside",
+          "body > div, body > a",
+          "clickjack-overlay",
+          "data-nova-ad-hidden",
+          "div",
+          "fixed",
+          "href",
+          "iframe",
+          "iframe, ins, a, img, div, section, aside",
+          "img",
+          "img, picture, canvas, svg",
+          "ins",
+          "rgba(0, 0, 0, 0)",
+          "section",
+          "src"
+        ],
+        "numbers": [
+          "0",
+          "0.1",
+          "0.85",
+          "1",
+          "32",
+          "40",
+          "9999"
+        ],
+        "props": [
+          "backgroundColor",
+          "body",
+          "call",
+          "classList",
+          "className",
+          "forEach",
+          "getAttribute",
+          "getBoundingClientRect",
+          "height",
+          "id",
+          "innerHeight",
+          "innerText",
+          "innerWidth",
+          "length",
+          "matches",
+          "nodeType",
+          "opacity",
+          "position",
+          "push",
+          "querySelector",
+          "querySelectorAll",
+          "tagName",
+          "test",
+          "textContent",
+          "trim",
+          "width",
+          "zIndex"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_zI",
+      "to": "shouldAllowNavigationBounce",
+      "fingerprint": {
+        "strings": [
+          "[]",
+          "__nova_nav_bounces"
+        ],
+        "numbers": [
+          "3500",
+          "6"
+        ],
+        "props": [
+          "filter",
+          "getItem",
+          "h",
+          "isArray",
+          "length",
+          "now",
+          "parse",
+          "push",
+          "setItem",
+          "stringify",
+          "t"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_kH",
+      "to": "getFaviconUrl",
+      "fingerprint": {
+        "strings": [
+          "",
+          "href",
+          "link[rel~=\"icon\"][href], link[rel=\"apple-touch-icon\"][href]"
+        ],
+        "numbers": [],
+        "props": [
+          "getAttribute",
+          "href",
+          "querySelector"
+        ]
+      }
+    }
+  ],
+  "public/sw.js": [
+    {
+      "kind": "const",
+      "from": "_A",
+      "to": "JS_PROXY_PREFIX",
+      "fingerprint": {
+        "strings": [
+          "/p/js/https/"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_7",
+      "to": "MAX_SCRIPT_REWRITE_SIZE",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "6291456"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_U",
+      "to": "NOVA_PROXY_VERSION",
+      "fingerprint": {
+        "strings": [
+          "2.0.3"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "let",
+      "from": "_Fn",
+      "to": "largeScriptRewriteEnabled",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_R",
+      "to": "GLOBAL_OBJECT_NAMES",
+      "fingerprint": {
+        "strings": [
+          "document",
+          "globalThis",
+          "window"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_n",
+      "to": "RESERVED_WORDS",
+      "fingerprint": {
+        "strings": [
+          "async",
+          "await",
+          "break",
+          "case",
+          "catch",
+          "class",
+          "const",
+          "continue",
+          "debugger",
+          "default",
+          "delete",
+          "do",
+          "else",
+          "export",
+          "extends",
+          "false",
+          "finally",
+          "for",
+          "function",
+          "if",
+          "import",
+          "in",
+          "instanceof",
+          "let",
+          "new",
+          "null",
+          "of",
+          "return",
+          "static",
+          "super",
+          "switch",
+          "throw",
+          "true",
+          "try",
+          "typeof",
+          "var",
+          "void",
+          "while",
+          "with",
+          "yield"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_W",
+      "to": "CONTROL_PAREN_KEYWORDS",
+      "fingerprint": {
+        "strings": [
+          "for",
+          "if",
+          "while",
+          "with"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_O",
+      "to": "NON_CALL_PREV_TOKENS",
+      "fingerprint": {
+        "strings": [
+          "",
+          "!",
+          "!=",
+          "!==",
+          "%",
+          "&",
+          "&&",
+          "(",
+          "*",
+          "+",
+          ",",
+          "-",
+          "/",
+          ":",
+          ";",
+          "<",
+          "=",
+          "==",
+          "===",
+          "=>",
+          ">",
+          "?",
+          "??",
+          "[",
+          "^",
+          "async",
+          "await",
+          "case",
+          "catch",
+          "class",
+          "const",
+          "delete",
+          "else",
+          "for",
+          "function",
+          "get",
+          "if",
+          "in",
+          "instanceof",
+          "let"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_6",
+      "to": "LOCATION_PROPS",
+      "fingerprint": {
+        "strings": [
+          "assign",
+          "hash",
+          "host",
+          "hostname",
+          "href",
+          "origin",
+          "pathname",
+          "port",
+          "protocol",
+          "reload",
+          "replace",
+          "search",
+          "toString"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_b",
+      "to": "LOCATION_REWRITE_BLOCKING_PREV_TOKENS",
+      "fingerprint": {
+        "strings": [
+          ".",
+          "...",
+          "?.",
+          "catch",
+          "class",
+          "const",
+          "delete",
+          "export",
+          "function",
+          "import",
+          "let",
+          "new",
+          "var"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_J",
+      "to": "VALUE_CONTEXT_PREV_TOKENS",
+      "fingerprint": {
+        "strings": [
+          "!=",
+          "!==",
+          "&&",
+          "+",
+          "=",
+          "==",
+          "===",
+          "?",
+          "??",
+          "return",
+          "||"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_0",
+      "to": "REGEX_ALLOWED_PREV_KEYWORDS",
+      "fingerprint": {
+        "strings": [
+          "await",
+          "case",
+          "default",
+          "delete",
+          "do",
+          "else",
+          "export",
+          "in",
+          "instanceof",
+          "new",
+          "of",
+          "return",
+          "throw",
+          "typeof",
+          "void",
+          "yield"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_5",
+      "to": "REGEX_ALLOWED_PREV_PUNCTUATORS",
+      "fingerprint": {
+        "strings": [
+          "!",
+          "!=",
+          "!==",
+          "%",
+          "&",
+          "&&",
+          "(",
+          "*",
+          "+",
+          ",",
+          "-",
+          ":",
+          ";",
+          "<",
+          "=",
+          "==",
+          "===",
+          "=>",
+          ">",
+          "?",
+          "??",
+          "[",
+          "^",
+          "{",
+          "|",
+          "||",
+          "~"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Kb",
+      "to": "isIdentifierStartCharCode",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "122",
+          "36",
+          "65",
+          "90",
+          "95",
+          "97"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Ma",
+      "to": "isIdentifierPartCharCode",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [
+          "48",
+          "57"
+        ],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_lY",
+      "to": "rewriteLocationReferences",
+      "fingerprint": {
+        "strings": [
+          "",
+          "!=",
+          "!==",
+          "&&",
+          "&&=",
+          "(",
+          ")",
+          "+-*/%&|^",
+          ",",
+          ".",
+          "...",
+          ".;,)]}&|?:=!\r\n",
+          "/",
+          ":",
+          "=",
+          "==",
+          "===",
+          "=>",
+          "?",
+          "?.",
+          "??",
+          "??=",
+          "INCDEC",
+          "NUM",
+          "REGEX",
+          "STR",
+          "[",
+          "__nova_loc",
+          "__nova_loc:",
+          "const",
+          "dgimsuvy",
+          "document",
+          "let",
+          "location",
+          "parent",
+          "self",
+          "string",
+          "top",
+          "var",
+          "{"
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "10",
+          "11",
+          "12",
+          "1200",
+          "123",
+          "124",
+          "125",
+          "13",
+          "2",
+          "240",
+          "3",
+          "32",
+          "33",
+          "34",
+          "36",
+          "38",
+          "39",
+          "40"
+        ],
+        "props": [
+          "charCodeAt",
+          "end",
+          "has",
+          "includes",
+          "isCallCandidate",
+          "isControl",
+          "join",
+          "length",
+          "min",
+          "optional",
+          "pop",
+          "prop",
+          "push",
+          "replace",
+          "replacement",
+          "slice",
+          "startsWith",
+          "test"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_K",
+      "to": "fetchScriptWithLocationRewrite",
+      "fingerprint": {
+        "strings": [
+          "",
+          "blocked",
+          "charset=",
+          "content-length",
+          "content-type",
+          "passthrough",
+          "stream",
+          "sw-loc-rewritten",
+          "utf-8",
+          "utf8",
+          "x-nova-adblock",
+          "x-nova-js-mode",
+          "x-nova-proxy"
+        ],
+        "numbers": [
+          "0"
+        ],
+        "props": [
+          "clone",
+          "delete",
+          "get",
+          "headers",
+          "includes",
+          "length",
+          "ok",
+          "set",
+          "status",
+          "text",
+          "toLowerCase",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "const",
+      "from": "_S",
+      "to": "BASE32_ALPHABET",
+      "fingerprint": {
+        "strings": [
+          "abcdefghijklmnopqrstuvwxyz234567"
+        ],
+        "numbers": [],
+        "props": []
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_o",
+      "to": "encodeBase32",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "255",
+          "31",
+          "5",
+          "8"
+        ],
+        "props": [
+          "charCodeAt",
+          "length"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_F",
+      "to": "decodeBase32",
+      "fingerprint": {
+        "strings": [
+          ""
+        ],
+        "numbers": [
+          "0",
+          "1",
+          "255",
+          "5",
+          "8"
+        ],
+        "props": [
+          "fromCharCode",
+          "indexOf",
+          "length",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_T",
+      "to": "encodeHostname",
+      "fingerprint": {
+        "strings": [
+          "",
+          "h0"
+        ],
+        "numbers": [],
+        "props": [
+          "replace",
+          "toLowerCase"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_Z",
+      "to": "decodeHostnameToken",
+      "fingerprint": {
+        "strings": [
+          "",
+          "+",
+          ".",
+          "..",
+          "/",
+          "=",
+          "string"
+        ],
+        "numbers": [
+          "2",
+          "4"
+        ],
+        "props": [
+          "includes",
+          "length",
+          "repeat",
+          "replace",
+          "slice",
+          "test",
+          "toLowerCase",
+          "trim"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_g",
+      "to": "extractProxiedOrigin",
+      "fingerprint": {
+        "strings": [
+          "/"
+        ],
+        "numbers": [
+          "0",
+          "1"
+        ],
+        "props": [
+          "indexOf",
+          "length",
+          "location",
+          "origin",
+          "pathname",
+          "slice",
+          "startsWith"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_wE",
+      "to": "buildProxiedUrl",
+      "fingerprint": {
+        "strings": [
+          "/"
+        ],
+        "numbers": [],
+        "props": [
+          "hostname",
+          "location",
+          "origin",
+          "pathname",
+          "search"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_PY",
+      "to": "notifyAdblockHit",
+      "fingerprint": {
+        "strings": [
+          "function",
+          "nova-shell-telemetry",
+          "nova:adblock-hit"
+        ],
+        "numbers": [],
+        "props": [
+          "close",
+          "host",
+          "postMessage",
+          "type"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_u5",
+      "to": "resolveClientOrigin",
+      "fingerprint": {
+        "strings": [],
+        "numbers": [],
+        "props": [
+          "clientId",
+          "clientUrl",
+          "clients",
+          "get",
+          "origin",
+          "referrer",
+          "request",
+          "url"
+        ]
+      }
+    },
+    {
+      "kind": "function",
+      "from": "_m",
+      "to": "proxyRequest",
+      "fingerprint": {
+        "strings": [
+          "",
+          "1",
+          "GET",
+          "HEAD",
+          "blocked",
+          "connection",
+          "content-length",
+          "follow",
+          "host",
+          "navigate",
+          "origin",
+          "referer",
+          "same-origin",
+          "x-nova-adblock",
+          "x-nova-client-url",
+          "x-nova-sw"
+        ],
+        "numbers": [
+          "302"
+        ],
+        "props": [
+          "arrayBuffer",
+          "body",
+          "clone",
+          "credentials",
+          "entries",
+          "get",
+          "headers",
+          "includes",
+          "method",
+          "mode",
+          "redirect",
+          "set",
+          "toLowerCase",
+          "toUpperCase"
+        ]
+      }
+    }
+  ],
+  "public/ad-stub.js": []
+}
