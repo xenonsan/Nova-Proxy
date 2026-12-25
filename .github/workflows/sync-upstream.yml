@@ -1,0 +1,93 @@
+name: Sync upstream and deobfuscate
+
+# Every day, check mangandade-hub/Nova-Proxy for updates. If upstream main
+# moved, deobfuscate the new sources with tools/deobfuscate/ and push the
+# result to this fork's main. If nothing changed, do nothing.
+# Any failure (deobfuscation, node --check) fails the run before pushing,
+# so a broken sync never lands on main.
+
+on:
+  schedule:
+    # 22:17 UTC = 07:17 JST, daily
+    - cron: "17 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out fork
+        uses: actions/checkout@v4
+
+      - name: Check upstream HEAD
+        id: upstream
+        run: |
+          UPSTREAM_SHA="$(git ls-remote https://github.com/mangandade-hub/Nova-Proxy.git refs/heads/main | cut -f1)"
+          RECORDED_SHA="$(cat .upstream-sha 2>/dev/null || echo none)"
+          echo "upstream: $UPSTREAM_SHA"
+          echo "recorded: $RECORDED_SHA"
+          echo "sha=$UPSTREAM_SHA" >> "$GITHUB_OUTPUT"
+          if [ "$UPSTREAM_SHA" = "$RECORDED_SHA" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No upstream update; nothing to do."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Clone upstream
+        if: steps.upstream.outputs.changed == 'true'
+        run: |
+          git clone --depth 1 https://github.com/mangandade-hub/Nova-Proxy.git "$RUNNER_TEMP/upstream"
+          echo "cloned: $(git -C "$RUNNER_TEMP/upstream" rev-parse HEAD)"
+
+      - name: Set up Node.js
+        if: steps.upstream.outputs.changed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/deobfuscate/package-lock.json
+
+      - name: Install deobfuscation tools
+        if: steps.upstream.outputs.changed == 'true'
+        working-directory: tools/deobfuscate
+        run: npm ci --no-audit --no-fund
+
+      - name: Deobfuscate and sync
+        if: steps.upstream.outputs.changed == 'true'
+        run: |
+          ACTUAL_SHA="$(git -C "$RUNNER_TEMP/upstream" rev-parse HEAD)"
+          node tools/deobfuscate/run.mjs \
+            --upstream "$RUNNER_TEMP/upstream" \
+            --repo . \
+            --sha "$ACTUAL_SHA"
+
+      - name: Verify syntax (node --check)
+        if: steps.upstream.outputs.changed == 'true'
+        run: |
+          fail=0
+          for f in $(find src public -name '*.js' | sort); do
+            if node --check "$f"; then echo "OK $f"; else echo "FAIL $f"; fail=1; fi
+          done
+          exit $fail
+
+      - name: Commit and push
+        if: steps.upstream.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes after deobfuscation; nothing to push."
+            exit 0
+          fi
+          SHORT_SHA="$(cut -c1-7 .upstream-sha)"
+          git commit -m "Sync upstream ${SHORT_SHA} and deobfuscate"
+          git push
