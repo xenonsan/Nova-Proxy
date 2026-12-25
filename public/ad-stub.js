@@ -21,34 +21,34 @@
       };
     }
     if (!window.googletag) {
-      const noop = () => {};
-      const fakeSlot = {
+      const _R = () => {};
+      const _B = {
         addService() {
-          return fakeSlot;
+          return _B;
         },
         setTargeting() {
-          return fakeSlot;
+          return _B;
         },
         setCollapseEmptyDiv() {
-          return fakeSlot;
+          return _B;
         },
         defineSizeMapping() {
-          return fakeSlot;
+          return _B;
         },
         clearTargeting() {
-          return fakeSlot;
+          return _B;
         }
       };
-      const fakePubAdsService = {
-        enableSingleRequest: noop,
-        collapseEmptyDivs: noop,
-        disableInitialLoad: noop,
-        setTargeting: noop,
-        refresh: noop,
-        addEventListener: noop,
-        removeEventListener: noop,
-        setPrivacySettings: noop,
-        setRequestNonPersonalizedAds: noop,
+      const _Z = {
+        enableSingleRequest: _R,
+        collapseEmptyDivs: _R,
+        disableInitialLoad: _R,
+        setTargeting: _R,
+        refresh: _R,
+        addEventListener: _R,
+        removeEventListener: _R,
+        setPrivacySettings: _R,
+        setRequestNonPersonalizedAds: _R,
         getSlots: () => []
       };
       window.googletag = {
@@ -64,15 +64,15 @@
             return 0;
           }
         },
-        pubads: () => fakePubAdsService,
+        pubads: () => _Z,
         companionAds: () => ({
-          setRefreshUnfilledSlots: noop
+          setRefreshUnfilledSlots: _R
         }),
         content: () => ({
-          setContent: noop
+          setContent: _R
         }),
-        defineSlot: () => fakeSlot,
-        defineOutOfPageSlot: () => fakeSlot,
+        defineSlot: () => _B,
+        defineOutOfPageSlot: () => _B,
         sizeMapping: () => ({
           addSize() {
             return this;
@@ -81,8 +81,8 @@
             return [];
           }
         }),
-        enableServices: noop,
-        display: noop,
+        enableServices: _R,
+        display: _R,
         destroySlots: () => true
       };
     }

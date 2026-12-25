@@ -83,31 +83,33 @@
     if (!_rK) {
       return null;
     }
-    if (/^h0[a-z2-7]+$/i.test(_rK)) {
-      const _7 = decodeBase32(_rK.slice(2));
-      if (!_7) {
+    {
+      if (/^h0[a-z2-7]+$/i.test(_rK)) {
+        const _7 = decodeBase32(_rK.slice(2));
+        if (!_7) {
+          return null;
+        }
+        const _QV = _7.toLowerCase().replace(/\.$/, "");
+        if (/^[a-z0-9.-]+$/.test(_QV) && _QV.includes(".") && !_QV.includes("..")) {
+          return _QV;
+        }
         return null;
       }
-      const _QV = _7.toLowerCase().replace(/\.$/, "");
-      if (/^[a-z0-9.-]+$/.test(_QV) && _QV.includes(".") && !_QV.includes("..")) {
-        return _QV;
+      if (!_rK.includes(".") && /^[A-Za-z0-9_-]+$/.test(_rK)) {
+        try {
+          const _q = _rK.replace(/-/g, "+").replace(/_/g, "/");
+          const _uf = _q + "=".repeat((4 - _q.length % 4) % 4);
+          const _7 = atob(_uf).toLowerCase().replace(/\.$/, "");
+          if (/^[a-z0-9.-]+$/.test(_7) && _7.includes(".") && !_7.includes("..")) {
+            return _7;
+          }
+        } catch {}
       }
-      return null;
-    }
-    if (!_rK.includes(".") && /^[A-Za-z0-9_-]+$/.test(_rK)) {
-      try {
-        const _q = _rK.replace(/-/g, "+").replace(/_/g, "/");
-        const _uf = _q + "=".repeat((4 - _q.length % 4) % 4);
-        const _7 = atob(_uf).toLowerCase().replace(/\.$/, "");
-        if (/^[a-z0-9.-]+$/.test(_7) && _7.includes(".") && !_7.includes("..")) {
-          return _7;
+      if (_rK.includes(".")) {
+        const _gE = _rK.toLowerCase().replace(/\.$/, "");
+        if (/^[a-z0-9.-]+$/.test(_gE) && !_gE.includes("..")) {
+          return _gE;
         }
-      } catch {}
-    }
-    if (_rK.includes(".")) {
-      const _gE = _rK.toLowerCase().replace(/\.$/, "");
-      if (/^[a-z0-9.-]+$/.test(_gE) && !_gE.includes("..")) {
-        return _gE;
       }
     }
     return null;
@@ -123,11 +125,7 @@
         return `https://${_he}${_EV}${location.search}${location.hash}`;
       }
     }
-    if (CONFIGURED_VIRTUAL_ORIGIN) {
-      return `${CONFIGURED_VIRTUAL_ORIGIN}/`;
-    } else {
-      return location.href;
-    }
+    return CONFIGURED_VIRTUAL_ORIGIN ? `${CONFIGURED_VIRTUAL_ORIGIN}/` : location.href;
   }
   function getVirtualUrlObject() {
     try {
@@ -154,11 +152,7 @@
         const _Jr = _P8 === -1 ? _B8 : _B8.slice(0, _P8);
         const _he = decodeProxyHostSegment(_Jr);
         const _EV = _P8 === -1 ? "/" : _B8.slice(_P8);
-        if (_he) {
-          return `https://${_he}${_EV}${_Z4.search}${_Z4.hash}`;
-        } else {
-          return null;
-        }
+        return _he ? `https://${_he}${_EV}${_Z4.search}${_Z4.hash}` : null;
       }
       if (_Z4.pathname.startsWith("/p/https/")) {
         const _B8 = _Z4.pathname.slice("/p/https/".length);
@@ -166,11 +160,7 @@
         const _Jr = _P8 === -1 ? _B8 : _B8.slice(0, _P8);
         const _he = decodeProxyHostSegment(_Jr);
         const _EV = _P8 === -1 ? "/" : _B8.slice(_P8);
-        if (_he) {
-          return `https://${_he}${_EV}${_Z4.search}${_Z4.hash}`;
-        } else {
-          return null;
-        }
+        return _he ? `https://${_he}${_EV}${_Z4.search}${_Z4.hash}` : null;
       }
       return null;
     } catch {
@@ -580,11 +570,7 @@
       return this;
     },
     [Symbol.toPrimitive](_kX) {
-      if (_kX === "number") {
-        return NaN;
-      } else {
-        return getVirtualUrl();
-      }
+      return _kX === "number" ? NaN : getVirtualUrl();
     }
   };
   for (const _cB of [window, document]) {
@@ -765,11 +751,7 @@
       },
       key(_Og) {
         const _e6 = _hg();
-        if (_Og >= 0 && _Og < _e6.length) {
-          return _e6[_Og];
-        } else {
-          return null;
-        }
+        return _Og >= 0 && _Og < _e6.length ? _e6[_Og] : null;
       }
     };
     const _i = Object.create(Storage.prototype);
@@ -791,11 +773,7 @@
           return Object.prototype[_k2];
         }
         const _e8 = _vq.getItem(_OP() + _k2);
-        if (_e8 === null) {
-          return undefined;
-        } else {
-          return _e8;
-        }
+        return _e8 === null ? undefined : _e8;
       },
       set(_g, _k2, _Ln) {
         if (typeof _k2 === "symbol") {
@@ -1059,11 +1037,7 @@
       }
       _J4[_c6] = _u5[_c6];
     }
-    if (_O) {
-      return _J4;
-    } else {
-      return _u5;
-    }
+    return _O ? _J4 : _u5;
   }
   function hasJsonAcceptHeader(_u5, _mD) {
     try {
@@ -1146,17 +1120,17 @@
             return Promise.resolve(new Response("{}", {
               status: 200,
               headers: {
-                ["content-type"]: "application/json; charset=utf-8",
-                ["x-nova-adblock"]: "blocked",
-                ["x-nova-adblock-host"]: _e
+                "content-type": "application/json; charset=utf-8",
+                "x-nova-adblock": "blocked",
+                "x-nova-adblock-host": _e
               }
             }));
           }
           return Promise.resolve(new Response("", {
             status: 204,
             headers: {
-              ["x-nova-adblock"]: "blocked",
-              ["x-nova-adblock-host"]: _e
+              "x-nova-adblock": "blocked",
+              "x-nova-adblock-host": _e
             }
           }));
         }
@@ -1214,128 +1188,130 @@
     }
   } catch {}
   const NATIVE_XHR_OPEN = XMLHttpRequest.prototype.open;
-  XMLHttpRequest.prototype.open = function _SI(_dk, _xo, ..._B8) {
-    if (ADBLOCK_ENABLED) {
-      const _e = getAdBlockMatch(_xo, true);
-      if (_e) {
-        notifyAdblockHit(_e, "xhr");
-        return NATIVE_XHR_OPEN.call(this, "GET", "/__nova/ad-stub.js", ..._B8);
-      }
-      this.addEventListener("load", () => {
-        try {
-          if (this.getResponseHeader && this.getResponseHeader("x-nova-adblock") === "blocked") {
-            notifyAdblockHit(this.getResponseHeader("x-nova-adblock-host") || "ad-filter", "worker");
-          } else if (this.status >= 400) {
-            disabledTraceLog(`XHR ${this.status}`, String(_xo || "").slice(0, 140));
-          }
-        } catch {}
-      }, {
-        once: true
-      });
-    }
-    return NATIVE_XHR_OPEN.call(this, _dk, rewriteUrlForProxy(_xo), ..._B8);
-  };
-  try {
-    const _vj = Object.getOwnPropertyDescriptor(XMLHttpRequest.prototype, "responseURL");
-    if (_vj && _vj.get && _vj.configurable) {
-      Object.defineProperty(XMLHttpRequest.prototype, "responseURL", {
-        configurable: true,
-        enumerable: _vj.enumerable,
-        get() {
-          const _dX = _vj.get.call(this);
-          return _dX && proxyUrlToVirtualUrl(_dX) || _dX;
-        }
-      });
-    }
-  } catch {}
-  if (navigator.sendBeacon) {
-    const _mk = navigator.sendBeacon.bind(navigator);
-    navigator.sendBeacon = function _MQ(_xo, _8) {
+  {
+    XMLHttpRequest.prototype.open = function _SI(_dk, _xo, ..._B8) {
       if (ADBLOCK_ENABLED) {
         const _e = getAdBlockMatch(_xo, true);
         if (_e) {
-          notifyAdblockHit(_e, "beacon");
-          return true;
+          notifyAdblockHit(_e, "xhr");
+          return NATIVE_XHR_OPEN.call(this, "GET", "/__nova/ad-stub.js", ..._B8);
         }
+        this.addEventListener("load", () => {
+          try {
+            if (this.getResponseHeader && this.getResponseHeader("x-nova-adblock") === "blocked") {
+              notifyAdblockHit(this.getResponseHeader("x-nova-adblock-host") || "ad-filter", "worker");
+            } else if (this.status >= 400) {
+              disabledTraceLog(`XHR ${this.status}`, String(_xo || "").slice(0, 140));
+            }
+          } catch {}
+        }, {
+          once: true
+        });
       }
-      return _mk(rewriteUrlForProxy(_xo), _8);
+      return NATIVE_XHR_OPEN.call(this, _dk, rewriteUrlForProxy(_xo), ..._B8);
     };
-  }
-  if (typeof window.WebSocket === "function") {
-    const _m = window.WebSocket;
-    function _4(_xo, _ih) {
-      const {
-        proxyUrl: _Tl,
-        virtualUrl: _rC
-      } = rewriteWebSocketUrlForProxy(_xo);
-      const _sS = _ih !== undefined ? new _m(_Tl, _ih) : new _m(_Tl);
-      try {
-        Object.defineProperty(_sS, "url", {
+    try {
+      const _vj = Object.getOwnPropertyDescriptor(XMLHttpRequest.prototype, "responseURL");
+      if (_vj && _vj.get && _vj.configurable) {
+        Object.defineProperty(XMLHttpRequest.prototype, "responseURL", {
           configurable: true,
-          enumerable: true,
+          enumerable: _vj.enumerable,
           get() {
-            return _rC;
+            const _dX = _vj.get.call(this);
+            return _dX && proxyUrlToVirtualUrl(_dX) || _dX;
           }
         });
-      } catch {}
-      return _sS;
-    }
-    _4.CONNECTING = _m.CONNECTING;
-    _4.OPEN = _m.OPEN;
-    _4.CLOSING = _m.CLOSING;
-    _4.CLOSED = _m.CLOSED;
-    _4.prototype = _m.prototype;
-    window.WebSocket = _4;
-  }
-  if (typeof window.EventSource === "function") {
-    const _o = window.EventSource;
-    function _2(_xo, _Kk) {
-      return new _o(rewriteUrlForProxy(_xo), _Kk);
-    }
-    _2.CONNECTING = _o.CONNECTING;
-    _2.OPEN = _o.OPEN;
-    _2.CLOSED = _o.CLOSED;
-    _2.prototype = _o.prototype;
-    window.EventSource = _2;
-  }
-  window.postMessage = function _xu(_TI, _wB, _yq) {
-    let _zl = _wB;
-    if (typeof _wB === "string" && _wB !== "*" && _wB !== "/") {
-      try {
-        const _Z4 = new URL(_wB);
-        if (_Z4.protocol === "https:") {
-          _zl = PROXY_ORIGIN;
-        }
-      } catch {}
-    }
-    if (_yq !== undefined) {
-      return NATIVE_POST_MESSAGE(_TI, _zl, _yq);
-    }
-    return NATIVE_POST_MESSAGE(_TI, _zl);
-  };
-  try {
-    const _CF = Object.getOwnPropertyDescriptor(MessageEvent.prototype, "origin");
-    if (_CF && _CF.get && _CF.configurable) {
-      Object.defineProperty(MessageEvent.prototype, "origin", {
-        configurable: true,
-        enumerable: _CF.enumerable,
-        get() {
-          const _Lv = _CF.get.call(this);
-          if (_Lv === PROXY_ORIGIN) {
-            try {
-              const _Sm = this.source?.location?.href;
-              const _c0 = _Sm && proxyUrlToVirtualUrl(_Sm);
-              if (_c0) {
-                return new URL(_c0).origin;
-              }
-            } catch {}
-            return getVirtualUrlObject().origin;
+      }
+    } catch {}
+    if (navigator.sendBeacon) {
+      const _mk = navigator.sendBeacon.bind(navigator);
+      navigator.sendBeacon = function _MQ(_xo, _8) {
+        if (ADBLOCK_ENABLED) {
+          const _e = getAdBlockMatch(_xo, true);
+          if (_e) {
+            notifyAdblockHit(_e, "beacon");
+            return true;
           }
-          return _Lv;
         }
-      });
+        return _mk(rewriteUrlForProxy(_xo), _8);
+      };
     }
-  } catch {}
+    if (typeof window.WebSocket === "function") {
+      const _m = window.WebSocket;
+      function _4(_xo, _ih) {
+        const {
+          proxyUrl: _Tl,
+          virtualUrl: _rC
+        } = rewriteWebSocketUrlForProxy(_xo);
+        const _sS = _ih !== undefined ? new _m(_Tl, _ih) : new _m(_Tl);
+        try {
+          Object.defineProperty(_sS, "url", {
+            configurable: true,
+            enumerable: true,
+            get() {
+              return _rC;
+            }
+          });
+        } catch {}
+        return _sS;
+      }
+      _4.CONNECTING = _m.CONNECTING;
+      _4.OPEN = _m.OPEN;
+      _4.CLOSING = _m.CLOSING;
+      _4.CLOSED = _m.CLOSED;
+      _4.prototype = _m.prototype;
+      window.WebSocket = _4;
+    }
+    if (typeof window.EventSource === "function") {
+      const _o = window.EventSource;
+      function _2(_xo, _Kk) {
+        return new _o(rewriteUrlForProxy(_xo), _Kk);
+      }
+      _2.CONNECTING = _o.CONNECTING;
+      _2.OPEN = _o.OPEN;
+      _2.CLOSED = _o.CLOSED;
+      _2.prototype = _o.prototype;
+      window.EventSource = _2;
+    }
+    window.postMessage = function _xu(_TI, _wB, _yq) {
+      let _zl = _wB;
+      if (typeof _wB === "string" && _wB !== "*" && _wB !== "/") {
+        try {
+          const _Z4 = new URL(_wB);
+          if (_Z4.protocol === "https:") {
+            _zl = PROXY_ORIGIN;
+          }
+        } catch {}
+      }
+      if (_yq !== undefined) {
+        return NATIVE_POST_MESSAGE(_TI, _zl, _yq);
+      }
+      return NATIVE_POST_MESSAGE(_TI, _zl);
+    };
+    try {
+      const _CF = Object.getOwnPropertyDescriptor(MessageEvent.prototype, "origin");
+      if (_CF && _CF.get && _CF.configurable) {
+        Object.defineProperty(MessageEvent.prototype, "origin", {
+          configurable: true,
+          enumerable: _CF.enumerable,
+          get() {
+            const _Lv = _CF.get.call(this);
+            if (_Lv === PROXY_ORIGIN) {
+              try {
+                const _Sm = this.source?.location?.href;
+                const _c0 = _Sm && proxyUrlToVirtualUrl(_Sm);
+                if (_c0) {
+                  return new URL(_c0).origin;
+                }
+              } catch {}
+              return getVirtualUrlObject().origin;
+            }
+            return _Lv;
+          }
+        });
+      }
+    } catch {}
+  }
   for (const _IP of ["pushState", "replaceState"]) {
     const _yL = history[_IP];
     if (typeof _yL !== "function") {
@@ -1370,11 +1346,7 @@
       });
       return window;
     }
-    if (NATIVE_WINDOW_OPEN) {
-      return NATIVE_WINDOW_OPEN.call(this, _xo, _PL, _ag);
-    } else {
-      return null;
-    }
+    return NATIVE_WINDOW_OPEN ? NATIVE_WINDOW_OPEN.call(this, _xo, _PL, _ag) : null;
   };
   if (typeof window.Worker === "function") {
     const _K = window.Worker;
@@ -1477,18 +1449,22 @@
       set() {}
     });
   }
-  neutralizeProperty(window.HTMLScriptElement, "integrity");
-  neutralizeProperty(window.HTMLLinkElement, "integrity");
-  patchElementUrlProperty(window.HTMLScriptElement, "src", false, true);
-  patchElementUrlProperty(window.HTMLImageElement, "src");
-  patchElementUrlProperty(window.HTMLImageElement, "srcset", true);
-  patchElementUrlProperty(window.HTMLLinkElement, "href", false, true);
-  patchElementUrlProperty(window.HTMLFormElement, "action");
-  patchElementUrlProperty(window.HTMLIFrameElement, "src", false, true);
-  patchElementUrlProperty(window.HTMLMediaElement, "src");
-  patchElementUrlProperty(window.HTMLVideoElement, "poster");
-  patchElementUrlProperty(window.HTMLSourceElement, "src");
-  patchElementUrlProperty(window.HTMLSourceElement, "srcset", true);
+  {
+    neutralizeProperty(window.HTMLScriptElement, "integrity");
+    neutralizeProperty(window.HTMLLinkElement, "integrity");
+    patchElementUrlProperty(window.HTMLScriptElement, "src", false, true);
+    patchElementUrlProperty(window.HTMLImageElement, "src");
+    patchElementUrlProperty(window.HTMLImageElement, "srcset", true);
+    patchElementUrlProperty(window.HTMLLinkElement, "href", false, true);
+  }
+  {
+    patchElementUrlProperty(window.HTMLFormElement, "action");
+    patchElementUrlProperty(window.HTMLIFrameElement, "src", false, true);
+    patchElementUrlProperty(window.HTMLMediaElement, "src");
+    patchElementUrlProperty(window.HTMLVideoElement, "poster");
+    patchElementUrlProperty(window.HTMLSourceElement, "src");
+    patchElementUrlProperty(window.HTMLSourceElement, "srcset", true);
+  }
   if (window.HTMLAnchorElement?.prototype) {
     const _N = Object.getOwnPropertyDescriptor(HTMLAnchorElement.prototype, "href");
     if (_N && _N.get && _N.set && _N.configurable) {
@@ -1525,11 +1501,7 @@
           enumerable: _E.enumerable,
           get() {
             const _FP = _Z6(this);
-            if (_FP) {
-              return _FP[_cR];
-            } else {
-              return _E.get.call(this);
-            }
+            return _FP ? _FP[_cR] : _E.get.call(this);
           },
           set: _E.set
         });
@@ -1593,19 +1565,21 @@
     if (!_DN || _DN.nodeType !== 1 || _DN.getAttribute("data-nova-ad-hidden") === "1") {
       return;
     }
-    NATIVE_SET_ATTRIBUTE.call(_DN, "data-nova-ad-hidden", "1");
-    notifyAdblockHit(_vi, "cosmetic");
-    try {
-      const _us = _DN.parentElement;
-      if (_us && _us !== document.body && _us !== document.documentElement) {
-        const _jf = (_us.id || "").toLowerCase();
-        const _iw = typeof _us.className === "string" ? _us.className.toLowerCase() : "";
-        const _rd = /(?:^|[_-])(ads?|adspace|adslot|adbox|adunit|adwrap|imobile|nend|fluct|geniee|microad|adstir|zucks|yads|gpt|banner[_-]?ad|pr[_-]?box)(?:$|[_-])/i.test(_jf + " " + _iw);
-        if (_rd && _us.children.length <= 2 && (_us.innerText || "").trim().length <= 16) {
-          NATIVE_SET_ATTRIBUTE.call(_us, "data-nova-ad-hidden", "1");
+    {
+      NATIVE_SET_ATTRIBUTE.call(_DN, "data-nova-ad-hidden", "1");
+      notifyAdblockHit(_vi, "cosmetic");
+      try {
+        const _us = _DN.parentElement;
+        if (_us && _us !== document.body && _us !== document.documentElement) {
+          const _jf = (_us.id || "").toLowerCase();
+          const _iw = typeof _us.className === "string" ? _us.className.toLowerCase() : "";
+          const _rd = /(?:^|[_-])(ads?|adspace|adslot|adbox|adunit|adwrap|imobile|nend|fluct|geniee|microad|adstir|zucks|yads|gpt|banner[_-]?ad|pr[_-]?box)(?:$|[_-])/i.test(_jf + " " + _iw);
+          if (_rd && _us.children.length <= 2 && (_us.innerText || "").trim().length <= 16) {
+            NATIVE_SET_ATTRIBUTE.call(_us, "data-nova-ad-hidden", "1");
+          }
         }
-      }
-    } catch {}
+      } catch {}
+    }
   }
   function applyCosmeticAdFiltering(_SU) {
     if (!ADBLOCK_ENABLED || !COSMETIC_FILTERING_ENABLED || !_SU || _SU.nodeType !== 1) {
@@ -1703,159 +1677,157 @@
       return true;
     }
   }
-  try {
-    if (window.navigation && typeof window.navigation.addEventListener === "function") {
-      window.navigation.addEventListener("navigate", _gp => {
-        try {
-          const _h = _gp.destination?.url;
-          if (!_h || isNonProxyableUrl(_h)) {
-            return;
-          }
-          const _Dq = _gp.navigationType || "";
-          if (_Dq === "traverse") {
-            return;
-          }
-          if (_gp.hashChange) {
-            return;
-          }
-          const _n = new URL(_h);
-          const _ny = _n.origin.toLowerCase() === PROXY_ORIGIN.toLowerCase();
-          if (_Dq === "reload") {
-            if (!_gp.userInitiated && !hasRecentUserGesture() && _gp.cancelable) {
-              const _KZ = proxyUrlToVirtualUrl(_h) || getVirtualUrl();
-              if (!shouldAllowNavigation(_KZ, "reload")) {
-                _gp.preventDefault();
-                return;
-              }
+  {
+    try {
+      if (window.navigation && typeof window.navigation.addEventListener === "function") {
+        window.navigation.addEventListener("navigate", _gp => {
+          try {
+            const _h = _gp.destination?.url;
+            if (!_h || isNonProxyableUrl(_h)) {
+              return;
             }
-            return;
-          }
-          if (_ny) {
-            if (isProxyInternalPath(_n.pathname)) {
-              const _KZ = proxyUrlToVirtualUrl(_h) || "";
-              if (!_gp.userInitiated && !hasRecentUserGesture() && _gp.cancelable && _KZ) {
-                if (_KZ === getVirtualUrl() || isPassiveSignInUrl(_KZ)) {
-                  if (!shouldAllowNavigation(_KZ, "nav-same")) {
-                    _gp.preventDefault();
-                    return;
+            const _Dq = _gp.navigationType || "";
+            if (_Dq === "traverse") {
+              return;
+            }
+            if (_gp.hashChange) {
+              return;
+            }
+            const _n = new URL(_h);
+            const _ny = _n.origin.toLowerCase() === PROXY_ORIGIN.toLowerCase();
+            if (_Dq === "reload") {
+              if (!_gp.userInitiated && !hasRecentUserGesture() && _gp.cancelable) {
+                const _KZ = proxyUrlToVirtualUrl(_h) || getVirtualUrl();
+                if (!shouldAllowNavigation(_KZ, "reload")) {
+                  _gp.preventDefault();
+                  return;
+                }
+              }
+              return;
+            }
+            if (_ny) {
+              if (isProxyInternalPath(_n.pathname)) {
+                const _KZ = proxyUrlToVirtualUrl(_h) || "";
+                if (!_gp.userInitiated && !hasRecentUserGesture() && _gp.cancelable && _KZ) {
+                  if (_KZ === getVirtualUrl() || isPassiveSignInUrl(_KZ)) {
+                    if (!shouldAllowNavigation(_KZ, "nav-same")) {
+                      _gp.preventDefault();
+                      return;
+                    }
                   }
                 }
-              }
-              return;
-            }
-            if (_gp.formData) {
-              notifyParentFrame("nova:trace", {
-                event: "nav-api-post-rel",
-                detail: _h.slice(0, 140)
-              });
-              return;
-            }
-            if (_gp.cancelable) {
-              _gp.preventDefault();
-              const _Pg = rewriteUrlForProxy(`${_n.pathname}${_n.search}${_n.hash}`);
-              const _MH = proxyUrlToVirtualUrl(_Pg) || _h;
-              if (!_gp.userInitiated && !shouldAllowNavigation(_MH, "nav-rel")) {
                 return;
               }
-              notifyParentFrame("nova:trace", {
-                event: "nav-api-caught-rel",
-                detail: `${_n.pathname}${_n.search} -> ${_Pg.slice(0, 120)}`
-              });
-              queueMicrotask(() => {
-                if (_Dq === "replace") {
-                  location.replace(_Pg);
-                } else {
-                  location.assign(_Pg);
-                }
-              });
-            }
-            return;
-          }
-          if (_n.protocol === "https:") {
-            if (_gp.formData) {
-              notifyParentFrame("nova:trace", {
-                event: "nav-api-post-ext",
-                detail: _h.slice(0, 160)
-              });
-              return;
-            }
-            notifyParentFrame("nova:trace", {
-              event: _gp.cancelable ? "nav-api-shielded" : "nav-api-escaped",
-              detail: `${_Dq || "?"} ${_h.slice(0, 160)}`
-            });
-            if (_gp.cancelable) {
-              _gp.preventDefault();
-              if (!_gp.userInitiated && !shouldAllowNavigation(_h, "nav-ext")) {
-                return;
-              }
-              if (!shouldAllowNavigationBounce(_n.hostname)) {
+              if (_gp.formData) {
                 notifyParentFrame("nova:trace", {
-                  event: "nav-api-loop-stopped",
-                  detail: `リダイレクトループを自動停止しました: ${_h.slice(0, 180)} (len=${_h.length})`
+                  event: "nav-api-post-rel",
+                  detail: _h.slice(0, 140)
                 });
                 return;
               }
-              const _cp = rewriteUrlForProxy(_h);
-              queueMicrotask(() => {
-                if (_Dq === "replace") {
-                  location.replace(_cp);
-                } else {
-                  location.assign(_cp);
+              if (_gp.cancelable) {
+                _gp.preventDefault();
+                const _Pg = rewriteUrlForProxy(`${_n.pathname}${_n.search}${_n.hash}`);
+                const _MH = proxyUrlToVirtualUrl(_Pg) || _h;
+                if (!_gp.userInitiated && !shouldAllowNavigation(_MH, "nav-rel")) {
+                  return;
                 }
+                notifyParentFrame("nova:trace", {
+                  event: "nav-api-caught-rel",
+                  detail: `${_n.pathname}${_n.search} -> ${_Pg.slice(0, 120)}`
+                });
+                queueMicrotask(() => {
+                  if (_Dq === "replace") {
+                    location.replace(_Pg);
+                  } else {
+                    location.assign(_Pg);
+                  }
+                });
+              }
+              return;
+            }
+            if (_n.protocol === "https:") {
+              if (_gp.formData) {
+                notifyParentFrame("nova:trace", {
+                  event: "nav-api-post-ext",
+                  detail: _h.slice(0, 160)
+                });
+                return;
+              }
+              notifyParentFrame("nova:trace", {
+                event: _gp.cancelable ? "nav-api-shielded" : "nav-api-escaped",
+                detail: `${_Dq || "?"} ${_h.slice(0, 160)}`
               });
+              if (_gp.cancelable) {
+                _gp.preventDefault();
+                if (!_gp.userInitiated && !shouldAllowNavigation(_h, "nav-ext")) {
+                  return;
+                }
+                if (!shouldAllowNavigationBounce(_n.hostname)) {
+                  notifyParentFrame("nova:trace", {
+                    event: "nav-api-loop-stopped",
+                    detail: `リダイレクトループを自動停止しました: ${_h.slice(0, 180)} (len=${_h.length})`
+                  });
+                  return;
+                }
+                const _cp = rewriteUrlForProxy(_h);
+                queueMicrotask(() => {
+                  if (_Dq === "replace") {
+                    location.replace(_cp);
+                  } else {
+                    location.assign(_cp);
+                  }
+                });
+              }
             }
-          }
-        } catch {}
-      });
-    }
-  } catch {}
-  try {
-    if (window.HTMLFormElement?.prototype) {
-      const _hA = _tU => {
-        try {
-          const _n9 = _tU.getAttribute("action");
-          if (_n9) {
-            const _TT = rewriteUrlForProxy(_n9);
-            if (_TT !== _n9) {
-              NATIVE_SET_ATTRIBUTE.call(_tU, "action", _TT);
+          } catch {}
+        });
+      }
+    } catch {}
+    try {
+      if (window.HTMLFormElement?.prototype) {
+        const _hA = _tU => {
+          try {
+            const _n9 = _tU.getAttribute("action");
+            if (_n9) {
+              const _TT = rewriteUrlForProxy(_n9);
+              if (_TT !== _n9) {
+                NATIVE_SET_ATTRIBUTE.call(_tU, "action", _TT);
+              }
             }
-          }
-          const _DC = (_tU.getAttribute("target") || "").trim().toLowerCase();
-          if (_DC === "_top" || _DC === "_parent") {
-            NATIVE_SET_ATTRIBUTE.call(_tU, "target", "_self");
-          }
-        } catch {}
-      };
-      const _SF = HTMLFormElement.prototype.submit;
-      if (typeof _SF === "function") {
-        HTMLFormElement.prototype.submit = function _kW() {
-          _hA(this);
-          return _SF.call(this);
+            const _DC = (_tU.getAttribute("target") || "").trim().toLowerCase();
+            if (_DC === "_top" || _DC === "_parent") {
+              NATIVE_SET_ATTRIBUTE.call(_tU, "target", "_self");
+            }
+          } catch {}
         };
+        const _SF = HTMLFormElement.prototype.submit;
+        if (typeof _SF === "function") {
+          HTMLFormElement.prototype.submit = function _kW() {
+            _hA(this);
+            return _SF.call(this);
+          };
+        }
+        const _V7 = HTMLFormElement.prototype.requestSubmit;
+        if (typeof _V7 === "function") {
+          HTMLFormElement.prototype.requestSubmit = function _Ud(_ei) {
+            _hA(this);
+            return _ei !== undefined ? _V7.call(this, _ei) : _V7.call(this);
+          };
+        }
       }
-      const _V7 = HTMLFormElement.prototype.requestSubmit;
-      if (typeof _V7 === "function") {
-        HTMLFormElement.prototype.requestSubmit = function _Ud(_ei) {
-          _hA(this);
-          if (_ei !== undefined) {
-            return _V7.call(this, _ei);
-          } else {
-            return _V7.call(this);
-          }
-        };
-      }
-    }
-  } catch {}
-  window.addEventListener("pagehide", () => notifyParentFrame("nova:trace", {
-    event: "pagehide",
-    detail: getVirtualUrl()
-  }));
-  window.addEventListener("popstate", () => notifyParentFrame("nova:url-change", {
-    push: false
-  }));
-  window.addEventListener("hashchange", () => notifyParentFrame("nova:url-change", {
-    push: false
-  }));
+    } catch {}
+    window.addEventListener("pagehide", () => notifyParentFrame("nova:trace", {
+      event: "pagehide",
+      detail: getVirtualUrl()
+    }));
+    window.addEventListener("popstate", () => notifyParentFrame("nova:url-change", {
+      push: false
+    }));
+    window.addEventListener("hashchange", () => notifyParentFrame("nova:url-change", {
+      push: false
+    }));
+  }
   function getFaviconUrl() {
     try {
       const _Bu = document.querySelector("link[rel~=\"icon\"][href], link[rel=\"apple-touch-icon\"][href]");
@@ -1873,43 +1845,45 @@
     return "";
   }
   window.addEventListener("DOMContentLoaded", () => {
-    notifyParentFrame("nova:meta", {
-      favicon: getFaviconUrl()
-    });
-    if (ADBLOCK_ENABLED && COSMETIC_FILTERING_ENABLED) {
-      applyCosmeticAdFiltering(document.body);
-      setTimeout(() => applyCosmeticAdFiltering(document.body), 800);
-      setTimeout(() => applyCosmeticAdFiltering(document.body), 2500);
-    }
-    if (typeof MutationObserver === "function") {
-      const _Ls = document.querySelector("title");
-      if (_Ls) {
-        new MutationObserver(() => notifyParentFrame("nova:title-change")).observe(_Ls, {
-          childList: true,
-          subtree: true,
-          characterData: true
-        });
+    {
+      notifyParentFrame("nova:meta", {
+        favicon: getFaviconUrl()
+      });
+      if (ADBLOCK_ENABLED && COSMETIC_FILTERING_ENABLED) {
+        applyCosmeticAdFiltering(document.body);
+        setTimeout(() => applyCosmeticAdFiltering(document.body), 800);
+        setTimeout(() => applyCosmeticAdFiltering(document.body), 2500);
       }
-      const _OA = new MutationObserver(_QE => {
-        for (const _wS of _QE) {
-          for (const _S7 of _wS.addedNodes) {
-            if (_S7.nodeType === 1) {
-              rewriteElementUrls(_S7);
+      if (typeof MutationObserver === "function") {
+        const _Ls = document.querySelector("title");
+        if (_Ls) {
+          new MutationObserver(() => notifyParentFrame("nova:title-change")).observe(_Ls, {
+            childList: true,
+            subtree: true,
+            characterData: true
+          });
+        }
+        const _OA = new MutationObserver(_QE => {
+          for (const _wS of _QE) {
+            for (const _S7 of _wS.addedNodes) {
+              if (_S7.nodeType === 1) {
+                rewriteElementUrls(_S7);
+              }
             }
           }
+        });
+        if (document.head) {
+          _OA.observe(document.head, {
+            childList: true,
+            subtree: true
+          });
         }
-      });
-      if (document.head) {
-        _OA.observe(document.head, {
-          childList: true,
-          subtree: true
-        });
-      }
-      if (document.body) {
-        _OA.observe(document.body, {
-          childList: true,
-          subtree: true
-        });
+        if (document.body) {
+          _OA.observe(document.body, {
+            childList: true,
+            subtree: true
+          });
+        }
       }
     }
   });

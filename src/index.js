@@ -19,8 +19,8 @@ const MAX_ADBLOCK_DECISION_CACHE_SIZE = 10000;
 const MAX_ADBLOCK_FILTER_CHECKS_PER_PAGE = 24;
 const MAX_MANIFEST_BYTES = 524288;
 const USER_AGENT_PRESETS = {
-  ["win-chrome"]: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
-  ["mac-safari"]: "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_7_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Safari/605.1.15",
+  "win-chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
+  "mac-safari": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_7_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Safari/605.1.15",
   android: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Mobile Safari/537.36",
   iphone: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Mobile/15E148 Safari/604.1"
 };
@@ -38,20 +38,20 @@ function jsonResponse(_l6, _vK = 200) {
   return new Response(JSON.stringify(_l6), {
     status: _vK,
     headers: {
-      ["content-type"]: "application/json; charset=utf-8",
-      ["cache-control"]: "no-store",
-      ["x-content-type-options"]: "nosniff",
-      ["x-robots-tag"]: X_ROBOTS_TAG_VALUE
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      "x-robots-tag": X_ROBOTS_TAG_VALUE
     }
   });
 }
 function escapeHtml(_RN) {
   return String(_RN).replace(/[&<>"']/g, _up => ({
-    ["&"]: "&amp;",
-    ["<"]: "&lt;",
-    [">"]: "&gt;",
-    ["\""]: "&quot;",
-    ["'"]: "&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "'": "&#39;"
   })[_up]);
 }
 function getCookieValue(_om, _lC) {
@@ -116,9 +116,9 @@ async function handleAuthRequest(_CH, _xw) {
     return new Response(renderAuthPageHtml(), {
       status: 200,
       headers: {
-        ["content-type"]: "text/html; charset=utf-8",
-        ["cache-control"]: "no-store",
-        ["x-robots-tag"]: X_ROBOTS_TAG_VALUE
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "x-robots-tag": X_ROBOTS_TAG_VALUE
       }
     });
   }
@@ -138,9 +138,9 @@ async function handleAuthRequest(_CH, _xw) {
     return new Response(renderAuthPageHtml("アクセスキーが正しくありません。"), {
       status: 401,
       headers: {
-        ["content-type"]: "text/html; charset=utf-8",
-        ["cache-control"]: "no-store",
-        ["x-robots-tag"]: X_ROBOTS_TAG_VALUE
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "x-robots-tag": X_ROBOTS_TAG_VALUE
       }
     });
   }
@@ -150,8 +150,8 @@ async function handleAuthRequest(_CH, _xw) {
     status: 302,
     headers: {
       location: "/",
-      ["set-cookie"]: `__nova_auth=${_y6}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000${_r2 ? "; Secure" : ""}`,
-      ["cache-control"]: "no-store"
+      "set-cookie": `__nova_auth=${_y6}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000${_r2 ? "; Secure" : ""}`,
+      "cache-control": "no-store"
     }
   });
 }
@@ -193,19 +193,21 @@ function validateTargetUrl(_x1, _xw, _gh = "") {
     throw new ProxyError(`URLが長すぎるため表示できません。`, 400);
   }
   let _rp;
-  try {
-    _rp = new URL(_x1);
-  } catch {
-    throw new ProxyError("正しいURLを入力してください。", 400);
-  }
-  if (_rp.protocol !== "https:") {
-    throw new ProxyError("安全のためHTTPSのURLのみ利用できます。", 400);
-  }
-  if (_rp.username || _rp.password) {
-    throw new ProxyError("ユーザー情報を含むURLは利用できません。", 400);
-  }
-  if (_rp.port && _rp.port !== "443") {
-    throw new ProxyError("標準HTTPSポート以外は利用できません。", 400);
+  {
+    try {
+      _rp = new URL(_x1);
+    } catch {
+      throw new ProxyError("正しいURLを入力してください。", 400);
+    }
+    if (_rp.protocol !== "https:") {
+      throw new ProxyError("安全のためHTTPSのURLのみ利用できます。", 400);
+    }
+    if (_rp.username || _rp.password) {
+      throw new ProxyError("ユーザー情報を含むURLは利用できません。", 400);
+    }
+    if (_rp.port && _rp.port !== "443") {
+      throw new ProxyError("標準HTTPSポート以外は利用できません。", 400);
+    }
   }
   const _rJ = _rp.hostname.toLowerCase().replace(/\.$/, "");
   const _fw = /^\d{1,3}(\.\d{1,3}){3}$/.test(_rJ) || /^\d+$/.test(_rJ) || /^0x[0-9a-f]+$/i.test(_rJ) || _rJ.startsWith("[") || _rJ.includes(":");
@@ -264,11 +266,7 @@ function isCosmeticFilteringEnabled(_CH) {
   return getCookieValue(_CH.headers.get("cookie"), "__nova_cosmetic") !== "0";
 }
 function getAdblockMode(_CH) {
-  if (getCookieValue(_CH.headers.get("cookie"), "__nova_ab_mode") === "strict") {
-    return "strict";
-  } else {
-    return "standard";
-  }
+  return getCookieValue(_CH.headers.get("cookie"), "__nova_ab_mode") === "strict" ? "strict" : "standard";
 }
 function getAdblockAllowlistHosts(_CH) {
   const _x1 = getCookieValue(_CH.headers.get("cookie"), "__nova_ab_allow");
@@ -283,11 +281,7 @@ function getAdblockAllowlistHosts(_CH) {
 }
 function getUserAgentPresetKey(_CH) {
   const _Yt = (getCookieValue(_CH.headers.get("cookie"), "__nova_ua") || "auto").toLowerCase();
-  if (Object.prototype.hasOwnProperty.call(USER_AGENT_PRESETS, _Yt)) {
-    return _Yt;
-  } else {
-    return "auto";
-  }
+  return Object.prototype.hasOwnProperty.call(USER_AGENT_PRESETS, _Yt) ? _Yt : "auto";
 }
 function parseHostList(_x1) {
   if (typeof _x1 !== "string" || !_x1.trim()) {
@@ -301,66 +295,68 @@ function hostMatchesList(_rJ, _ii) {
 async function loadAdblockFilterList(_xw) {
   const _Pu = getAdblockListUrl(_xw);
   const _Tj = Date.now();
-  if (adblockListCache.url === _Pu && adblockListCache.text && _Tj - adblockListCache.fetchedAt < ADBLOCK_LIST_CACHE_TTL_MS) {
-    return adblockListCache.text;
-  }
-  if (adblockListCache.url === _Pu && !adblockListCache.text && adblockListCache.failedAt && _Tj - adblockListCache.failedAt < ADBLOCK_LIST_FAILURE_RETRY_MS) {
-    return "";
-  }
-  if (adblockListCache.loading) {
-    return adblockListCache.loading;
-  }
-  adblockListCache.loading = (async () => {
-    try {
-      const _o6 = caches.default;
-      const _nJ = new Request(_Pu, {
-        method: "GET"
-      });
-      let _Qn = await _o6.match(_nJ);
-      if (!_Qn) {
-        const _Eq = new AbortController();
-        const _ur = setTimeout(() => _Eq.abort(), 5000);
-        try {
-          const _Lj = await fetch(_Pu, {
-            signal: _Eq.signal,
-            headers: {
-              accept: "text/plain"
-            }
-          });
-          if (!_Lj.ok) {
-            throw new Error(`Adblock list HTTP ${_Lj.status}`);
-          }
-          const _u5 = await _Lj.text();
-          const _Kb = new Response(_u5, {
-            status: 200,
-            headers: {
-              ["content-type"]: "text/plain; charset=utf-8",
-              ["cache-control"]: "public, max-age=21600"
-            }
-          });
-          try {
-            await _o6.put(_nJ, _Kb.clone());
-          } catch {}
-          _Qn = _Kb;
-        } finally {
-          clearTimeout(_ur);
-        }
-      }
-      const _ZF = await _Qn.text();
-      adblockListCache.url = _Pu;
-      adblockListCache.text = "\n" + _ZF;
-      adblockListCache.fetchedAt = Date.now();
-      adblockListCache.failedAt = 0;
-      adblockListCache.decisions = new Map();
+  {
+    if (adblockListCache.url === _Pu && adblockListCache.text && _Tj - adblockListCache.fetchedAt < ADBLOCK_LIST_CACHE_TTL_MS) {
       return adblockListCache.text;
-    } catch (_YL) {
-      adblockListCache.url = _Pu;
-      adblockListCache.failedAt = Date.now();
-      return adblockListCache.text || "";
-    } finally {
-      adblockListCache.loading = null;
     }
-  })();
+    if (adblockListCache.url === _Pu && !adblockListCache.text && adblockListCache.failedAt && _Tj - adblockListCache.failedAt < ADBLOCK_LIST_FAILURE_RETRY_MS) {
+      return "";
+    }
+    if (adblockListCache.loading) {
+      return adblockListCache.loading;
+    }
+    adblockListCache.loading = (async () => {
+      try {
+        const _o6 = caches.default;
+        const _nJ = new Request(_Pu, {
+          method: "GET"
+        });
+        let _Qn = await _o6.match(_nJ);
+        if (!_Qn) {
+          const _Eq = new AbortController();
+          const _ur = setTimeout(() => _Eq.abort(), 5000);
+          try {
+            const _Lj = await fetch(_Pu, {
+              signal: _Eq.signal,
+              headers: {
+                accept: "text/plain"
+              }
+            });
+            if (!_Lj.ok) {
+              throw new Error(`Adblock list HTTP ${_Lj.status}`);
+            }
+            const _u5 = await _Lj.text();
+            const _Kb = new Response(_u5, {
+              status: 200,
+              headers: {
+                "content-type": "text/plain; charset=utf-8",
+                "cache-control": "public, max-age=21600"
+              }
+            });
+            try {
+              await _o6.put(_nJ, _Kb.clone());
+            } catch {}
+            _Qn = _Kb;
+          } finally {
+            clearTimeout(_ur);
+          }
+        }
+        const _ZF = await _Qn.text();
+        adblockListCache.url = _Pu;
+        adblockListCache.text = "\n" + _ZF;
+        adblockListCache.fetchedAt = Date.now();
+        adblockListCache.failedAt = 0;
+        adblockListCache.decisions = new Map();
+        return adblockListCache.text;
+      } catch (_YL) {
+        adblockListCache.url = _Pu;
+        adblockListCache.failedAt = Date.now();
+        return adblockListCache.text || "";
+      } finally {
+        adblockListCache.loading = null;
+      }
+    })();
+  }
   return adblockListCache.loading;
 }
 function hasAdblockHostRule(_Bt, _QT, _Gc) {
@@ -462,8 +458,8 @@ function createBlockedAdResponse(_CH, _jI, _nR, _q3, _wf) {
     return new Response("Blocked by NOVA AdBlock", {
       status: 403,
       headers: {
-        ["x-nova-adblock"]: "blocked",
-        ["x-nova-adblock-host"]: _jI.hostname
+        "x-nova-adblock": "blocked",
+        "x-nova-adblock-host": _jI.hostname
       }
     });
   }
@@ -479,58 +475,60 @@ function createBlockedAdResponse(_CH, _jI, _nR, _q3, _wf) {
   }
   const _Zb = (_CH.headers.get("sec-fetch-dest") || "").toLowerCase();
   const _zu = _jI.pathname.toLowerCase();
-  if (_Zb === "script" || _Zb === "worker" || _zu.endsWith(".js") || _zu.endsWith(".mjs")) {
-    const _bN = "/* blocked by NOVA AdGuard */\n(function(){try{if(typeof window!=='undefined'){if(window.canRunAds===undefined)window.canRunAds=true;if(!window.adsbygoogle)window.adsbygoogle={loaded:true,push:function(){return 0}};}}catch(e){}})();\n";
-    return new Response(_bN, {
-      status: 200,
-      headers: {
-        ["content-type"]: "application/javascript; charset=utf-8",
-        ["cache-control"]: "public, max-age=300",
-        ["x-nova-adblock"]: "blocked",
-        ["x-nova-adblock-host"]: _jI.hostname
-      }
-    });
-  }
-  if (_Zb === "style" || _zu.endsWith(".css")) {
-    return new Response("/* blocked by NOVA AdGuard */\n", {
-      status: 200,
-      headers: {
-        ["content-type"]: "text/css; charset=utf-8",
-        ["cache-control"]: "public, max-age=300",
-        ["x-nova-adblock"]: "blocked",
-        ["x-nova-adblock-host"]: _jI.hostname
-      }
-    });
-  }
-  if (_Zb === "image" || /\.(png|jpe?g|gif|webp|avif|svg|ico)$/i.test(_zu)) {
-    return new Response(TRANSPARENT_GIF_BYTES, {
-      status: 200,
-      headers: {
-        ["content-type"]: "image/gif",
-        ["cache-control"]: "public, max-age=300",
-        ["x-nova-adblock"]: "blocked",
-        ["x-nova-adblock-host"]: _jI.hostname
-      }
-    });
+  {
+    if (_Zb === "script" || _Zb === "worker" || _zu.endsWith(".js") || _zu.endsWith(".mjs")) {
+      const _bN = "/* blocked by NOVA AdGuard */\n(function(){try{if(typeof window!=='undefined'){if(window.canRunAds===undefined)window.canRunAds=true;if(!window.adsbygoogle)window.adsbygoogle={loaded:true,push:function(){return 0}};}}catch(e){}})();\n";
+      return new Response(_bN, {
+        status: 200,
+        headers: {
+          "content-type": "application/javascript; charset=utf-8",
+          "cache-control": "public, max-age=300",
+          "x-nova-adblock": "blocked",
+          "x-nova-adblock-host": _jI.hostname
+        }
+      });
+    }
+    if (_Zb === "style" || _zu.endsWith(".css")) {
+      return new Response("/* blocked by NOVA AdGuard */\n", {
+        status: 200,
+        headers: {
+          "content-type": "text/css; charset=utf-8",
+          "cache-control": "public, max-age=300",
+          "x-nova-adblock": "blocked",
+          "x-nova-adblock-host": _jI.hostname
+        }
+      });
+    }
+    if (_Zb === "image" || /\.(png|jpe?g|gif|webp|avif|svg|ico)$/i.test(_zu)) {
+      return new Response(TRANSPARENT_GIF_BYTES, {
+        status: 200,
+        headers: {
+          "content-type": "image/gif",
+          "cache-control": "public, max-age=300",
+          "x-nova-adblock": "blocked",
+          "x-nova-adblock-host": _jI.hostname
+        }
+      });
+    }
   }
   const _Z = (_CH.headers.get("accept") || "").toLowerCase();
   if (_Z.includes("application/json") || _Z.includes("+json")) {
     return new Response("{}", {
       status: 200,
       headers: {
-        ["content-type"]: "application/json; charset=utf-8",
-        ["cache-control"]: "no-store",
-        ["x-nova-adblock"]: "blocked",
-        ["x-nova-adblock-host"]: _jI.hostname
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "x-nova-adblock": "blocked",
+        "x-nova-adblock-host": _jI.hostname
       }
     });
   }
   return new Response(null, {
     status: 204,
     headers: {
-      ["cache-control"]: "no-store",
-      ["x-nova-adblock"]: "blocked",
-      ["x-nova-adblock-host"]: _jI.hostname
+      "cache-control": "no-store",
+      "x-nova-adblock": "blocked",
+      "x-nova-adblock-host": _jI.hostname
     }
   });
 }
@@ -662,41 +660,39 @@ function decodeProxyHost(_y6) {
   if (!_vO) {
     return null;
   }
-  if (/^h0[a-z2-7]+$/i.test(_vO)) {
-    const _rD = decodeBase32(_vO.slice(2));
-    if (!_rD) {
+  {
+    if (/^h0[a-z2-7]+$/i.test(_vO)) {
+      const _rD = decodeBase32(_vO.slice(2));
+      if (!_rD) {
+        return null;
+      }
+      const _nb = _rD.toLowerCase().replace(/\.$/, "");
+      if (/^[a-z0-9.-]+$/.test(_nb) && _nb.includes(".") && !_nb.includes("..")) {
+        return _nb;
+      }
       return null;
     }
-    const _nb = _rD.toLowerCase().replace(/\.$/, "");
-    if (/^[a-z0-9.-]+$/.test(_nb) && _nb.includes(".") && !_nb.includes("..")) {
-      return _nb;
+    if (!_vO.includes(".") && /^[A-Za-z0-9_-]+$/.test(_vO)) {
+      try {
+        const _Hc = _vO.replace(/-/g, "+").replace(/_/g, "/");
+        const _w7 = _Hc + "=".repeat((4 - _Hc.length % 4) % 4);
+        const _rD = atob(_w7).toLowerCase().replace(/\.$/, "");
+        if (/^[a-z0-9.-]+$/.test(_rD) && _rD.includes(".") && !_rD.includes("..")) {
+          return _rD;
+        }
+      } catch {}
     }
-    return null;
-  }
-  if (!_vO.includes(".") && /^[A-Za-z0-9_-]+$/.test(_vO)) {
-    try {
-      const _Hc = _vO.replace(/-/g, "+").replace(/_/g, "/");
-      const _w7 = _Hc + "=".repeat((4 - _Hc.length % 4) % 4);
-      const _rD = atob(_w7).toLowerCase().replace(/\.$/, "");
-      if (/^[a-z0-9.-]+$/.test(_rD) && _rD.includes(".") && !_rD.includes("..")) {
-        return _rD;
+    if (_vO.includes(".")) {
+      const _A6 = _vO.toLowerCase().replace(/\.$/, "");
+      if (/^[a-z0-9.-]+$/.test(_A6) && !_A6.includes("..")) {
+        return _A6;
       }
-    } catch {}
-  }
-  if (_vO.includes(".")) {
-    const _A6 = _vO.toLowerCase().replace(/\.$/, "");
-    if (/^[a-z0-9.-]+$/.test(_A6) && !_A6.includes("..")) {
-      return _A6;
     }
   }
   return null;
 }
 function getProxyPrefix(_XV) {
-  if (_XV) {
-    return JS_PROXY_PREFIX;
-  } else {
-    return SAFE_PROXY_PREFIX;
-  }
+  return _XV ? JS_PROXY_PREFIX : SAFE_PROXY_PREFIX;
 }
 function stripNestedProxyPrefixes(_O2) {
   let _Ir = _O2 || "/";
@@ -788,11 +784,7 @@ function getSetCookieHeaders(_qA) {
     return _qA.getSetCookie();
   }
   const _Vc = _qA.get("set-cookie");
-  if (_Vc) {
-    return [_Vc];
-  } else {
-    return [];
-  }
+  return _Vc ? [_Vc] : [];
 }
 function buildUpstreamCookieHeader(_om, _OK) {
   if (!_om) {
@@ -1223,7 +1215,7 @@ function rewriteLocationReferencesInCode(_tN, _Lh, _o = true) {
       }
       if (_e8 === 47 && _Sk + 1 < _lP && _tN.charCodeAt(_Sk + 1) === 42) {
         _Sk += 2;
-        while (_Sk + 1 < _lP && (_tN.charCodeAt(_Sk) !== 42 || _tN.charCodeAt(_Sk + 1) !== 47)) {
+        while (_Sk + 1 < _lP && !(_tN.charCodeAt(_Sk) === 42 && _tN.charCodeAt(_Sk + 1) === 47)) {
           _Sk++;
         }
         _Sk = Math.min(_lP, _Sk + 2);
@@ -1635,19 +1627,11 @@ function decodeHtmlEntities(_RN) {
     }
     if (_AM.startsWith("#x")) {
       const _tN = Number.parseInt(_AM.slice(2), 16);
-      if (Number.isFinite(_tN) && _tN > 0 && _tN <= 1114111) {
-        return String.fromCodePoint(_tN);
-      } else {
-        return _YC;
-      }
+      return Number.isFinite(_tN) && _tN > 0 && _tN <= 1114111 ? String.fromCodePoint(_tN) : _YC;
     }
     if (_AM.startsWith("#")) {
       const _tN = Number.parseInt(_AM.slice(1), 10);
-      if (Number.isFinite(_tN) && _tN > 0 && _tN <= 1114111) {
-        return String.fromCodePoint(_tN);
-      } else {
-        return _YC;
-      }
+      return Number.isFinite(_tN) && _tN > 0 && _tN <= 1114111 ? String.fromCodePoint(_tN) : _YC;
     }
     return _YC;
   });
@@ -1781,11 +1765,7 @@ function rewriteSrcset(_JL, _Ih, _xw, _QT, _gh, _E, _V = null) {
 }
 function rewriteCssUrls(_TH, _Ih, _gL, _xw, _QT, _E, _V = null) {
   if (!_TH || !_TH.includes("url(") && !_TH.includes("URL(") && !_TH.includes("@import") && !_TH.includes("@IMPORT")) {
-    if (_TH) {
-      return _TH.replace(/<\/style/gi, "<\\/style");
-    } else {
-      return "";
-    }
+    return _TH ? _TH.replace(/<\/style/gi, "<\\/style") : "";
   }
   const _wf = _gL.origin;
   const _gh = _gL.hostname;
@@ -1798,11 +1778,7 @@ function rewriteCssUrls(_TH, _Ih, _gL, _xw, _QT, _E, _V = null) {
       return `@import url("${_vO}")${_pf || ""};`;
     }
     const _oP = rewriteUrlForProxy(_vO, _Ih, _xw, _QT, false, _gh, _E, _V);
-    if (_oP) {
-      return `@import url("${_oP}")${_pf || ""};`;
-    } else {
-      return "";
-    }
+    return _oP ? `@import url("${_oP}")${_pf || ""};` : "";
   });
   _WS = _WS.replace(/url\(\s*(["']?)(.*?)\1\s*\)/gi, (_YC, _j, _FU) => {
     const _RN = _FU.trim();
@@ -1810,11 +1786,7 @@ function rewriteCssUrls(_TH, _Ih, _gL, _xw, _QT, _E, _V = null) {
       return _YC;
     }
     const _oP = rewriteUrlForProxy(_RN, _Ih, _xw, _QT, false, _gh, _E, _V);
-    if (_oP) {
-      return `url("${_oP}")`;
-    } else {
-      return "url(\"data:,\")";
-    }
+    return _oP ? `url("${_oP}")` : "url(\"data:,\")";
   });
   return _WS.replace(/<\/style/gi, "<\\/style");
 }
@@ -1831,11 +1803,7 @@ function rewriteHlsManifest(_Bt, _Ih, _gL, _xw, _QT) {
     if (_vO.startsWith("#")) {
       return _rE.replace(/URI="([^"]+)"/gi, (_YC, _Y7) => {
         const _GO = rewriteUrlForProxy(_Y7, _Ih, _xw, _QT, false, _gh, "");
-        if (_GO) {
-          return `URI="${_GO}"`;
-        } else {
-          return _YC;
-        }
+        return _GO ? `URI="${_GO}"` : _YC;
       });
     }
     const _GO = rewriteUrlForProxy(_vO, _Ih, _xw, _QT, false, _gh, "");
@@ -1849,11 +1817,7 @@ function rewriteDashManifest(_Bt, _Ih, _gL, _xw, _QT) {
   const _gh = _gL.hostname;
   return _Bt.replace(/(<BaseURL\b[^>]*>)([^<]+)(<\/BaseURL>)/gi, (_YC, _m2, _FU, _Vy) => {
     const _GO = rewriteUrlForProxy(_FU.trim(), _Ih, _xw, _QT, false, _gh, "");
-    if (_GO) {
-      return `${_m2}${_GO}${_Vy}`;
-    } else {
-      return _YC;
-    }
+    return _GO ? `${_m2}${_GO}${_Vy}` : _YC;
   });
 }
 function renderErrorPageHtml(_mU, _vK = "") {
@@ -1863,14 +1827,14 @@ function renderErrorPageHtml(_mU, _vK = "") {
 }
 function createHtmlResponseHeaders(_vK = 200, _XV = false, _wf = "") {
   return new Headers({
-    ["content-type"]: "text/html; charset=utf-8",
-    ["content-security-policy"]: _XV ? buildJsModeCsp(_wf) : SAFE_MODE_CSP,
-    ["x-content-type-options"]: "nosniff",
-    ["x-robots-tag"]: X_ROBOTS_TAG_VALUE,
-    ["referrer-policy"]: "same-origin",
-    ["x-frame-options"]: "SAMEORIGIN",
-    ["cache-control"]: "no-store",
-    ["x-nova-proxy"]: NOVA_PROXY_VERSION
+    "content-type": "text/html; charset=utf-8",
+    "content-security-policy": _XV ? buildJsModeCsp(_wf) : SAFE_MODE_CSP,
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": X_ROBOTS_TAG_VALUE,
+    "referrer-policy": "same-origin",
+    "x-frame-options": "SAMEORIGIN",
+    "cache-control": "no-store",
+    "x-nova-proxy": NOVA_PROXY_VERSION
   });
 }
 function isDocumentNavigationRequest(_CH) {
@@ -1922,7 +1886,7 @@ function sanitizeWebSocketCloseCode(_tN) {
 async function proxyWebSocket(_CH, _jI, _gL, _xw) {
   const _y1 = new Headers({
     upgrade: "websocket",
-    ["user-agent"]: _CH.headers.get("user-agent") || DEFAULT_USER_AGENT,
+    "user-agent": _CH.headers.get("user-agent") || DEFAULT_USER_AGENT,
     origin: _jI.origin
   });
   const _D = _CH.headers.get("accept-language");
@@ -1951,50 +1915,52 @@ async function proxyWebSocket(_CH, _jI, _gL, _xw) {
   const _E1 = new WebSocketPair();
   const _fj = _E1[0];
   const _vx = _E1[1];
-  _vx.accept();
-  _lJ.accept();
-  _vx.addEventListener("message", _uQ => {
-    try {
-      _lJ.send(_uQ.data);
-    } catch {}
-  });
-  _lJ.addEventListener("message", _uQ => {
-    try {
-      _vx.send(_uQ.data);
-    } catch {}
-  });
-  _vx.addEventListener("close", _uQ => {
-    try {
-      const _tN = sanitizeWebSocketCloseCode(_uQ.code);
-      if (_tN !== undefined) {
-        _lJ.close(_tN, _uQ.reason || "");
-      } else {
-        _lJ.close();
-      }
-    } catch {}
-  });
-  _lJ.addEventListener("close", _uQ => {
-    try {
-      const _tN = sanitizeWebSocketCloseCode(_uQ.code);
-      if (_tN !== undefined) {
-        _vx.close(_tN, _uQ.reason || "");
-      } else {
-        _vx.close();
-      }
-    } catch {}
-  });
-  _vx.addEventListener("error", () => {
-    try {
-      _lJ.close(1011, "Client error");
-    } catch {}
-  });
-  _lJ.addEventListener("error", () => {
-    try {
-      _vx.close(1011, "Upstream error");
-    } catch {}
-  });
+  {
+    _vx.accept();
+    _lJ.accept();
+    _vx.addEventListener("message", _uQ => {
+      try {
+        _lJ.send(_uQ.data);
+      } catch {}
+    });
+    _lJ.addEventListener("message", _uQ => {
+      try {
+        _vx.send(_uQ.data);
+      } catch {}
+    });
+    _vx.addEventListener("close", _uQ => {
+      try {
+        const _tN = sanitizeWebSocketCloseCode(_uQ.code);
+        if (_tN !== undefined) {
+          _lJ.close(_tN, _uQ.reason || "");
+        } else {
+          _lJ.close();
+        }
+      } catch {}
+    });
+    _lJ.addEventListener("close", _uQ => {
+      try {
+        const _tN = sanitizeWebSocketCloseCode(_uQ.code);
+        if (_tN !== undefined) {
+          _vx.close(_tN, _uQ.reason || "");
+        } else {
+          _vx.close();
+        }
+      } catch {}
+    });
+    _vx.addEventListener("error", () => {
+      try {
+        _lJ.close(1011, "Client error");
+      } catch {}
+    });
+    _lJ.addEventListener("error", () => {
+      try {
+        _vx.close(1011, "Upstream error");
+      } catch {}
+    });
+  }
   const _pS = new Headers({
-    ["x-nova-proxy"]: NOVA_PROXY_VERSION
+    "x-nova-proxy": NOVA_PROXY_VERSION
   });
   const _db = _a6.headers.get("sec-websocket-protocol");
   if (_db) {
@@ -2055,323 +2021,325 @@ function createHtmlRewriter(_cJ, _gL, _xw, _zy) {
       _Di.remove();
     }
   });
-  if (_t8) {
-    _FW.on("head", {
+  {
+    if (_t8) {
+      _FW.on("head", {
+        element(_Di) {
+          if (!_pe) {
+            _Di.prepend(_ka, {
+              html: true
+            });
+            _pe = true;
+          }
+        }
+      }).on("body", {
+        element(_Di) {
+          if (!_pe) {
+            _Di.prepend(_ka, {
+              html: true
+            });
+            _pe = true;
+          }
+        }
+      });
+    }
+    if (_XV) {
+      _FW.on("script", {
+        element(_Di) {
+          const _ej = decodeHtmlEntities(_Di.getAttribute("src"));
+          if (_ej) {
+            _V0 = false;
+            _K3 = "";
+            const _oP = rewriteUrlForProxy(_ej, _cJ, _xw, _QT, false, _gh, _E, _V);
+            if (_oP) {
+              _Di.setAttribute("src", _oP);
+            } else {
+              _Di.remove();
+            }
+          } else {
+            _V0 = isJavaScriptScriptType(_Di.getAttribute("type"));
+            _K3 = "";
+            _Di.onEndTag(() => {
+              _V0 = false;
+              _K3 = "";
+            });
+          }
+          _Di.removeAttribute("integrity");
+          _Di.removeAttribute("crossorigin");
+          _Di.removeAttribute("nonce");
+        },
+        text(_Bt) {
+          if (!_V0) {
+            return;
+          }
+          try {
+            if (_K3.length + _Bt.text.length > MAX_INLINE_SCRIPT_BYTES) {
+              if (_K3) {
+                _Bt.before(_K3, {
+                  html: true
+                });
+                _K3 = "";
+              }
+              _V0 = false;
+              return;
+            }
+            _K3 += _Bt.text;
+            if (_Bt.lastInTextNode) {
+              const _oP = rewriteScriptLocationReferences(_K3, true, MAX_INLINE_SCRIPT_BYTES);
+              _Bt.replace(_oP, {
+                html: true
+              });
+              _K3 = "";
+              _V0 = false;
+            } else {
+              _Bt.remove();
+            }
+          } catch {
+            _V0 = false;
+            _K3 = "";
+          }
+        }
+      }).on("iframe", {
+        element(_Di) {
+          const _ej = decodeHtmlEntities(_Di.getAttribute("src"));
+          if (_ej && !/^(about:blank|data:|blob:)/i.test(_ej.trim())) {
+            const _oP = rewriteUrlForProxy(_ej, _cJ, _xw, _QT, true, _gh, _E, _V);
+            if (_oP) {
+              _Di.setAttribute("src", _oP);
+            } else {
+              _Di.remove();
+              return;
+            }
+          }
+          _Di.removeAttribute("srcdoc");
+          _Di.removeAttribute("credentialless");
+        }
+      });
+    } else {
+      _FW.on("script, iframe", {
+        element(_Di) {
+          _Di.remove();
+        }
+      });
+    }
+    _FW.on("link", {
       element(_Di) {
-        if (!_pe) {
-          _Di.prepend(_ka, {
-            html: true
-          });
-          _pe = true;
+        const _mo = (_Di.getAttribute("rel") || "").toLowerCase().split(/\s+/).filter(Boolean);
+        const _1 = _XV ? ["stylesheet", "preload", "modulepreload", "manifest", "icon", "shortcut", "apple-touch-icon"] : ["stylesheet"];
+        if (!_mo.some(_y6 => _1.includes(_y6))) {
+          _Di.remove();
+          return;
+        }
+        const _wK = decodeHtmlEntities(_Di.getAttribute("href"));
+        const _oP = _wK && rewriteUrlForProxy(_wK, _cJ, _xw, _QT, false, _gh, _E, _V);
+        if (_oP) {
+          _Di.setAttribute("href", _oP);
+          _Di.removeAttribute("integrity");
+          _Di.removeAttribute("crossorigin");
+          _Di.removeAttribute("nonce");
+        } else {
+          _Di.remove();
         }
       }
-    }).on("body", {
+    }).on("a, area", {
       element(_Di) {
-        if (!_pe) {
-          _Di.prepend(_ka, {
-            html: true
-          });
-          _pe = true;
+        const _wK = decodeHtmlEntities(_Di.getAttribute("href"));
+        if (_wK) {
+          const _vO = _wK.trim();
+          if (_vO && !_vO.startsWith("#")) {
+            if (!(_XV && /^javascript:/i.test(_vO))) {
+              const _oP = rewriteUrlForProxy(_vO, _cJ, _xw, _QT, true, _gh, "");
+              if (_oP) {
+                _Di.setAttribute("href", _oP);
+              } else {
+                _Di.removeAttribute("href");
+              }
+            }
+          }
         }
+        const _kB = (_Di.getAttribute("target") || "").trim().toLowerCase();
+        if (_kB === "_blank") {
+          _Di.setAttribute("data-nova-blank", "1");
+        }
+        _Di.removeAttribute("target");
+        _Di.removeAttribute("ping");
       }
-    });
-  }
-  if (_XV) {
-    _FW.on("script", {
+    }).on("form", {
+      element(_Di) {
+        const _Ca = decodeHtmlEntities(_Di.getAttribute("action"));
+        const _4 = _Ca && _Ca.trim() ? _Ca.trim() : _cJ.toString();
+        const _oP = rewriteUrlForProxy(_4, _cJ, _xw, _QT, false, _gh, "");
+        if (_oP) {
+          _Di.setAttribute("action", _oP);
+        } else {
+          _Di.setAttribute("action", buildBlockedPagePath(_4, _cJ));
+        }
+        const _Ci = (_Di.getAttribute("method") || "GET").trim().toUpperCase();
+        _Di.setAttribute("method", _Ci === "POST" ? "POST" : "GET");
+        const _If = (_Di.getAttribute("enctype") || "").trim().toLowerCase();
+        if (_If && !["application/x-www-form-urlencoded", "multipart/form-data", "text/plain"].includes(_If)) {
+          _Di.setAttribute("enctype", "application/x-www-form-urlencoded");
+        }
+        _Di.removeAttribute("target");
+      }
+    }).on("button, input", {
+      element(_Di) {
+        const _EM = decodeHtmlEntities(_Di.getAttribute("formaction"));
+        if (_EM && _EM.trim()) {
+          const _oP = rewriteUrlForProxy(_EM.trim(), _cJ, _xw, _QT, false, _gh, "");
+          if (_oP) {
+            _Di.setAttribute("formaction", _oP);
+          } else {
+            _Di.setAttribute("formaction", buildBlockedPagePath(_EM.trim(), _cJ));
+          }
+        }
+        const _pI = (_Di.getAttribute("formmethod") || "").trim().toUpperCase();
+        if (_pI) {
+          _Di.setAttribute("formmethod", _pI === "POST" ? "POST" : "GET");
+        }
+        _Di.removeAttribute("formtarget");
+      }
+    }).on("img", {
       element(_Di) {
         const _ej = decodeHtmlEntities(_Di.getAttribute("src"));
         if (_ej) {
-          _V0 = false;
-          _K3 = "";
+          const _vO = _ej.trim();
+          if (!/^(data:image\/|blob:)/i.test(_vO)) {
+            const _oP = rewriteUrlForProxy(_vO, _cJ, _xw, _QT, false, _gh, _E, _V);
+            if (_oP) {
+              _Di.setAttribute("src", _oP);
+            } else {
+              _Di.remove();
+              return;
+            }
+          }
+        }
+        const _Eg = _Di.getAttribute("srcset");
+        if (_Eg) {
+          const _ng = rewriteSrcset(_Eg, _cJ, _xw, _QT, _gh, _E, _V);
+          if (_ng) {
+            _Di.setAttribute("srcset", _ng);
+          } else {
+            _Di.removeAttribute("srcset");
+          }
+        }
+        _Di.removeAttribute("loading");
+        _Di.removeAttribute("crossorigin");
+      }
+    }).on("video", {
+      element(_Di) {
+        const _ej = decodeHtmlEntities(_Di.getAttribute("src"));
+        if (_ej && !/^blob:/i.test(_ej.trim())) {
           const _oP = rewriteUrlForProxy(_ej, _cJ, _xw, _QT, false, _gh, _E, _V);
           if (_oP) {
             _Di.setAttribute("src", _oP);
           } else {
-            _Di.remove();
+            _Di.removeAttribute("src");
           }
-        } else {
-          _V0 = isJavaScriptScriptType(_Di.getAttribute("type"));
-          _K3 = "";
-          _Di.onEndTag(() => {
-            _V0 = false;
-            _K3 = "";
-          });
         }
-        _Di.removeAttribute("integrity");
+        const _Gd = decodeHtmlEntities(_Di.getAttribute("poster"));
+        if (_Gd) {
+          const _Ks = rewriteUrlForProxy(_Gd, _cJ, _xw, _QT, false, _gh, _E, _V);
+          if (_Ks) {
+            _Di.setAttribute("poster", _Ks);
+          } else {
+            _Di.removeAttribute("poster");
+          }
+        }
         _Di.removeAttribute("crossorigin");
-        _Di.removeAttribute("nonce");
+      }
+    }).on("audio", {
+      element(_Di) {
+        const _ej = decodeHtmlEntities(_Di.getAttribute("src"));
+        if (_ej && !/^blob:/i.test(_ej.trim())) {
+          const _oP = rewriteUrlForProxy(_ej, _cJ, _xw, _QT, false, _gh, _E, _V);
+          if (_oP) {
+            _Di.setAttribute("src", _oP);
+          } else {
+            _Di.removeAttribute("src");
+          }
+        }
+        _Di.removeAttribute("crossorigin");
+      }
+    }).on("source", {
+      element(_Di) {
+        const _ej = decodeHtmlEntities(_Di.getAttribute("src"));
+        const _Eg = _Di.getAttribute("srcset");
+        let _tx = false;
+        if (_ej) {
+          const _oP = rewriteUrlForProxy(_ej, _cJ, _xw, _QT, false, _gh, _E, _V);
+          if (_oP) {
+            _Di.setAttribute("src", _oP);
+            _tx = true;
+          } else {
+            _Di.removeAttribute("src");
+          }
+        }
+        if (_Eg) {
+          const _ng = rewriteSrcset(_Eg, _cJ, _xw, _QT, _gh, _E, _V);
+          if (_ng) {
+            _Di.setAttribute("srcset", _ng);
+            _tx = true;
+          } else {
+            _Di.removeAttribute("srcset");
+          }
+        }
+        if (!_tx) {
+          _Di.remove();
+        }
+      }
+    }).on("track", {
+      element(_Di) {
+        const _ej = decodeHtmlEntities(_Di.getAttribute("src"));
+        const _oP = _ej && rewriteUrlForProxy(_ej, _cJ, _xw, _QT, false, _gh, _E, _V);
+        if (_oP) {
+          _Di.setAttribute("src", _oP);
+        } else {
+          _Di.remove();
+        }
+      }
+    }).on("style", {
+      element(_Di) {
+        _oa = "";
+        _Yb = true;
+        _Di.onEndTag(() => {
+          _oa = "";
+          _Yb = false;
+        });
       },
       text(_Bt) {
-        if (!_V0) {
+        if (!_Yb) {
           return;
         }
         try {
-          if (_K3.length + _Bt.text.length > MAX_INLINE_SCRIPT_BYTES) {
-            if (_K3) {
-              _Bt.before(_K3, {
+          if (_oa.length + _Bt.text.length > MAX_CSS_BYTES) {
+            if (_oa) {
+              _Bt.before(_oa, {
                 html: true
               });
-              _K3 = "";
+              _oa = "";
             }
-            _V0 = false;
+            _Yb = false;
             return;
           }
-          _K3 += _Bt.text;
+          _oa += _Bt.text;
           if (_Bt.lastInTextNode) {
-            const _oP = rewriteScriptLocationReferences(_K3, true, MAX_INLINE_SCRIPT_BYTES);
+            const _oP = rewriteCssUrls(_oa, _cJ, _gL, _xw, _QT, _E, _V);
             _Bt.replace(_oP, {
               html: true
             });
-            _K3 = "";
-            _V0 = false;
+            _oa = "";
+            _Yb = false;
           } else {
             _Bt.remove();
           }
         } catch {
-          _V0 = false;
-          _K3 = "";
+          _oa = "";
+          _Yb = false;
         }
-      }
-    }).on("iframe", {
-      element(_Di) {
-        const _ej = decodeHtmlEntities(_Di.getAttribute("src"));
-        if (_ej && !/^(about:blank|data:|blob:)/i.test(_ej.trim())) {
-          const _oP = rewriteUrlForProxy(_ej, _cJ, _xw, _QT, true, _gh, _E, _V);
-          if (_oP) {
-            _Di.setAttribute("src", _oP);
-          } else {
-            _Di.remove();
-            return;
-          }
-        }
-        _Di.removeAttribute("srcdoc");
-        _Di.removeAttribute("credentialless");
-      }
-    });
-  } else {
-    _FW.on("script, iframe", {
-      element(_Di) {
-        _Di.remove();
       }
     });
   }
-  _FW.on("link", {
-    element(_Di) {
-      const _mo = (_Di.getAttribute("rel") || "").toLowerCase().split(/\s+/).filter(Boolean);
-      const _1 = _XV ? ["stylesheet", "preload", "modulepreload", "manifest", "icon", "shortcut", "apple-touch-icon"] : ["stylesheet"];
-      if (!_mo.some(_y6 => _1.includes(_y6))) {
-        _Di.remove();
-        return;
-      }
-      const _wK = decodeHtmlEntities(_Di.getAttribute("href"));
-      const _oP = _wK && rewriteUrlForProxy(_wK, _cJ, _xw, _QT, false, _gh, _E, _V);
-      if (_oP) {
-        _Di.setAttribute("href", _oP);
-        _Di.removeAttribute("integrity");
-        _Di.removeAttribute("crossorigin");
-        _Di.removeAttribute("nonce");
-      } else {
-        _Di.remove();
-      }
-    }
-  }).on("a, area", {
-    element(_Di) {
-      const _wK = decodeHtmlEntities(_Di.getAttribute("href"));
-      if (_wK) {
-        const _vO = _wK.trim();
-        if (_vO && !_vO.startsWith("#")) {
-          if (!_XV || !/^javascript:/i.test(_vO)) {
-            const _oP = rewriteUrlForProxy(_vO, _cJ, _xw, _QT, true, _gh, "");
-            if (_oP) {
-              _Di.setAttribute("href", _oP);
-            } else {
-              _Di.removeAttribute("href");
-            }
-          }
-        }
-      }
-      const _kB = (_Di.getAttribute("target") || "").trim().toLowerCase();
-      if (_kB === "_blank") {
-        _Di.setAttribute("data-nova-blank", "1");
-      }
-      _Di.removeAttribute("target");
-      _Di.removeAttribute("ping");
-    }
-  }).on("form", {
-    element(_Di) {
-      const _Ca = decodeHtmlEntities(_Di.getAttribute("action"));
-      const _4 = _Ca && _Ca.trim() ? _Ca.trim() : _cJ.toString();
-      const _oP = rewriteUrlForProxy(_4, _cJ, _xw, _QT, false, _gh, "");
-      if (_oP) {
-        _Di.setAttribute("action", _oP);
-      } else {
-        _Di.setAttribute("action", buildBlockedPagePath(_4, _cJ));
-      }
-      const _Ci = (_Di.getAttribute("method") || "GET").trim().toUpperCase();
-      _Di.setAttribute("method", _Ci === "POST" ? "POST" : "GET");
-      const _If = (_Di.getAttribute("enctype") || "").trim().toLowerCase();
-      if (_If && !["application/x-www-form-urlencoded", "multipart/form-data", "text/plain"].includes(_If)) {
-        _Di.setAttribute("enctype", "application/x-www-form-urlencoded");
-      }
-      _Di.removeAttribute("target");
-    }
-  }).on("button, input", {
-    element(_Di) {
-      const _EM = decodeHtmlEntities(_Di.getAttribute("formaction"));
-      if (_EM && _EM.trim()) {
-        const _oP = rewriteUrlForProxy(_EM.trim(), _cJ, _xw, _QT, false, _gh, "");
-        if (_oP) {
-          _Di.setAttribute("formaction", _oP);
-        } else {
-          _Di.setAttribute("formaction", buildBlockedPagePath(_EM.trim(), _cJ));
-        }
-      }
-      const _pI = (_Di.getAttribute("formmethod") || "").trim().toUpperCase();
-      if (_pI) {
-        _Di.setAttribute("formmethod", _pI === "POST" ? "POST" : "GET");
-      }
-      _Di.removeAttribute("formtarget");
-    }
-  }).on("img", {
-    element(_Di) {
-      const _ej = decodeHtmlEntities(_Di.getAttribute("src"));
-      if (_ej) {
-        const _vO = _ej.trim();
-        if (!/^(data:image\/|blob:)/i.test(_vO)) {
-          const _oP = rewriteUrlForProxy(_vO, _cJ, _xw, _QT, false, _gh, _E, _V);
-          if (_oP) {
-            _Di.setAttribute("src", _oP);
-          } else {
-            _Di.remove();
-            return;
-          }
-        }
-      }
-      const _Eg = _Di.getAttribute("srcset");
-      if (_Eg) {
-        const _ng = rewriteSrcset(_Eg, _cJ, _xw, _QT, _gh, _E, _V);
-        if (_ng) {
-          _Di.setAttribute("srcset", _ng);
-        } else {
-          _Di.removeAttribute("srcset");
-        }
-      }
-      _Di.removeAttribute("loading");
-      _Di.removeAttribute("crossorigin");
-    }
-  }).on("video", {
-    element(_Di) {
-      const _ej = decodeHtmlEntities(_Di.getAttribute("src"));
-      if (_ej && !/^blob:/i.test(_ej.trim())) {
-        const _oP = rewriteUrlForProxy(_ej, _cJ, _xw, _QT, false, _gh, _E, _V);
-        if (_oP) {
-          _Di.setAttribute("src", _oP);
-        } else {
-          _Di.removeAttribute("src");
-        }
-      }
-      const _Gd = decodeHtmlEntities(_Di.getAttribute("poster"));
-      if (_Gd) {
-        const _Ks = rewriteUrlForProxy(_Gd, _cJ, _xw, _QT, false, _gh, _E, _V);
-        if (_Ks) {
-          _Di.setAttribute("poster", _Ks);
-        } else {
-          _Di.removeAttribute("poster");
-        }
-      }
-      _Di.removeAttribute("crossorigin");
-    }
-  }).on("audio", {
-    element(_Di) {
-      const _ej = decodeHtmlEntities(_Di.getAttribute("src"));
-      if (_ej && !/^blob:/i.test(_ej.trim())) {
-        const _oP = rewriteUrlForProxy(_ej, _cJ, _xw, _QT, false, _gh, _E, _V);
-        if (_oP) {
-          _Di.setAttribute("src", _oP);
-        } else {
-          _Di.removeAttribute("src");
-        }
-      }
-      _Di.removeAttribute("crossorigin");
-    }
-  }).on("source", {
-    element(_Di) {
-      const _ej = decodeHtmlEntities(_Di.getAttribute("src"));
-      const _Eg = _Di.getAttribute("srcset");
-      let _tx = false;
-      if (_ej) {
-        const _oP = rewriteUrlForProxy(_ej, _cJ, _xw, _QT, false, _gh, _E, _V);
-        if (_oP) {
-          _Di.setAttribute("src", _oP);
-          _tx = true;
-        } else {
-          _Di.removeAttribute("src");
-        }
-      }
-      if (_Eg) {
-        const _ng = rewriteSrcset(_Eg, _cJ, _xw, _QT, _gh, _E, _V);
-        if (_ng) {
-          _Di.setAttribute("srcset", _ng);
-          _tx = true;
-        } else {
-          _Di.removeAttribute("srcset");
-        }
-      }
-      if (!_tx) {
-        _Di.remove();
-      }
-    }
-  }).on("track", {
-    element(_Di) {
-      const _ej = decodeHtmlEntities(_Di.getAttribute("src"));
-      const _oP = _ej && rewriteUrlForProxy(_ej, _cJ, _xw, _QT, false, _gh, _E, _V);
-      if (_oP) {
-        _Di.setAttribute("src", _oP);
-      } else {
-        _Di.remove();
-      }
-    }
-  }).on("style", {
-    element(_Di) {
-      _oa = "";
-      _Yb = true;
-      _Di.onEndTag(() => {
-        _oa = "";
-        _Yb = false;
-      });
-    },
-    text(_Bt) {
-      if (!_Yb) {
-        return;
-      }
-      try {
-        if (_oa.length + _Bt.text.length > MAX_CSS_BYTES) {
-          if (_oa) {
-            _Bt.before(_oa, {
-              html: true
-            });
-            _oa = "";
-          }
-          _Yb = false;
-          return;
-        }
-        _oa += _Bt.text;
-        if (_Bt.lastInTextNode) {
-          const _oP = rewriteCssUrls(_oa, _cJ, _gL, _xw, _QT, _E, _V);
-          _Bt.replace(_oP, {
-            html: true
-          });
-          _oa = "";
-          _Yb = false;
-        } else {
-          _Bt.remove();
-        }
-      } catch {
-        _oa = "";
-        _Yb = false;
-      }
-    }
-  });
   if (_XV) {
     _FW.on("[style]", {
       element(_Di) {
@@ -2442,7 +2410,7 @@ async function rewriteHtmlResponse(_Lj, _cJ, _gL, _xw, _zy) {
     const _Xm = new Response(_Lj.body, {
       status: 200,
       headers: {
-        ["content-type"]: "text/html; charset=utf-8"
+        "content-type": "text/html; charset=utf-8"
       }
     });
     const _f4 = _FW.transform(_Xm);
@@ -2463,10 +2431,10 @@ async function rewriteHtmlResponse(_Lj, _cJ, _gL, _xw, _zy) {
   const _la = await readResponseBodyWithLimit(_Lj, MAX_HTML_BYTES);
   if (_XV && !_Y0 && looksLikeJson(_la)) {
     const _qA = new Headers({
-      ["content-type"]: _iT || "application/json; charset=utf-8",
-      ["cache-control"]: "no-store",
-      ["x-nova-proxy"]: NOVA_PROXY_VERSION,
-      ["x-nova-upstream-status"]: String(_Lj.status)
+      "content-type": _iT || "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-nova-proxy": NOVA_PROXY_VERSION,
+      "x-nova-upstream-status": String(_Lj.status)
     });
     copySafeResponseHeaders(_qA, _Lj.headers);
     appendProxiedSetCookies(_qA, _Lj.headers, _cJ.hostname, _gL, _xw);
@@ -2485,7 +2453,7 @@ async function rewriteHtmlResponse(_Lj, _cJ, _gL, _xw, _zy) {
   const _jS = _C4.decode(_la);
   const _Xm = new Response(_jS, {
     headers: {
-      ["content-type"]: "text/html; charset=utf-8"
+      "content-type": "text/html; charset=utf-8"
     }
   });
   const {
@@ -2495,40 +2463,42 @@ async function rewriteHtmlResponse(_Lj, _cJ, _gL, _xw, _zy) {
   } = createHtmlRewriter(_cJ, _gL, _xw, _zy);
   const _f4 = _FW.transform(_Xm);
   let _cw;
-  try {
-    _cw = await _f4.text();
-  } catch (_zU) {
-    const _Fz = renderErrorPageHtml(`ページの表示処理中にエラーが発生しました。`);
-    const _qA = createHtmlResponseHeaders(502, false, _wf);
-    return new Response(_Fz, {
-      status: 502,
-      headers: _qA
-    });
-  }
-  if (_XV && _Y0 && !_gT() && _cw) {
-    _cw = `${_ka}\n${_cw}`;
-  }
-  if (!_cw || !_cw.trim()) {
-    if (!_Y0) {
-      const _qA = new Headers({
-        ["content-type"]: _iT || "text/html; charset=utf-8",
-        ["cache-control"]: "no-store",
-        ["x-robots-tag"]: X_ROBOTS_TAG_VALUE,
-        ["x-nova-proxy"]: NOVA_PROXY_VERSION,
-        ["x-nova-upstream-status"]: String(_Lj.status)
-      });
-      appendProxiedSetCookies(_qA, _Lj.headers, _cJ.hostname, _gL, _xw);
-      return new Response("", {
-        status: _Lj.status,
+  {
+    try {
+      _cw = await _f4.text();
+    } catch (_zU) {
+      const _Fz = renderErrorPageHtml(`ページの表示処理中にエラーが発生しました。`);
+      const _qA = createHtmlResponseHeaders(502, false, _wf);
+      return new Response(_Fz, {
+        status: 502,
         headers: _qA
       });
     }
-    const _Fz = renderErrorPageHtml("接続先からHTMLを取得しましたが、表示できる内容が空でした。");
-    const _qA = createHtmlResponseHeaders(502, false, _wf);
-    return new Response(_Fz, {
-      status: 502,
-      headers: _qA
-    });
+    if (_XV && _Y0 && !_gT() && _cw) {
+      _cw = `${_ka}\n${_cw}`;
+    }
+    if (!_cw || !_cw.trim()) {
+      if (!_Y0) {
+        const _qA = new Headers({
+          "content-type": _iT || "text/html; charset=utf-8",
+          "cache-control": "no-store",
+          "x-robots-tag": X_ROBOTS_TAG_VALUE,
+          "x-nova-proxy": NOVA_PROXY_VERSION,
+          "x-nova-upstream-status": String(_Lj.status)
+        });
+        appendProxiedSetCookies(_qA, _Lj.headers, _cJ.hostname, _gL, _xw);
+        return new Response("", {
+          status: _Lj.status,
+          headers: _qA
+        });
+      }
+      const _Fz = renderErrorPageHtml("接続先からHTMLを取得しましたが、表示できる内容が空でした。");
+      const _qA = createHtmlResponseHeaders(502, false, _wf);
+      return new Response(_Fz, {
+        status: 502,
+        headers: _qA
+      });
+    }
   }
   const _qA = createHtmlResponseHeaders(_Lj.status, _XV, _wf);
   const _XW = _Lj.headers.get("refresh");
@@ -2595,10 +2565,10 @@ async function handleProxyRequest(_CH, _xw) {
       return new Response(null, {
         status: 204,
         headers: {
-          ["access-control-allow-origin"]: _gL.origin,
-          ["access-control-allow-methods"]: "GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS",
-          ["access-control-allow-headers"]: _CH.headers.get("access-control-request-headers") || "*",
-          ["x-nova-proxy"]: NOVA_PROXY_VERSION
+          "access-control-allow-origin": _gL.origin,
+          "access-control-allow-methods": "GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS",
+          "access-control-allow-headers": _CH.headers.get("access-control-request-headers") || "*",
+          "x-nova-proxy": NOVA_PROXY_VERSION
         }
       });
     }
@@ -2695,8 +2665,8 @@ async function handleProxyRequest(_CH, _xw) {
       }
       const _eS = new Headers({
         location: buildProxyPath(_Ts, _QT),
-        ["cache-control"]: "no-store",
-        ["x-nova-proxy"]: NOVA_PROXY_VERSION
+        "cache-control": "no-store",
+        "x-nova-proxy": NOVA_PROXY_VERSION
       });
       appendProxiedSetCookies(_eS, _Lj.headers, _jI.hostname, _gL, _xw);
       return new Response(null, {
@@ -2707,7 +2677,7 @@ async function handleProxyRequest(_CH, _xw) {
     if (_Lj.status === 204 || _Lj.status === 304 || _Lj.status === 416) {
       _Lj.body?.cancel();
       const _qA = new Headers({
-        ["x-nova-proxy"]: NOVA_PROXY_VERSION
+        "x-nova-proxy": NOVA_PROXY_VERSION
       });
       for (const _lC of ["content-range", "etag", "last-modified", "cache-control", "accept-ranges"]) {
         const _RN = _Lj.headers.get(_lC);
@@ -2727,11 +2697,11 @@ async function handleProxyRequest(_CH, _xw) {
     if (!_Lj.ok && _Lj.status !== 206) {
       if (_XV && !_nR) {
         const _Mv = new Headers({
-          ["content-type"]: _iT || "text/plain; charset=utf-8",
-          ["cache-control"]: "no-store",
-          ["x-nova-proxy"]: NOVA_PROXY_VERSION,
-          ["x-nova-error-source"]: "upstream",
-          ["x-nova-upstream-status"]: String(_Lj.status)
+          "content-type": _iT || "text/plain; charset=utf-8",
+          "cache-control": "no-store",
+          "x-nova-proxy": NOVA_PROXY_VERSION,
+          "x-nova-error-source": "upstream",
+          "x-nova-upstream-status": String(_Lj.status)
         });
         copySafeResponseHeaders(_Mv, _Lj.headers);
         appendProxiedSetCookies(_Mv, _Lj.headers, _jI.hostname, _gL, _xw);
@@ -2753,7 +2723,7 @@ async function handleProxyRequest(_CH, _xw) {
       return new Response("Resource unavailable", {
         status: _Lj.status >= 400 ? _Lj.status : 502,
         headers: {
-          ["x-nova-error-source"]: "upstream"
+          "x-nova-error-source": "upstream"
         }
       });
     }
@@ -2789,11 +2759,11 @@ async function handleProxyRequest(_CH, _xw) {
     }
     if (_Gk) {
       const _qA = new Headers({
-        ["content-type"]: "text/css; charset=utf-8",
-        ["cache-control"]: "public, max-age=300",
-        ["x-content-type-options"]: "nosniff",
-        ["cross-origin-resource-policy"]: "same-origin",
-        ["x-nova-proxy"]: NOVA_PROXY_VERSION
+        "content-type": "text/css; charset=utf-8",
+        "cache-control": "public, max-age=300",
+        "x-content-type-options": "nosniff",
+        "cross-origin-resource-policy": "same-origin",
+        "x-nova-proxy": NOVA_PROXY_VERSION
       });
       appendProxiedSetCookies(_qA, _Lj.headers, _jI.hostname, _gL, _xw);
       if (_Nq === "HEAD") {
@@ -2836,11 +2806,11 @@ async function handleProxyRequest(_CH, _xw) {
         });
       }
       const _qA = new Headers({
-        ["content-type"]: "application/javascript; charset=utf-8",
-        ["cache-control"]: "private, no-cache",
-        ["x-content-type-options"]: "nosniff",
-        ["cross-origin-resource-policy"]: "same-origin",
-        ["x-nova-proxy"]: NOVA_PROXY_VERSION
+        "content-type": "application/javascript; charset=utf-8",
+        "cache-control": "private, no-cache",
+        "x-content-type-options": "nosniff",
+        "cross-origin-resource-policy": "same-origin",
+        "x-nova-proxy": NOVA_PROXY_VERSION
       });
       appendProxiedSetCookies(_qA, _Lj.headers, _jI.hostname, _gL, _xw);
       if (_Nq === "HEAD") {
@@ -2879,11 +2849,11 @@ async function handleProxyRequest(_CH, _xw) {
     const _Ag = _cD === "application/dash+xml" || _zu.endsWith(".mpd");
     if (_Sr || _Ag) {
       const _qA = new Headers({
-        ["content-type"]: _iT || (_Sr ? "application/vnd.apple.mpegurl; charset=utf-8" : "application/dash+xml; charset=utf-8"),
-        ["x-content-type-options"]: "nosniff",
-        ["cross-origin-resource-policy"]: "same-origin",
-        ["cache-control"]: "no-store",
-        ["x-nova-proxy"]: NOVA_PROXY_VERSION
+        "content-type": _iT || (_Sr ? "application/vnd.apple.mpegurl; charset=utf-8" : "application/dash+xml; charset=utf-8"),
+        "x-content-type-options": "nosniff",
+        "cross-origin-resource-policy": "same-origin",
+        "cache-control": "no-store",
+        "x-nova-proxy": NOVA_PROXY_VERSION
       });
       appendProxiedSetCookies(_qA, _Lj.headers, _jI.hostname, _gL, _xw);
       if (_Nq === "HEAD") {
@@ -2909,11 +2879,11 @@ async function handleProxyRequest(_CH, _xw) {
     }
     if (_WH) {
       const _qA = new Headers({
-        ["content-type"]: _iT || _cD,
-        ["x-content-type-options"]: "nosniff",
-        ["cross-origin-resource-policy"]: "same-origin",
-        ["cache-control"]: "public, max-age=300",
-        ["x-nova-proxy"]: NOVA_PROXY_VERSION
+        "content-type": _iT || _cD,
+        "x-content-type-options": "nosniff",
+        "cross-origin-resource-policy": "same-origin",
+        "cache-control": "public, max-age=300",
+        "x-nova-proxy": NOVA_PROXY_VERSION
       });
       for (const _lC of ["content-length", "content-range", "accept-ranges", "etag", "last-modified"]) {
         const _RN = _Lj.headers.get(_lC);
@@ -2932,11 +2902,11 @@ async function handleProxyRequest(_CH, _xw) {
     }
     if (_JE || _K7) {
       const _qA = new Headers({
-        ["content-type"]: _iT || _cD,
-        ["cache-control"]: "public, max-age=300",
-        ["x-content-type-options"]: "nosniff",
-        ["cross-origin-resource-policy"]: "same-origin",
-        ["x-nova-proxy"]: NOVA_PROXY_VERSION
+        "content-type": _iT || _cD,
+        "cache-control": "public, max-age=300",
+        "x-content-type-options": "nosniff",
+        "cross-origin-resource-policy": "same-origin",
+        "x-nova-proxy": NOVA_PROXY_VERSION
       });
       if (_cD === "image/svg+xml" && !_XV) {
         _qA.set("content-security-policy", "default-src 'none'; script-src 'none'; sandbox");
@@ -2956,11 +2926,11 @@ async function handleProxyRequest(_CH, _xw) {
     }
     if (_wC) {
       const _qA = new Headers({
-        ["content-type"]: `${_cD}; charset=utf-8`,
-        ["x-content-type-options"]: "nosniff",
-        ["cache-control"]: "no-store",
-        ["x-nova-proxy"]: NOVA_PROXY_VERSION,
-        ["x-nova-upstream-status"]: String(_Lj.status)
+        "content-type": `${_cD}; charset=utf-8`,
+        "x-content-type-options": "nosniff",
+        "cache-control": "no-store",
+        "x-nova-proxy": NOVA_PROXY_VERSION,
+        "x-nova-upstream-status": String(_Lj.status)
       });
       if (!_XV) {
         _qA.set("content-security-policy", "default-src 'none'; frame-ancestors 'self'");
@@ -2981,11 +2951,11 @@ async function handleProxyRequest(_CH, _xw) {
     }
     if (_XV && _ci) {
       const _qA = new Headers({
-        ["content-type"]: _iT || _cD,
-        ["cache-control"]: "no-store",
-        ["x-content-type-options"]: "nosniff",
-        ["cross-origin-resource-policy"]: "same-origin",
-        ["x-nova-proxy"]: NOVA_PROXY_VERSION
+        "content-type": _iT || _cD,
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+        "cross-origin-resource-policy": "same-origin",
+        "x-nova-proxy": NOVA_PROXY_VERSION
       });
       copySafeResponseHeaders(_qA, _Lj.headers);
       appendProxiedSetCookies(_qA, _Lj.headers, _jI.hostname, _gL, _xw);
@@ -3003,11 +2973,11 @@ async function handleProxyRequest(_CH, _xw) {
     }
     if (_XV && !_nR) {
       const _qA = new Headers({
-        ["content-type"]: _iT || "application/octet-stream",
-        ["cache-control"]: "no-store",
-        ["x-content-type-options"]: "nosniff",
-        ["cross-origin-resource-policy"]: "same-origin",
-        ["x-nova-proxy"]: NOVA_PROXY_VERSION
+        "content-type": _iT || "application/octet-stream",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+        "cross-origin-resource-policy": "same-origin",
+        "x-nova-proxy": NOVA_PROXY_VERSION
       });
       copySafeResponseHeaders(_qA, _Lj.headers);
       appendProxiedSetCookies(_qA, _Lj.headers, _jI.hostname, _gL, _xw);
@@ -3019,9 +2989,9 @@ async function handleProxyRequest(_CH, _xw) {
     const _kM = _Lj.headers.get("content-disposition") || "";
     if (/^attachment/i.test(_kM.trim()) || _cD === "application/pdf") {
       const _XZ = new Headers({
-        ["content-type"]: _iT || "application/octet-stream",
-        ["x-content-type-options"]: "nosniff",
-        ["x-nova-proxy"]: NOVA_PROXY_VERSION
+        "content-type": _iT || "application/octet-stream",
+        "x-content-type-options": "nosniff",
+        "x-nova-proxy": NOVA_PROXY_VERSION
       });
       copySafeResponseHeaders(_XZ, _Lj.headers);
       appendProxiedSetCookies(_XZ, _Lj.headers, _jI.hostname, _gL, _xw);
@@ -3040,7 +3010,7 @@ async function handleProxyRequest(_CH, _xw) {
     return new Response("Resource type blocked", {
       status: 415,
       headers: {
-        ["x-nova-error-source"]: "worker"
+        "x-nova-error-source": "worker"
       }
     });
   } catch (_YL) {
@@ -3056,8 +3026,8 @@ async function handleProxyRequest(_CH, _xw) {
     return new Response(_mU, {
       status: _vK,
       headers: {
-        ["content-type"]: "text/plain; charset=utf-8",
-        ["x-nova-error-source"]: "worker"
+        "content-type": "text/plain; charset=utf-8",
+        "x-nova-error-source": "worker"
       }
     });
   }
@@ -3076,9 +3046,9 @@ function handleClearCookiesRequest(_CH) {
     }, 403);
   }
   const _qA = new Headers({
-    ["content-type"]: "application/json; charset=utf-8",
-    ["cache-control"]: "no-store",
-    ["x-content-type-options"]: "nosniff"
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
+    "x-content-type-options": "nosniff"
   });
   const _r2 = _gL.protocol === "https:";
   const _om = _CH.headers.get("cookie") || "";
@@ -3167,7 +3137,7 @@ async function handleSearchRequest(_CH, _xw) {
     const _Qn = await fetch(_y, {
       headers: {
         accept: "application/json",
-        ["x-subscription-token"]: _xw.BRAVE_SEARCH_API_KEY
+        "x-subscription-token": _xw.BRAVE_SEARCH_API_KEY
       }
     });
     if (!_Qn.ok) {
@@ -3212,87 +3182,91 @@ async function serveStaticAsset(_CH, _xw, _dE, _pM) {
 export default {
   async fetch(_CH, _xw) {
     const _rp = new URL(_CH.url);
-    if (_rp.pathname === "/robots.txt") {
-      return new Response("User-agent: *\nDisallow: /\n", {
-        status: 200,
-        headers: {
-          ["content-type"]: "text/plain; charset=utf-8",
-          ["cache-control"]: "public, max-age=86400",
-          ["x-robots-tag"]: X_ROBOTS_TAG_VALUE
-        }
-      });
-    }
-    if (_rp.pathname === "/api/health") {
-      return jsonResponse({
-        ok: true,
-        service: "nova-proxy",
-        version: NOVA_PROXY_VERSION
-      });
-    }
-    if (_rp.pathname === "/api/auth") {
-      return handleAuthRequest(_CH, _xw);
-    }
-    if (!(await isAuthenticated(_CH, _xw))) {
-      if (isDocumentNavigationRequest(_CH) || _rp.pathname === "/") {
-        return new Response(renderAuthPageHtml(), {
-          status: 401,
+    {
+      if (_rp.pathname === "/robots.txt") {
+        return new Response("User-agent: *\nDisallow: /\n", {
+          status: 200,
           headers: {
-            ["content-type"]: "text/html; charset=utf-8",
-            ["cache-control"]: "no-store",
-            ["x-robots-tag"]: X_ROBOTS_TAG_VALUE
+            "content-type": "text/plain; charset=utf-8",
+            "cache-control": "public, max-age=86400",
+            "x-robots-tag": X_ROBOTS_TAG_VALUE
           }
         });
       }
-      return new Response("Unauthorized", {
-        status: 401
-      });
+      if (_rp.pathname === "/api/health") {
+        return jsonResponse({
+          ok: true,
+          service: "nova-proxy",
+          version: NOVA_PROXY_VERSION
+        });
+      }
+      if (_rp.pathname === "/api/auth") {
+        return handleAuthRequest(_CH, _xw);
+      }
+      if (!(await isAuthenticated(_CH, _xw))) {
+        if (isDocumentNavigationRequest(_CH) || _rp.pathname === "/") {
+          return new Response(renderAuthPageHtml(), {
+            status: 401,
+            headers: {
+              "content-type": "text/html; charset=utf-8",
+              "cache-control": "no-store",
+              "x-robots-tag": X_ROBOTS_TAG_VALUE
+            }
+          });
+        }
+        return new Response("Unauthorized", {
+          status: 401
+        });
+      }
+      if (_rp.pathname === "/sw.js") {
+        return serveStaticAsset(_CH, _xw, "/sw.js", {
+          "content-type": "application/javascript; charset=utf-8",
+          "service-worker-allowed": "/p/js/",
+          "cache-control": "no-cache, no-store, must-revalidate",
+          "x-content-type-options": "nosniff"
+        });
+      }
+      if (_rp.pathname === "/__nova/boot.js") {
+        return serveStaticAsset(_CH, _xw, "/nova-boot.js", {
+          "content-type": "application/javascript; charset=utf-8",
+          "cache-control": "no-cache",
+          "x-content-type-options": "nosniff",
+          "x-robots-tag": X_ROBOTS_TAG_VALUE
+        });
+      }
     }
-    if (_rp.pathname === "/sw.js") {
-      return serveStaticAsset(_CH, _xw, "/sw.js", {
-        ["content-type"]: "application/javascript; charset=utf-8",
-        ["service-worker-allowed"]: "/p/js/",
-        ["cache-control"]: "no-cache, no-store, must-revalidate",
-        ["x-content-type-options"]: "nosniff"
-      });
-    }
-    if (_rp.pathname === "/__nova/boot.js") {
-      return serveStaticAsset(_CH, _xw, "/nova-boot.js", {
-        ["content-type"]: "application/javascript; charset=utf-8",
-        ["cache-control"]: "no-cache",
-        ["x-content-type-options"]: "nosniff",
-        ["x-robots-tag"]: X_ROBOTS_TAG_VALUE
-      });
-    }
-    if (_rp.pathname === "/__nova/cosmetic.css") {
-      return serveStaticAsset(_CH, _xw, "/cosmetic.css", {
-        ["content-type"]: "text/css; charset=utf-8",
-        ["cache-control"]: "public, max-age=600",
-        ["x-content-type-options"]: "nosniff",
-        ["x-robots-tag"]: X_ROBOTS_TAG_VALUE
-      });
-    }
-    if (_rp.pathname === "/__nova/ad-stub.js") {
-      return serveStaticAsset(_CH, _xw, "/ad-stub.js", {
-        ["content-type"]: "application/javascript; charset=utf-8",
-        ["cache-control"]: "public, max-age=3600",
-        ["x-content-type-options"]: "nosniff",
-        ["x-robots-tag"]: X_ROBOTS_TAG_VALUE
-      });
-    }
-    if (_rp.pathname === "/p/__clear_cookies") {
-      return handleClearCookiesRequest(_CH);
-    }
-    if (_rp.pathname.startsWith(JS_PROXY_PREFIX) || _rp.pathname.startsWith(SAFE_PROXY_PREFIX) || _rp.pathname.startsWith(WS_PROXY_PREFIX)) {
-      return handleProxyRequest(_CH, _xw);
-    }
-    if (_rp.pathname === "/api/page" || _rp.pathname === "/api/resource") {
-      return handlePageRedirectRequest(_CH, _xw);
-    }
-    if (_rp.pathname === "/api/blocked") {
-      return handleBlockedPageRequest(_CH);
-    }
-    if (_rp.pathname === "/api/search") {
-      return handleSearchRequest(_CH, _xw);
+    {
+      if (_rp.pathname === "/__nova/cosmetic.css") {
+        return serveStaticAsset(_CH, _xw, "/cosmetic.css", {
+          "content-type": "text/css; charset=utf-8",
+          "cache-control": "public, max-age=600",
+          "x-content-type-options": "nosniff",
+          "x-robots-tag": X_ROBOTS_TAG_VALUE
+        });
+      }
+      if (_rp.pathname === "/__nova/ad-stub.js") {
+        return serveStaticAsset(_CH, _xw, "/ad-stub.js", {
+          "content-type": "application/javascript; charset=utf-8",
+          "cache-control": "public, max-age=3600",
+          "x-content-type-options": "nosniff",
+          "x-robots-tag": X_ROBOTS_TAG_VALUE
+        });
+      }
+      if (_rp.pathname === "/p/__clear_cookies") {
+        return handleClearCookiesRequest(_CH);
+      }
+      if (_rp.pathname.startsWith(JS_PROXY_PREFIX) || _rp.pathname.startsWith(SAFE_PROXY_PREFIX) || _rp.pathname.startsWith(WS_PROXY_PREFIX)) {
+        return handleProxyRequest(_CH, _xw);
+      }
+      if (_rp.pathname === "/api/page" || _rp.pathname === "/api/resource") {
+        return handlePageRedirectRequest(_CH, _xw);
+      }
+      if (_rp.pathname === "/api/blocked") {
+        return handleBlockedPageRequest(_CH);
+      }
+      if (_rp.pathname === "/api/search") {
+        return handleSearchRequest(_CH, _xw);
+      }
     }
     const _PK = parseProxyUrlContext(_CH.headers.get("referer"), _rp, _xw) || parseProxyUrlContext(_CH.headers.get("x-nova-client-url"), _rp, _xw);
     if (_PK) {

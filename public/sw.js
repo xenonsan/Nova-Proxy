@@ -1,10 +1,10 @@
 // Deobfuscated from mangandade-hub/Nova-Proxy (public/sw.js).
 // Original copyright: 満俺電池. License: Custom Non-Commercial Copyleft License (see LICENSE).
 // String-array/XOR decoding reversed; behavior unchanged.
-const JS_PROXY_PREFIX = "/p/js/https/";
-const MAX_SCRIPT_REWRITE_SIZE = 6291456;
-const NOVA_PROXY_VERSION = "2.0.3";
-let largeScriptRewriteEnabled = true;
+const _A = "/p/js/https/";
+const _7 = 6291456;
+const _U = "2.0.3";
+let _Fn = true;
 self.addEventListener("install", () => {
   self.skipWaiting();
 });
@@ -20,25 +20,25 @@ self.addEventListener("activate", _H => {
 self.addEventListener("message", _H => {
   const _L = _H.data;
   if (_L && _L.type === "nova:sw-config" && typeof _L.swLargeScriptRewrite === "boolean") {
-    largeScriptRewriteEnabled = _L.swLargeScriptRewrite;
+    _Fn = _L.swLargeScriptRewrite;
   }
 });
-const GLOBAL_OBJECT_NAMES = new Set(["window", "document", "globalThis"]);
-const RESERVED_WORDS = new Set(["return", "case", "throw", "in", "of", "typeof", "void", "delete", "new", "yield", "await", "else", "do", "instanceof", "export", "import", "default", "var", "let", "const", "function", "class", "if", "for", "while", "switch", "try", "catch", "finally", "break", "continue", "with", "debugger", "super", "true", "false", "null", "extends", "static", "async"]);
-const CONTROL_PAREN_KEYWORDS = new Set(["if", "while", "for", "with"]);
-const NON_CALL_PREV_TOKENS = new Set(["", "(", "[", "{", ",", ";", ":", "?", "!", "=", "==", "===", "!=", "!==", "&&", "||", "??", "+", "-", "*", "/", "%", "&", "|", "^", "~", "<", ">", "=>", "function", "catch", "if", "while", "for", "switch", "with", "return", "throw", "case", "yield", "await", "typeof", "void", "delete", "new", "else", "in", "of", "instanceof", "get", "set", "async", "static", "class", "var", "let", "const"]);
-const LOCATION_PROPS = new Set(["href", "origin", "protocol", "host", "hostname", "port", "pathname", "search", "hash", "assign", "replace", "reload", "toString"]);
-const LOCATION_REWRITE_BLOCKING_PREV_TOKENS = new Set([".", "?.", "var", "let", "const", "function", "class", "new", "delete", "catch", "import", "export", "..."]);
-const VALUE_CONTEXT_PREV_TOKENS = new Set(["=", "return", "==", "===", "!=", "!==", "||", "&&", "??", "+", "?"]);
-const REGEX_ALLOWED_PREV_KEYWORDS = new Set(["return", "case", "throw", "in", "of", "typeof", "void", "delete", "new", "yield", "await", "else", "do", "instanceof", "export", "default"]);
-const REGEX_ALLOWED_PREV_PUNCTUATORS = new Set(["(", "[", "{", ",", ";", ":", "?", "!", "=", "==", "===", "!=", "!==", "&&", "||", "??", "&", "|", "^", "~", "+", "-", "*", "%", "<", ">", "=>"]);
-function isIdentifierStartCharCode(_u) {
+const _R = new Set(["window", "document", "globalThis"]);
+const _n = new Set(["return", "case", "throw", "in", "of", "typeof", "void", "delete", "new", "yield", "await", "else", "do", "instanceof", "export", "import", "default", "var", "let", "const", "function", "class", "if", "for", "while", "switch", "try", "catch", "finally", "break", "continue", "with", "debugger", "super", "true", "false", "null", "extends", "static", "async"]);
+const _W = new Set(["if", "while", "for", "with"]);
+const _O = new Set(["", "(", "[", "{", ",", ";", ":", "?", "!", "=", "==", "===", "!=", "!==", "&&", "||", "??", "+", "-", "*", "/", "%", "&", "|", "^", "~", "<", ">", "=>", "function", "catch", "if", "while", "for", "switch", "with", "return", "throw", "case", "yield", "await", "typeof", "void", "delete", "new", "else", "in", "of", "instanceof", "get", "set", "async", "static", "class", "var", "let", "const"]);
+const _6 = new Set(["href", "origin", "protocol", "host", "hostname", "port", "pathname", "search", "hash", "assign", "replace", "reload", "toString"]);
+const _b = new Set([".", "?.", "var", "let", "const", "function", "class", "new", "delete", "catch", "import", "export", "..."]);
+const _J = new Set(["=", "return", "==", "===", "!=", "!==", "||", "&&", "??", "+", "?"]);
+const _0 = new Set(["return", "case", "throw", "in", "of", "typeof", "void", "delete", "new", "yield", "await", "else", "do", "instanceof", "export", "default"]);
+const _5 = new Set(["(", "[", "{", ",", ";", ":", "?", "!", "=", "==", "===", "!=", "!==", "&&", "||", "??", "&", "|", "^", "~", "+", "-", "*", "%", "<", ">", "=>"]);
+function _Kb(_u) {
   return _u >= 65 && _u <= 90 || _u >= 97 && _u <= 122 || _u === 95 || _u === 36;
 }
-function isIdentifierPartCharCode(_u) {
-  return isIdentifierStartCharCode(_u) || _u >= 48 && _u <= 57;
+function _Ma(_u) {
+  return _Kb(_u) || _u >= 48 && _u <= 57;
 }
-function rewriteLocationReferences(_u, _JZ, _2 = true) {
+function _lY(_u, _JZ, _2 = true) {
   if (typeof _u !== "string" || !_u || _u.length > _JZ) {
     return _u;
   }
@@ -97,7 +97,7 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
         }
         if (_a === 47 && !_4) {
           let _jO = _yO + 1;
-          while (_jO < _wZ && isIdentifierPartCharCode(_u.charCodeAt(_jO))) {
+          while (_jO < _wZ && _Ma(_u.charCodeAt(_jO))) {
             const _v = _u[_jO];
             if (!"dgimsuvy".includes(_v)) {
               return false;
@@ -121,10 +121,10 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
       if (!_KN) {
         return true;
       }
-      if (REGEX_ALLOWED_PREV_PUNCTUATORS.has(_KN)) {
+      if (_5.has(_KN)) {
         return true;
       }
-      if (REGEX_ALLOWED_PREV_KEYWORDS.has(_KN)) {
+      if (_0.has(_KN)) {
         return true;
       }
       if (_KN === ")" && _zr) {
@@ -148,7 +148,7 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
       }
       _yO = _kJ(_yO);
       const _hW = _yO;
-      while (_yO < _wZ && isIdentifierPartCharCode(_u.charCodeAt(_yO))) {
+      while (_yO < _wZ && _Ma(_u.charCodeAt(_yO))) {
         _yO++;
       }
       if (_yO === _hW) {
@@ -287,11 +287,11 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
       }
       const _Y1 = _kJ(_k + 1);
       let _iQ = _Y1;
-      while (_iQ < _wZ && isIdentifierPartCharCode(_u.charCodeAt(_iQ))) {
+      while (_iQ < _wZ && _Ma(_u.charCodeAt(_iQ))) {
         _iQ++;
       }
       const _mf = _u.slice(_Y1, _iQ);
-      if (!GLOBAL_OBJECT_NAMES.has(_mf)) {
+      if (!_R.has(_mf)) {
         return null;
       }
       const _w = _X5(_iQ);
@@ -328,7 +328,7 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
       }
       if (_z === 47 && _q + 1 < _wZ && _u.charCodeAt(_q + 1) === 42) {
         _q += 2;
-        while (_q + 1 < _wZ && (_u.charCodeAt(_q) !== 42 || _u.charCodeAt(_q + 1) !== 47)) {
+        while (_q + 1 < _wZ && !(_u.charCodeAt(_q) === 42 && _u.charCodeAt(_q + 1) === 47)) {
           _q++;
         }
         _q = Math.min(_wZ, _q + 2);
@@ -435,8 +435,8 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
         continue;
       }
       if (_z === 40) {
-        const _rp = CONTROL_PAREN_KEYWORDS.has(_KN);
-        const _EM = !_rp && !NON_CALL_PREV_TOKENS.has(_KN);
+        const _rp = _W.has(_KN);
+        const _EM = !_rp && !_O.has(_KN);
         _gK.push({
           isControl: _rp,
           isCallCandidate: _EM
@@ -475,7 +475,7 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
             }
             if (_a === 47 && !_4) {
               _q++;
-              while (_q < _wZ && isIdentifierPartCharCode(_u.charCodeAt(_q))) {
+              while (_q < _wZ && _Ma(_u.charCodeAt(_q))) {
                 _q++;
               }
               break;
@@ -494,14 +494,14 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
         }
         continue;
       }
-      if (isIdentifierStartCharCode(_z)) {
+      if (_Kb(_z)) {
         const _hW = _q;
         _q++;
-        while (_q < _wZ && isIdentifierPartCharCode(_u.charCodeAt(_q))) {
+        while (_q < _wZ && _Ma(_u.charCodeAt(_q))) {
           _q++;
         }
         const _mg = _u.slice(_hW, _q);
-        if (GLOBAL_OBJECT_NAMES.has(_mg) && _KN !== "." && _KN !== "?.") {
+        if (_R.has(_mg) && _KN !== "." && _KN !== "?.") {
           const _dO = _qQ(_q);
           if (_dO && _dO.prop === "location") {
             _yE.push(_u.slice(_td, _hW));
@@ -545,7 +545,7 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
             }
           }
         }
-        if (_2 && _mg !== "location" && !RESERVED_WORDS.has(_mg) && !LOCATION_REWRITE_BLOCKING_PREV_TOKENS.has(_KN)) {
+        if (_2 && _mg !== "location" && !_n.has(_mg) && !_b.has(_KN)) {
           let _s = _q;
           let _t = false;
           let _uF = 0;
@@ -575,7 +575,7 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
           if (_uF) {
             const _H6 = _u.slice(_hW, _uF);
             const _Yt = _qQ(_uF);
-            if (_Yt && LOCATION_PROPS.has(_Yt.prop)) {
+            if (_Yt && _6.has(_Yt.prop)) {
               const _Rm = _t || _Yt.optional;
               _yE.push(_u.slice(_td, _hW));
               _yE.push(`globalThis.__nova_l(${_H6})${_Rm ? "?." : "."}${_Yt.prop}`);
@@ -586,7 +586,7 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
               continue;
             }
             const _q6 = _X5(_uF);
-            const _S6 = VALUE_CONTEXT_PREV_TOKENS.has(_KN) || (_KN === "(" || _KN === ",") && _aN(_uF);
+            const _S6 = _J.has(_KN) || (_KN === "(" || _KN === ",") && _aN(_uF);
             const _9 = _q6 === "." || _q6 === "?." || _q6 === "=>" || _q6 === "=" || _q6 === "(" || _q6 === ":" && _KN !== "?";
             if (_S6 && !_9) {
               _yE.push(_u.slice(_td, _hW));
@@ -599,9 +599,9 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
             }
           }
         }
-        if (_2 && _mg === "location" && !LOCATION_REWRITE_BLOCKING_PREV_TOKENS.has(_KN)) {
+        if (_2 && _mg === "location" && !_b.has(_KN)) {
           const _dO = _qQ(_q);
-          if (_dO && LOCATION_PROPS.has(_dO.prop)) {
+          if (_dO && _6.has(_dO.prop)) {
             _yE.push(_u.slice(_td, _hW));
             _yE.push(`globalThis.__nova_l(location)${_dO.optional ? "?." : "."}${_dO.prop}`);
             _td = _dO.end;
@@ -611,7 +611,7 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
             continue;
           }
           const _q6 = _X5(_q);
-          const _S6 = VALUE_CONTEXT_PREV_TOKENS.has(_KN) || (_KN === "(" || _KN === ",") && _aN(_q);
+          const _S6 = _J.has(_KN) || (_KN === "(" || _KN === ",") && _aN(_q);
           const _9 = _q6 === "." || _q6 === "?." || _q6 === "=>" || _q6 === "=" || _q6 === "(" || _q6 === ":" && _KN !== "?";
           if (_S6 && !_9) {
             _yE.push(_u.slice(_td, _hW));
@@ -628,7 +628,7 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
       }
       if (_z >= 48 && _z <= 57) {
         _q++;
-        while (_q < _wZ && (isIdentifierPartCharCode(_u.charCodeAt(_q)) || _u.charCodeAt(_q) === 46)) {
+        while (_q < _wZ && (_Ma(_u.charCodeAt(_q)) || _u.charCodeAt(_q) === 46)) {
           _q++;
         }
         _KN = "NUM";
@@ -714,16 +714,16 @@ function rewriteLocationReferences(_u, _JZ, _2 = true) {
     return _u;
   }
 }
-async function fetchScriptWithLocationRewrite(_cp) {
+async function _K(_cp) {
   const _AL = await fetch(_cp);
   if (_AL.headers.get("x-nova-adblock") === "blocked") {
-    notifyAdblockHit(extractProxiedOrigin(_cp.url) || "");
+    _PY(_g(_cp.url) || "");
     return _AL;
   }
   const _FT = _AL.headers.get("x-nova-js-mode") || "";
   const _d4 = _AL.headers.get("x-nova-proxy") || "";
-  const _p0 = _FT === "stream" || _FT === "passthrough" && _d4 !== NOVA_PROXY_VERSION;
-  if (!largeScriptRewriteEnabled || !_AL.ok || !_p0) {
+  const _p0 = _FT === "stream" || _FT === "passthrough" && _d4 !== _U;
+  if (!_Fn || !_AL.ok || !_p0) {
     return _AL;
   }
   const _E = (_AL.headers.get("content-type") || "").toLowerCase();
@@ -731,15 +731,15 @@ async function fetchScriptWithLocationRewrite(_cp) {
     return _AL;
   }
   const _D = Number(_AL.headers.get("content-length") || 0);
-  if (_D > MAX_SCRIPT_REWRITE_SIZE) {
+  if (_D > _7) {
     return _AL;
   }
   try {
     const _PX = await _AL.clone().text();
-    if (!_PX || _PX.length > MAX_SCRIPT_REWRITE_SIZE) {
+    if (!_PX || _PX.length > _7) {
       return _AL;
     }
-    const _VW = rewriteLocationReferences(_PX, MAX_SCRIPT_REWRITE_SIZE, true);
+    const _VW = _lY(_PX, _7, true);
     if (_VW === _PX) {
       return _AL;
     }
@@ -754,8 +754,8 @@ async function fetchScriptWithLocationRewrite(_cp) {
     return _AL;
   }
 }
-const BASE32_ALPHABET = "abcdefghijklmnopqrstuvwxyz234567";
-function encodeBase32(_EB) {
+const _S = "abcdefghijklmnopqrstuvwxyz234567";
+function _o(_EB) {
   let _c = 0;
   let _Tu = 0;
   let _yE = "";
@@ -763,23 +763,23 @@ function encodeBase32(_EB) {
     _Tu = _Tu << 8 | _EB.charCodeAt(_q) & 255;
     _c += 8;
     while (_c >= 5) {
-      _yE += BASE32_ALPHABET[_Tu >>> _c - 5 & 31];
+      _yE += _S[_Tu >>> _c - 5 & 31];
       _c -= 5;
       _Tu = _c === 0 ? 0 : _Tu & (1 << _c) - 1;
     }
   }
   if (_c > 0) {
-    _yE += BASE32_ALPHABET[_Tu << 5 - _c & 31];
+    _yE += _S[_Tu << 5 - _c & 31];
   }
   return _yE;
 }
-function decodeBase32(_3) {
+function _F(_3) {
   let _c = 0;
   let _Tu = 0;
   let _yE = "";
   const _XF = String(_3 || "").toLowerCase();
   for (let _q = 0; _q < _XF.length; _q++) {
-    const _d = BASE32_ALPHABET.indexOf(_XF[_q]);
+    const _d = _S.indexOf(_XF[_q]);
     if (_d === -1) {
       return null;
     }
@@ -793,11 +793,11 @@ function decodeBase32(_3) {
   }
   return _yE;
 }
-function encodeHostname(_i) {
+function _T(_i) {
   const _JW = String(_i || "").toLowerCase().replace(/\.$/, "");
-  return "h0" + encodeBase32(_JW);
+  return "h0" + _o(_JW);
 }
-function decodeHostnameToken(_vP) {
+function _Z(_vP) {
   if (typeof _vP !== "string" || !_vP) {
     return null;
   }
@@ -805,48 +805,50 @@ function decodeHostnameToken(_vP) {
   if (!_so) {
     return null;
   }
-  if (/^h0[a-z2-7]+$/i.test(_so)) {
-    const _X = decodeBase32(_so.slice(2));
-    if (!_X) {
+  {
+    if (/^h0[a-z2-7]+$/i.test(_so)) {
+      const _X = _F(_so.slice(2));
+      if (!_X) {
+        return null;
+      }
+      const _H9 = _X.toLowerCase().replace(/\.$/, "");
+      if (/^[a-z0-9.-]+$/.test(_H9) && _H9.includes(".") && !_H9.includes("..")) {
+        return _H9;
+      }
       return null;
     }
-    const _H9 = _X.toLowerCase().replace(/\.$/, "");
-    if (/^[a-z0-9.-]+$/.test(_H9) && _H9.includes(".") && !_H9.includes("..")) {
-      return _H9;
+    if (!_so.includes(".") && /^[A-Za-z0-9_-]+$/.test(_so)) {
+      try {
+        const _p = _so.replace(/-/g, "+").replace(/_/g, "/");
+        const _DJ = _p + "=".repeat((4 - _p.length % 4) % 4);
+        const _X = atob(_DJ).toLowerCase().replace(/\.$/, "");
+        if (/^[a-z0-9.-]+$/.test(_X) && _X.includes(".") && !_X.includes("..")) {
+          return _X;
+        }
+      } catch {}
     }
-    return null;
-  }
-  if (!_so.includes(".") && /^[A-Za-z0-9_-]+$/.test(_so)) {
-    try {
-      const _p = _so.replace(/-/g, "+").replace(/_/g, "/");
-      const _DJ = _p + "=".repeat((4 - _p.length % 4) % 4);
-      const _X = atob(_DJ).toLowerCase().replace(/\.$/, "");
-      if (/^[a-z0-9.-]+$/.test(_X) && _X.includes(".") && !_X.includes("..")) {
-        return _X;
+    if (_so.includes(".")) {
+      const _nr = _so.toLowerCase().replace(/\.$/, "");
+      if (/^[a-z0-9.-]+$/.test(_nr) && !_nr.includes("..")) {
+        return _nr;
       }
-    } catch {}
-  }
-  if (_so.includes(".")) {
-    const _nr = _so.toLowerCase().replace(/\.$/, "");
-    if (/^[a-z0-9.-]+$/.test(_nr) && !_nr.includes("..")) {
-      return _nr;
     }
   }
   return null;
 }
-function extractProxiedOrigin(_uc) {
+function _g(_uc) {
   try {
     const _XD = new URL(_uc);
     if (_XD.origin !== self.location.origin) {
       return null;
     }
-    if (!_XD.pathname.startsWith(JS_PROXY_PREFIX)) {
+    if (!_XD.pathname.startsWith(_A)) {
       return null;
     }
-    const _wB = _XD.pathname.slice(JS_PROXY_PREFIX.length);
+    const _wB = _XD.pathname.slice(_A.length);
     const _Cu = _wB.indexOf("/");
     const _de = _Cu === -1 ? _wB : _wB.slice(0, _Cu);
-    const _i = decodeHostnameToken(_de);
+    const _i = _Z(_de);
     if (!_i) {
       return null;
     }
@@ -855,12 +857,12 @@ function extractProxiedOrigin(_uc) {
     return null;
   }
 }
-function buildProxiedUrl(_fC) {
-  const _f = encodeHostname(_fC.hostname);
+function _wE(_fC) {
+  const _f = _T(_fC.hostname);
   const _yJ = _fC.pathname || "/";
-  return `${self.location.origin}${JS_PROXY_PREFIX}${_f}${_yJ}${_fC.search}`;
+  return `${self.location.origin}${_A}${_f}${_yJ}${_fC.search}`;
 }
-function notifyAdblockHit(_i) {
+function _PY(_i) {
   try {
     if (typeof BroadcastChannel === "function") {
       const _z = new BroadcastChannel("nova-shell-telemetry");
@@ -872,12 +874,12 @@ function notifyAdblockHit(_i) {
     }
   } catch {}
 }
-async function resolveClientOrigin(_H) {
+async function _u5(_H) {
   if (_H.clientId) {
     try {
       const _y = await self.clients.get(_H.clientId);
       if (_y?.url) {
-        const _ns = extractProxiedOrigin(_y.url);
+        const _ns = _g(_y.url);
         if (_ns) {
           return {
             origin: _ns,
@@ -888,7 +890,7 @@ async function resolveClientOrigin(_H) {
     } catch {}
   }
   if (_H.request.referrer) {
-    const _ns = extractProxiedOrigin(_H.request.referrer);
+    const _ns = _g(_H.request.referrer);
     if (_ns) {
       return {
         origin: _ns,
@@ -898,7 +900,7 @@ async function resolveClientOrigin(_H) {
   }
   return null;
 }
-async function proxyRequest(_dB, _L7, _I) {
+async function _m(_dB, _L7, _I) {
   if (_dB.mode === "navigate" && _dB.method === "GET") {
     return Response.redirect(_L7, 302);
   }
@@ -928,52 +930,54 @@ async function proxyRequest(_dB, _L7, _I) {
   }
   const _AL = await fetch(_L7, _P);
   if (_AL.headers.get("x-nova-adblock") === "blocked") {
-    notifyAdblockHit(extractProxiedOrigin(_L7) || "");
+    _PY(_g(_L7) || "");
   }
   return _AL;
 }
 self.addEventListener("fetch", _H => {
   const _cp = _H.request;
   let _dS;
-  try {
-    _dS = new URL(_cp.url);
-  } catch {
-    return;
-  }
-  if (_dS.protocol !== "https:" && _dS.protocol !== "http:") {
-    return;
-  }
-  if (_dS.origin === self.location.origin) {
-    if (_dS.pathname.startsWith(JS_PROXY_PREFIX)) {
-      const _SL = _cp.destination === "script" || /\.(?:m?js)(?:$|\?)/i.test(_dS.pathname);
-      if (largeScriptRewriteEnabled && _cp.method === "GET" && _SL) {
-        _H.respondWith(fetchScriptWithLocationRewrite(_cp));
-      }
+  {
+    try {
+      _dS = new URL(_cp.url);
+    } catch {
       return;
     }
-    if (_dS.pathname.startsWith("/p/ws/") || _dS.pathname.startsWith("/__nova/") || _dS.pathname === "/sw.js" || _dS.pathname === "/api/blocked" || _dS.pathname === "/p/__clear_cookies") {
+    if (_dS.protocol !== "https:" && _dS.protocol !== "http:") {
       return;
     }
-    if (_cp.mode === "navigate" && _cp.method !== "GET") {
+    if (_dS.origin === self.location.origin) {
+      if (_dS.pathname.startsWith(_A)) {
+        const _SL = _cp.destination === "script" || /\.(?:m?js)(?:$|\?)/i.test(_dS.pathname);
+        if (_Fn && _cp.method === "GET" && _SL) {
+          _H.respondWith(_K(_cp));
+        }
+        return;
+      }
+      if (_dS.pathname.startsWith("/p/ws/") || _dS.pathname.startsWith("/__nova/") || _dS.pathname === "/sw.js" || _dS.pathname === "/api/blocked" || _dS.pathname === "/p/__clear_cookies") {
+        return;
+      }
+      if (_cp.mode === "navigate" && _cp.method !== "GET") {
+        return;
+      }
+      _H.respondWith((async () => {
+        const _G = await _u5(_H);
+        if (!_G) {
+          return fetch(_cp);
+        }
+        const _bR = new URL(`${_dS.pathname}${_dS.search}`, _G.origin);
+        return _m(_cp, _wE(_bR), _G.clientUrl);
+      })());
       return;
     }
-    _H.respondWith((async () => {
-      const _G = await resolveClientOrigin(_H);
-      if (!_G) {
-        return fetch(_cp);
-      }
-      const _bR = new URL(`${_dS.pathname}${_dS.search}`, _G.origin);
-      return proxyRequest(_cp, buildProxiedUrl(_bR), _G.clientUrl);
-    })());
-    return;
-  }
-  if (_dS.protocol === "https:") {
-    _H.respondWith((async () => {
-      const _G = await resolveClientOrigin(_H);
-      if (!_G) {
-        return fetch(_cp);
-      }
-      return proxyRequest(_cp, buildProxiedUrl(_dS), _G.clientUrl);
-    })());
+    if (_dS.protocol === "https:") {
+      _H.respondWith((async () => {
+        const _G = await _u5(_H);
+        if (!_G) {
+          return fetch(_cp);
+        }
+        return _m(_cp, _wE(_dS), _G.clientUrl);
+      })());
+    }
   }
 });
